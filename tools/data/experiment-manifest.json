@@ -1,6 +1,6 @@
 {
  "schema": "quake-sim-experiment-manifest-v1",
- "generated": "2026-11-19T17:16:22.769Z",
+ "generated": "2026-11-29T04:02:15.794Z",
  "identityRule": "qsx1-<sha256[:16] of file bytes>; manifest excluded from its own listing",
  "entries": [
   {
@@ -661,31 +661,31 @@
    "mtime": "2026-11-08T14:36:55.607Z"
   },
   {
-   "id": "qsx1-2bb1585725f10209",
+   "id": "qsx1-8915b657f43c153b",
    "name": "jshis-comparison-report.json",
-   "bytes": 38135,
+   "bytes": 38130,
    "kind": "scorecard",
    "track": "R8 external gate",
    "gate": "tests/jshis-comparison.test.js",
-   "mtime": "2026-11-19T17:04:19.679Z"
+   "mtime": "2026-11-29T04:02:02.225Z"
   },
   {
-   "id": "qsx1-f6e7abc3c61ec6b3",
+   "id": "qsx1-4e615b6f8e9bedfa",
    "name": "jshis-decompose-report.json",
-   "bytes": 67575,
+   "bytes": 67568,
    "kind": "scorecard",
    "track": "R8 rectification (eqcode decomposition)",
    "gate": "tests/jshis-decompose.test.js",
-   "mtime": "2026-11-19T17:04:19.801Z"
+   "mtime": "2026-11-29T04:02:02.225Z"
   },
   {
-   "id": "qsx1-ecd4d3c797fdcc9a",
+   "id": "qsx1-2fa9b49f94b4bb8d",
    "name": "jtrench-m9-report.json",
-   "bytes": 5079,
+   "bytes": 5069,
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-11-19T17:04:19.914Z"
+   "mtime": "2026-11-29T04:02:02.225Z"
   },
   {
    "id": "qsx1-4f0a3b6bf344fcd4",
@@ -715,76 +715,76 @@
    "mtime": "2026-09-03T16:26:19.052Z"
   },
   {
-   "id": "qsx1-496d338f00384939",
+   "id": "qsx1-e1ace58dadcb8eee",
    "name": "nw2-alias-report.json",
    "bytes": 5069,
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-11-19T17:04:20.153Z"
+   "mtime": "2026-11-29T04:02:02.225Z"
   },
   {
-   "id": "qsx1-6f8f70910377886d",
+   "id": "qsx1-998da2e602cd4728",
    "name": "nz-chc-attribution-report.json",
-   "bytes": 2966,
+   "bytes": 2960,
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-11-19T17:04:20.276Z"
+   "mtime": "2026-11-29T04:02:02.225Z"
   },
   {
-   "id": "qsx1-226dd16a0644bb4c",
+   "id": "qsx1-63d12cad323363bc",
    "name": "nz-deagg-mode-comparison-report.json",
-   "bytes": 8136,
+   "bytes": 8142,
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-11-19T17:04:20.390Z"
+   "mtime": "2026-11-29T04:02:02.230Z"
   },
   {
-   "id": "qsx1-39c0418b0d57d8ad",
+   "id": "qsx1-7f22f25725a9ddd6",
    "name": "nz-epistemic-width-report.json",
-   "bytes": 13232,
+   "bytes": 13223,
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-11-19T17:04:20.513Z"
+   "mtime": "2026-11-29T04:02:02.230Z"
   },
   {
-   "id": "qsx1-76a22e8938ec68fb",
+   "id": "qsx1-6a1bb564b0418a8b",
    "name": "nz-megathrust-sensitivity-report.json",
-   "bytes": 8896,
+   "bytes": 8904,
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-11-19T17:04:20.630Z"
+   "mtime": "2026-11-29T04:02:02.230Z"
   },
   {
-   "id": "qsx1-3ccef18a689a2e81",
+   "id": "qsx1-db7be086e71ff5dc",
    "name": "nz-nshm-comparison-report.json",
-   "bytes": 5209,
+   "bytes": 5212,
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-11-19T17:04:20.744Z"
+   "mtime": "2026-11-29T04:02:02.230Z"
   },
   {
-   "id": "qsx1-68d48a2e76f81e9b",
+   "id": "qsx1-52ac3b33adb042d4",
    "name": "psha-attribution-report.json",
-   "bytes": 32442,
+   "bytes": 32441,
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-11-19T17:04:20.869Z"
+   "mtime": "2026-11-29T04:02:02.230Z"
   },
   {
-   "id": "qsx1-122823a39cae5554",
+   "id": "qsx1-6cca635417690f28",
    "name": "psha-capital-multigeo-report.json",
    "bytes": 18569,
    "kind": "experiment",
    "track": "R-A capital multigeo (measured-not-adopted)",
    "gate": "tests/psha-capital-multigeo.test.js",
-   "mtime": "2026-11-19T17:04:20.981Z"
+   "mtime": "2026-11-29T04:02:02.230Z"
   },
   {
    "id": "qsx1-ab250076188842a2",
@@ -1057,40 +1057,40 @@
    "mtime": "2026-10-12T07:53:26.434Z"
   },
   {
-   "id": "qsx1-ca62155b88edb880",
+   "id": "qsx1-479e5e80071525f5",
    "name": "usgs-nshm-attribution-report.json",
-   "bytes": 4977,
+   "bytes": 4974,
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-11-19T17:04:21.206Z"
+   "mtime": "2026-11-29T04:02:02.230Z"
   },
   {
-   "id": "qsx1-d200bbdadb91fe49",
+   "id": "qsx1-c6bd131f128499b9",
    "name": "usgs-nshm-comparison-report.json",
    "bytes": 2089,
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-11-19T17:04:21.332Z"
+   "mtime": "2026-11-29T04:02:02.234Z"
   },
   {
-   "id": "qsx1-9d98c24e7c988488",
+   "id": "qsx1-b2dec4e72259cd8b",
    "name": "usgs-nshm-uhs-spectral-report.json",
    "bytes": 3719,
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-11-19T17:04:21.436Z"
+   "mtime": "2026-11-29T04:02:02.234Z"
   },
   {
-   "id": "qsx1-cfb32ea050c345ab",
+   "id": "qsx1-2a8fd283a2f736e6",
    "name": "version-report.json",
    "bytes": 5956,
    "kind": "envelope",
    "track": "R7-5",
    "gate": "tuning-read audit",
-   "mtime": "2026-11-08T15:35:32.903Z"
+   "mtime": "2026-11-29T04:02:02.217Z"
   }
  ]
 }

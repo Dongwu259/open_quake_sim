@@ -70,6 +70,11 @@
 // patch scenario min-3D; the hd>maxDistKm centre gate (a giant rupture
 // extending past 500 km from beyond the gate stays excluded — known
 // boundary); broadband `_pshaPointRrup` byte-identical.
+// [2026-11-29 dated amendment] the far-gate boundary above is now CLOSED
+// by the far-gate extension batch (tests/psha-far-gate.test.js —
+// preregistration frozen before its first run): engine gates skip only
+// when the rupture cannot reach inside maxDistKm (hd − reach(mag) >
+// maxDistKm). This file's frozen scope notes stay verbatim as written.
 // ═════════════════════════════════════════════════════════════════════════
 const { test } = require('node:test');
 const assert = require('node:assert/strict');

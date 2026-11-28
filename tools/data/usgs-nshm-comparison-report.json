@@ -1,6 +1,6 @@
 {
  "schema": "quake-sim-usgs-nshm-comparison-v1",
- "frozenAt": "2026-11-18",
+ "frozenAt": "2026-11-29",
  "preregistration": "see tools/scorecard-usgs-nshm.js header (frozen 2026-11-12, before first scoring run)",
  "official": {
   "endpoint": "https://earthquake.usgs.gov/ws/nshmp/conus-2023.R2/static/hazard",

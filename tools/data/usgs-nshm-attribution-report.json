@@ -1,6 +1,6 @@
 {
  "schema": "quake-sim-usgs-nshm-attribution-v1",
- "frozenAt": "2026-11-18",
+ "frozenAt": "2026-11-29",
  "preregistration": "see tools/scorecard-usgs-nshm-attribute.js header (frozen 2026-11-16, before first run)",
  "official": {
   "endpoint": "https://earthquake.usgs.gov/ws/nshmp/conus-2023.R2/static/hazard",
@@ -78,22 +78,22 @@
   "APRON_ONLY": {
    "LA": {
     "pga": {
-     "rp475": 0.0194231,
-     "rp2500": 0.0229655
+     "rp475": 0.0198229,
+     "rp2500": 0.0231918
     },
     "sa10": {
-     "rp475": 0.0415537,
-     "rp2500": 0.0425367
+     "rp475": 0.0440506,
+     "rp2500": 0.0443509
     }
    },
    "SF": {
     "pga": {
-     "rp475": 0.0183315,
-     "rp2500": 0.0241667
+     "rp475": 0.0189474,
+     "rp2500": 0.0246074
     },
     "sa10": {
-     "rp475": 0.0406402,
-     "rp2500": 0.0452428
+     "rp475": 0.043782,
+     "rp2500": 0.047989
     }
    }
   },
@@ -260,7 +260,7 @@
    },
    "sa10": {
     "levelGal": 319.12,
-    "k": 0.530851
+    "k": 0.53085
    }
   },
   "SF": {
@@ -282,7 +282,7 @@
   "H3_k_consistent_LA_SF": true
  },
  "findings": [
-  "source-composition arms at LA RP475 PGA: FULL=1.341, CHAR_ONLY=1.217, GRID_ONLY=0.799, APRON_ONLY=0.019, NO_APRON=1.341",
+  "source-composition arms at LA RP475 PGA: FULL=1.341, CHAR_ONLY=1.217, GRID_ONLY=0.799, APRON_ONLY=0.020, NO_APRON=1.341",
   "GMM-collapse spread at LA RP475 PGA: min 1.177 max 1.543 vs official ratio 1.341",
   "uniform rate factor k to match official at LA RP475: PGA 0.475, SA1.0 0.531 (SF: 0.472 / 0.482)"
  ]

@@ -63,7 +63,7 @@ const FROZEN = {
   // sites moved -2..-4%. Frozen as measured.
   california: { cells: 1616, mainshocks: 685, rp475: 628.4, rp2500: 1060.0 }, // 2026-11-19 convention re-freeze: 651.8->628.4 / 1094.5->1060.0
   italy:      { cells: 4510, mainshocks: 577, rp475: 112.9, rp2500: 231.2 }, // 2026-11-19: 117.1->112.9 / 249.6->231.2
-  chile:      { cells: 7940, mainshocks: 3376, rp475: 493.6, rp2500: 952.2 }, // 2026-11-19: 826.1->493.6 / 1950.1->952.2 (interplate Mmax 9.5 collapse removed)
+  chile:      { cells: 7940, mainshocks: 3376, rp475: 494.1, rp2500: 953.4 }, // 2026-11-29 far-gate re-freeze: 493.6->494.1 / 952.2->953.4 (rupture-reach far gate admits beyond-gate giant cells; +0.1%)
   taiwan:     { cells: 1218, mainshocks: 997, rp475: 354.8, rp2500: 680.7 }, // 2026-11-19: 499.8->354.8 / 1108.6->680.7
   newzealand: { cells: 2765, mainshocks: 711, rp475: 218.5, rp2500: 459.1 }, // 2026-11-19: 387.3->218.5 / 1081.4->459.1 (interplate Mmax 9 collapse removed)
   ecuador:    { cells: 3387, mainshocks: 898, rp475: 256.4, rp2500: 477.1 } // 2026-11-19: 300.5->256.4 / 629.7->477.1
@@ -242,7 +242,7 @@ const FROZEN_UHS_475 = {
   // 2026-11-19 巨源距离代理整改 re-freeze (same convention note as FROZEN above)
   california: { '0.20': 1550.8, '0.50': 991.6, '1.00': 535.2 }, // 2026-11-19: 1600.6->1550.8 / 1011.9->991.6 / 542.4->535.2
   italy:      { '0.20': 254.1, '0.50': 142.9, '1.00': 67.4 }, // 2026-11-19: 263.6->254.1 / 147.7->142.9 / 69.5->67.4
-  chile:      { '0.20': 1137.8, '0.50': 617.8, '1.00': 279.5 }, // 2026-11-19: 1835.9->1137.8 / 1017.2->617.8 / 451.6->279.5
+  chile:      { '0.20': 1138.8, '0.50': 619.1, '1.00': 280.8 }, // 2026-11-29 far-gate re-freeze: 1137.8->1138.8 / 617.8->619.1 / 279.5->280.8 (rupture-reach far gate)
   taiwan:     { '0.20': 898.7, '0.50': 674.4, '1.00': 342.2 }, // 2026-11-19: 1230.7->898.7 / 912.5->674.4 / 456.5->342.2
   newzealand: { '0.20': 520.4, '0.50': 336.0, '1.00': 155.3 }, // 2026-11-19: 889.4->520.4 / 536.1->336.0 / 245.4->155.3
   // Ecuador batch (2026-10-14): Quito anchors from the first v2 pack build

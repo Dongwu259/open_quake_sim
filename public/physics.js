@@ -4641,6 +4641,35 @@ Physics._pshaPointRuptures = function(sourceModel, siteLat, siteLng, srcLat, src
   }
 };
 
+/** Max horizontal distance reduction (km) any sub-fault of a source at
+ *  srcLat producing `mag` can achieve: the farthest lattice sub-centre
+ *  offset from the node plus the sub-disc radius — the exact mirror of the
+ *  _pshaPointRuptures lattice arithmetic above (kept in sync; analytic
+ *  anchors in tests/psha-far-gate.test.js). Engine far gates skip a cell
+ *  only when hd − reach > maxDistKm, so a rupture reaching inside the gate
+ *  from beyond it is no longer truncated (2026-11-29 far-gate extension —
+ *  closes the boundary registered in the convention batch header). The
+ *  planar sqrt(dyMax²+dxMax²) hypotenuse overestimates the haversine
+ *  hypotenuse by O(0.1 km) at these offsets — conservative on the include
+ *  side, so no rupture truly reaching inside maxDistKm is ever skipped. */
+Physics._pshaCellReachKm = function(sourceModel, srcLat, mag, srcType) {
+  var dims = Physics.faultDimensions(mag, srcType);
+  var deg = (sourceModel && sourceModel.grid && sourceModel.grid.deg) ? sourceModel.grid.deg : 0.25;
+  var cosLat = Math.max(0.05, Math.cos(srcLat * Math.PI / 180));
+  var refArea = deg * deg * Physics.EARTH_R * Physics.EARTH_R * (Math.PI / 180) * (Math.PI / 180) * cosLat;
+  var K = Math.max(1, Math.min(Physics.PSHA_SUBFAULT_MAX, Math.ceil(dims.area / refArea)));
+  if (K === 1) return Math.sqrt(dims.area / Math.PI);
+  var nL = Math.max(1, Math.ceil(Math.sqrt(K * dims.L / dims.W)));
+  var nW = Math.max(1, Math.ceil(K / nL));
+  while (nL * nW > Physics.PSHA_SUBFAULT_MAX) {
+    if (nL >= nW && nL > 1) nL--; else if (nW > 1) nW--; else break;
+  }
+  var rSub = Math.sqrt(dims.area / (nL * nW * Math.PI));
+  var dyMax = dims.L * (nL - 1) / (2 * nL); // N-S (long-axis) extreme offset
+  var dxMax = dims.W * (nW - 1) / (2 * nW); // E-W extreme offset
+  return Math.sqrt(dyMax * dyMax + dxMax * dxMax) + rSub;
+};
+
 /** v3-pack extra source blocks (UCERF3 batch B, 2026-10-12):
  *  - gridMfdSources: point sources carrying an explicit incremental MFD
  *    ([[magCenter, ratePerYr], ...]) instead of a GR a/b pair — consumed like
@@ -4662,12 +4691,16 @@ Physics._pshaV3SourcesEach = function(sourceModel, site, maxDistKm, cb, opts) {
     for (var gi = 0; gi < gm.length; gi++) {
       var n = gm[gi];
       var hd = Physics.haversineDist(site.lat, site.lng, n.lat, n.lng);
-      if (hd > maxDistKm) continue;
+      var mMaxNode = -Infinity;
+      for (var bi0 = 0; bi0 < n.mfd.length; bi0++) if (n.mfd[bi0][0] > mMaxNode) mMaxNode = n.mfd[bi0][0];
+      // far gate extended to rupture reach (2026-11-29, per-entry inner gate)
+      if (hd > maxDistKm && hd - Physics._pshaCellReachKm(sourceModel, n.lat, mMaxNode, n.srcType || 'crustal') > maxDistKm) continue;
       var dep = n.depthKm != null ? n.depthKm : 6;
       var cls = n.srcType || 'crustal';
       for (var bi = 0; bi < n.mfd.length; bi++) {
         var rate = n.mfd[bi][1];
         if (!(rate > 0)) continue;
+        if (hd > maxDistKm && hd - Physics._pshaCellReachKm(sourceModel, n.lat, n.mfd[bi][0], cls) > maxDistKm) continue;
         // finite-rupture convention (2026-11-18): rate split exactly across
         // the magnitude's sub-fault lattice
         Physics._pshaPointRuptures(sourceModel, site.lat, site.lng, n.lat, n.lng, dep, n.mfd[bi][0], cls,
@@ -4802,23 +4835,28 @@ Physics.hazardCurve = function(sourceModel, site, imt, options) {
   }
 
   // gridded cells — each bin enumerates its finite-rupture sub-faults
-  // (_pshaPointRuptures, 2026-11-18 巨源距离代理整改; rate split exactly)
+  // (_pshaPointRuptures, 2026-11-18 巨源距离代理整改; rate split exactly).
+  // Far gate (2026-11-29 extension): skip only when the rupture cannot
+  // reach inside maxDistKm — hd − reach(mag) > maxDistKm — so a giant
+  // rupture extending past the gate from beyond it is no longer truncated.
+  // In-gate cells (hd ≤ maxDistKm) short-circuit and are untouched.
   var cells = sourceModel.cells || [];
   for (var ci = 0; ci < cells.length; ci++) {
     var c = cells[ci];
     var hd = Physics.haversineDist(site.lat, site.lng, c.lat, c.lng);
-    if (hd > maxDistKm) continue;
-    nCells++;
     var b = sourceModel.bValues[c.srcType];
     var mMax = (sourceModel.mMaxByClass || {})[c.srcType] || 7.5;
+    if (hd > maxDistKm && hd - Physics._pshaCellReachKm(sourceModel, c.lat, mMax, c.srcType) > maxDistKm) continue;
+    nCells++;
     if (!(b > 0) || !(c.rateMc > 0)) continue;
     var mLo = Math.ceil(mMin / mStep - 1e-9) * mStep;
     for (var m = mLo; m <= mMax + 1e-9; m += mStep) {
       // incremental rate of bin [m, m+mStep) from the GR survival function
       var lam = c.rateMc * (Math.pow(10, -b * (m - mc)) - Math.pow(10, -b * (m + mStep - mc)));
       if (!(lam > 1e-9)) continue;
-      nBins++;
       var mm = Math.min(m + mStep / 2, mMax);
+      if (hd > maxDistKm && hd - Physics._pshaCellReachKm(sourceModel, c.lat, mm, c.srcType) > maxDistKm) continue;
+      nBins++;
       Physics._pshaPointRuptures(sourceModel, site.lat, site.lng, c.lat, c.lng, c.depthKm, mm, c.srcType,
         function (rup, share) {
           accumulate(c.srcType, mm, rup, c.depthKm, lam * share);
@@ -4972,21 +5010,23 @@ Physics.hazardCurveTimeDependent = function(sourceModel, site, imt, options) {
   }
 
   // --- stationary background: GR grid cells + plain scenarios (Poisson) ---
+  // far gate extended to rupture reach (2026-11-29, same as hazardCurve)
   var cells = sourceModel.cells || [];
   for (var ci = 0; ci < cells.length; ci++) {
     var c = cells[ci];
     var hd = Physics.haversineDist(site.lat, site.lng, c.lat, c.lng);
-    if (hd > maxDistKm) continue;
-    nCells++;
     var b = sourceModel.bValues[c.srcType];
     var mMax = (sourceModel.mMaxByClass || {})[c.srcType] || 7.5;
+    if (hd > maxDistKm && hd - Physics._pshaCellReachKm(sourceModel, c.lat, mMax, c.srcType) > maxDistKm) continue;
+    nCells++;
     if (!(b > 0) || !(c.rateMc > 0)) continue;
     var mLo = Math.ceil(mMin / mStep - 1e-9) * mStep;
     for (var m = mLo; m <= mMax + 1e-9; m += mStep) {
       var lam = c.rateMc * (Math.pow(10, -b * (m - mc)) - Math.pow(10, -b * (m + mStep - mc)));
       if (!(lam > 1e-9)) continue;
-      nBins++;
       var mm = Math.min(m + mStep / 2, mMax);
+      if (hd > maxDistKm && hd - Physics._pshaCellReachKm(sourceModel, c.lat, mm, c.srcType) > maxDistKm) continue;
+      nBins++;
       // finite-rupture convention (2026-11-18): rate split exactly across
       // the magnitude's sub-fault lattice
       Physics._pshaPointRuptures(sourceModel, site.lat, site.lng, c.lat, c.lng, c.depthKm, mm, c.srcType,
@@ -5308,16 +5348,18 @@ Physics.deaggregate = function(sourceModel, site, imt, options) {
   for (var ci = 0; ci < cells.length; ci++) {
     var c = cells[ci];
     var hd = Physics.haversineDist(site.lat, site.lng, c.lat, c.lng);
-    if (hd > maxDistKm) continue;
-    nCells++;
     var b = sourceModel.bValues[c.srcType];
     var mMax = (sourceModel.mMaxByClass || {})[c.srcType] || 7.5;
+    // far gate extended to rupture reach (2026-11-29, same as hazardCurve)
+    if (hd > maxDistKm && hd - Physics._pshaCellReachKm(sourceModel, c.lat, mMax, c.srcType) > maxDistKm) continue;
+    nCells++;
     if (!(b > 0) || !(c.rateMc > 0)) continue;
     var mLo = Math.ceil(mMin / mStep - 1e-9) * mStep;
     for (var m = mLo; m <= mMax + 1e-9; m += mStep) {
       var lam = c.rateMc * (Math.pow(10, -b * (m - mc)) - Math.pow(10, -b * (m + mStep - mc)));
       if (!(lam > 1e-9)) continue;
       var mm = Math.min(m + mStep / 2, mMax);
+      if (hd > maxDistKm && hd - Physics._pshaCellReachKm(sourceModel, c.lat, mm, c.srcType) > maxDistKm) continue;
       // finite-rupture convention (2026-11-18): each sub-fault lands in its
       // own distance bin with its exact rate share
       Physics._pshaPointRuptures(sourceModel, site.lat, site.lng, c.lat, c.lng, c.depthKm, mm, c.srcType,

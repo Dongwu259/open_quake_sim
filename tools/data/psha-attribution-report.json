@@ -1,6 +1,6 @@
 {
  "schema": "quake-sim-psha-attribution-v1",
- "generatedAt": "2026-11-18T16:16:55.368Z",
+ "generatedAt": "2026-11-29T03:27:09.943Z",
  "basis": {
   "sourceModel": "quake-sim-psha-source-v2",
   "engine": "Physics.hazardCurve (pgv, Vs30=600, extended level grid identical to the frozen comparison)",
@@ -303,7 +303,7 @@
      "tokyoInland": 0
     },
     "scenarioShareTotal": 0.6021,
-    "additivityResidual": 2.28e-14
+    "additivityResidual": 2.7e-14
    }
   },
   {
@@ -820,7 +820,7 @@
       "ratioOursOverJshis": 0.128
      },
      "1000": {
-      "oursPgvCmS": 20.6,
+      "oursPgvCmS": 20.7,
       "jshisPgvCmS": 133.6,
       "ratioOursOverJshis": 0.155
      },

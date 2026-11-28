@@ -1,6 +1,6 @@
 {
  "schema": "quake-sim-nz-deagg-mode-comparison-v1",
- "frozenAt": "2026-11-18",
+ "frozenAt": "2026-11-29",
  "preregistration": "see tools/scorecard-nz-deagg-mode.js header (frozen 2026-11-16, before first run)",
  "officialArtifact": "tools/data/nshmnz/nshm-v104-disagg-modes.json",
  "vs30": 750,
@@ -32,14 +32,14 @@
       "magHi": 7.5,
       "rLo": 200,
       "rHi": 300,
-      "meanMag": 7.24108,
-      "meanRrupKm": 252.545,
-      "meanEps": 0.94085,
-      "sharePct": 12.895
+      "meanMag": 7.24111,
+      "meanRrupKm": 252.542,
+      "meanEps": 0.941603,
+      "sharePct": 12.8794
      },
      "distInTopBin": false,
      "magWithin0p7": true,
-     "ourTopSharePct": 12.895
+     "ourTopSharePct": 12.8794
     },
     "rp2475": {
      "officialMode": {
@@ -53,14 +53,14 @@
       "magHi": 7.5,
       "rLo": 200,
       "rHi": 300,
-      "meanMag": 7.26586,
-      "meanRrupKm": 249.548,
-      "meanEps": 1.68449,
-      "sharePct": 15.3553
+      "meanMag": 7.26588,
+      "meanRrupKm": 249.546,
+      "meanEps": 1.68497,
+      "sharePct": 15.3383
      },
      "distInTopBin": false,
      "magWithin0p7": true,
-     "ourTopSharePct": 15.3553
+     "ourTopSharePct": 15.3383
     }
    }
   },
@@ -134,14 +134,14 @@
       "magHi": 7.5,
       "rLo": 100,
       "rHi": 150,
-      "meanMag": 7.25776,
+      "meanMag": 7.25777,
       "meanRrupKm": 122.699,
-      "meanEps": 1.10242,
-      "sharePct": 6.08672
+      "meanEps": 1.10251,
+      "sharePct": 6.08577
      },
      "distInTopBin": true,
      "magWithin0p7": false,
-     "ourTopSharePct": 6.08672
+     "ourTopSharePct": 6.08577
     },
     "rp2475": {
      "officialMode": {
@@ -157,12 +157,12 @@
       "rHi": 150,
       "meanMag": 7.75989,
       "meanRrupKm": 121.248,
-      "meanEps": 1.466,
-      "sharePct": 6.11153
+      "meanEps": 1.46603,
+      "sharePct": 6.11121
      },
      "distInTopBin": true,
      "magWithin0p7": false,
-     "ourTopSharePct": 6.11153
+     "ourTopSharePct": 6.11121
     }
    }
   },
@@ -185,12 +185,12 @@
       "rHi": 150,
       "meanMag": 6.7533,
       "meanRrupKm": 118.381,
-      "meanEps": 1.10959,
-      "sharePct": 6.58674
+      "meanEps": 1.1096,
+      "sharePct": 6.58666
      },
      "distInTopBin": false,
      "magWithin0p7": false,
-     "ourTopSharePct": 6.58674
+     "ourTopSharePct": 6.58666
     },
     "rp2475": {
      "officialMode": {
@@ -206,12 +206,12 @@
       "rHi": 100,
       "meanMag": 6.75294,
       "meanRrupKm": 88.0794,
-      "meanEps": 1.3082,
-      "sharePct": 7.96987
+      "meanEps": 1.30821,
+      "sharePct": 7.96985
      },
      "distInTopBin": false,
      "magWithin0p7": false,
-     "ourTopSharePct": 7.96987
+     "ourTopSharePct": 7.96985
     }
    }
   },
@@ -234,12 +234,12 @@
       "rHi": 50,
       "meanMag": 6.76608,
       "meanRrupKm": 37.5541,
-      "meanEps": 1.25175,
-      "sharePct": 8.71211
+      "meanEps": 1.25176,
+      "sharePct": 8.71197
      },
      "distInTopBin": false,
      "magWithin0p7": false,
-     "ourTopSharePct": 8.71211
+     "ourTopSharePct": 8.71197
     },
     "rp2475": {
      "officialMode": {
@@ -256,11 +256,11 @@
       "meanMag": 7.25847,
       "meanRrupKm": 37.6124,
       "meanEps": 1.58532,
-      "sharePct": 9.34429
+      "sharePct": 9.34426
      },
      "distInTopBin": false,
      "magWithin0p7": false,
-     "ourTopSharePct": 9.34429
+     "ourTopSharePct": 9.34426
     }
    }
   },
@@ -283,12 +283,12 @@
       "rHi": 20,
       "meanMag": 5.74038,
       "meanRrupKm": 15.2725,
-      "meanEps": 0.83272,
-      "sharePct": 15.9004
+      "meanEps": 0.832728,
+      "sharePct": 15.9002
      },
      "distInTopBin": false,
      "magWithin0p7": false,
-     "ourTopSharePct": 15.9004
+     "ourTopSharePct": 15.9002
     },
     "rp2475": {
      "officialMode": {
@@ -304,7 +304,7 @@
       "rHi": 20,
       "meanMag": 6.24169,
       "meanRrupKm": 13.508,
-      "meanEps": 1.25501,
+      "meanEps": 1.25502,
       "sharePct": 13.9799
      },
      "distInTopBin": false,

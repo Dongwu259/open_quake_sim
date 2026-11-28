@@ -65,6 +65,17 @@
 // re-judged mechanically by the same preregistered gates — frozen as
 // measured, never hand-set.
 // ──────────────────────────────────────────────────────────────────────────
+// ── 2026-11-29 far-gate re-measurement amendment (disclosed BEFORE the re-run) ─
+// The engine far gate moved from centre distance to rupture reach (skip iff
+// hd − Physics._pshaCellReachKm(mag) > maxDistKm; in-gate cells untouched,
+// purely additive — preregistration frozen in tests/psha-far-gate.test.js
+// BEFORE the first post-change run; closes the known boundary registered in
+// the 2026-11-18 convention batch header). This report's OUR-side numbers
+// are re-measured under the extended gate and re-frozen; the official /
+// J-SHIS side stays byte-unchanged (embedded --offline curves or locally
+// frozen extraction artifacts). Verdicts re-judged mechanically by the same
+// preregistered gates — frozen as measured, never hand-set.
+// ──────────────────────────────────────────────────────────────────────────────
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');

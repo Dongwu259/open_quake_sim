@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#0a0e1a">
 <meta name="description" content="Earthquake Simulator Pro v7.1，面向日本并含全球六区域的可复现地震与海啸情景模拟器。包含多种GMPE、矩守恒有限断层、JMA逐站独立验证、非线性浅水方程、科研结果对比和SREV式实时TTS。">
 <meta name="keywords" content="earthquake simulator,地震模拟,震度,地震波,日本地震,GMPE,Shindo,JMA">
-<meta property="og:title" content="Earthquake Simulator Pro v7.1 — 地震与海啸情景模拟">
+<meta property="og:title" content="Earthquake Simulator Pro v7.1.1 — 地震与海啸情景模拟">
 <meta property="og:description" content="Web-based earthquake simulation for Japan. Real physics engine with 6 GMPE models, finite fault editor, TTS bulletin broadcast, and real-time monitoring from 5 data sources.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quake-sim.example.com/">
 <meta property="og:image" content="https://quake-sim.example.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Earthquake Simulator Pro v7.1">
+<meta name="twitter:title" content="Earthquake Simulator Pro v7.1.1">
 <meta name="twitter:description" content="Real-time earthquake wave propagation simulator for Japan. 6 GMPE, TTS bulletin, PWA offline.">
 <meta name="twitter:image" content="https://quake-sim.example.com/og-image.png">
 <link rel="canonical" href="https://quake-sim.example.com/">
@@ -21,23 +21,23 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="QuakeSim">
-<link rel="manifest" href="manifest.json?v=81a867">
+<link rel="manifest" href="manifest.json?v=ca09b2">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<title>日本地震模拟器 v7.1 | Earthquake Simulator Pro</title>
+<title>日本地震模拟器 v7.1.1 | Earthquake Simulator Pro</title>
 <link rel="stylesheet" href="leaflet/leaflet.css?v=f885c4">
 <link rel="stylesheet" href="style.css?v=c6f65a">
 <link rel="preload" href="leaflet/leaflet.js?v=5a640f" as="script">
-<link rel="preload" href="app.js?v=aee1b4" as="script">
+<link rel="preload" href="app.js?v=e38763" as="script">
 <link rel="preload" href="style.css?v=c6f65a" as="style">
 <link rel="preload" href="config.js?v=42c183" as="script">
-<link rel="preload" href="physics.js?v=6d6e9b" as="script">
+<link rel="preload" href="physics.js?v=d4b4e6" as="script">
 </head>
 <body>
 <a href="#map" class="skip-link" data-i18n="aria.skip">跳转到内容</a>
 <div id="app" role="application" aria-label="Earthquake Simulator">
   <div id="sidebar" role="complementary" aria-label="控制面板">
     <div id="sidebar-header">
-      <h1 data-i18n="app.title">日本地震模拟器 v7.1</h1>
+      <h1 data-i18n="app.title">日本地震模拟器 v7.1.1</h1>
       <div id="build-ver" style="font-size:.65em;color:var(--text-secondary);opacity:.5;margin-top:-2px" data-sw="sw.js=v595277">(······)</div>
       <button id="btn-report-page" class="report-entry-btn" type="button" data-i18n="report.entry_btn">📋 体验报告</button>
       <button id="btn-help" class="help-link" type="button" data-i18n="help.title">使用帮助</button>
@@ -755,9 +755,9 @@
 <script src="research.js?v=3ee192"></script>
 <script src="data-catalog.js?v=bee20f"></script>
 <script src="grid-package.js?v=865d26"></script>
-<script src="i18n.js?v=d24cc3"></script>
+<script src="i18n.js?v=9472f0"></script>
 <script src="dc3d.js?v=2865dd"></script>
-<script src="physics.js?v=6d6e9b"></script>
+<script src="physics.js?v=d4b4e6"></script>
 <script src="tsunami-solver-host.js?v=2432a8"></script>
 <script src="ensemble-solver-host.js?v=153d61"></script>
 <script src="tsunami-validation.js?v=45a850"></script>
@@ -894,8 +894,8 @@ window._ensureScript = function(globalName, key) {
     </button>
     <button id="btn-promo-whatsnew" class="promo-whatsnew-btn" type="button">
       <span class="promo-whatsnew-spark" aria-hidden="true">✨</span>
-      <span data-i18n="promo.whatsnew_entry">看看 v7.1 更新了什么</span>
-      <span class="promo-whatsnew-badge">v7.1</span>
+      <span data-i18n="promo.whatsnew_entry">看看 v7.1.1 更新了什么</span>
+      <span class="promo-whatsnew-badge">v7.1.1</span>
     </button>
     <a class="promo-github-btn" href="https://github.com/Dongwu259/open_quake_sim" target="_blank" rel="noopener noreferrer" data-i18n-aria="promo.github_aria" aria-label="GitHub">
       <svg class="promo-github-logo" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -932,12 +932,22 @@ window._ensureScript = function(globalName, key) {
         <span class="wn-epi"></span>
       </div>
       <div class="whatsnew-hero-copy">
-        <h2 id="whatsnew-title" data-i18n="whatsnew.title">v7.1 更新</h2>
+        <h2 id="whatsnew-title" data-i18n="whatsnew.title">v7.1.1 更新</h2>
         <p data-i18n="whatsnew.subtitle">全球六区域 × NGA-West2/NGA-Sub 五模型 × UCERF3 时间依赖 PSHA</p>
       </div>
       <div class="wn-waves" aria-hidden="true"><span></span><span></span></div>
     </div>
     <div class="whatsnew-cards">
+    
+<div class="wn-card">
+    
+  <span class="wn-icon wn-icon-live" aria-hidden="true"><i></i><i></i></span>
+    
+  <h3 data-i18n="whatsnew.f0_t">PSHA 远门扩展</h3>
+    
+  <p data-i18n="whatsnew.f0_d">远门从「格元中心距离」改为「破裂可达距离」——境外延伸进 500km 内的巨型破裂不再被截断(智利 M9.5 带 +0.1%,其余生产锚在冻结精度内不变,1,456 项测试全绿)。</p>
+    
+</div>
       <div class="wn-card">
         <span class="wn-icon wn-icon-live" aria-hidden="true"><i></i><i></i></span>
         <h3 data-i18n="whatsnew.f7_t">J-SHIS 对照整改 (R8)</h3>
@@ -986,7 +996,7 @@ window._ensureScript = function(globalName, key) {
 </div>
 <script src="settings.js?v=f85b22"></script>
 <script src="presets-catalog.js?v=428b4d"></script>
-  <script src="app.js?v=aee1b4"></script>
+  <script src="app.js?v=e38763"></script>
 <script src="aftershock.js?v=e29837"></script>
 <script src="rt-data.js?v=6780e5"></script>
 <script src="rt-kmoni.js?v=b581c5"></script>

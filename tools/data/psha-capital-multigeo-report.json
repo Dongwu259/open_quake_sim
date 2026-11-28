@@ -1,6 +1,6 @@
 {
  "schema": "quake-sim-psha-capital-multigeo-v1",
- "generatedAt": "2026-11-18T16:30:06.878Z",
+ "generatedAt": "2026-11-29T03:27:19.874Z",
  "preRegistered": {
   "note": "hypotheses H-A0..H-A5, the arm set, the weighting design and the adoption rule were written into tools/psha-capital-multigeo.js BEFORE the first measured run; verdicts and the adoption decision are computed mechanically. Frozen MEASUREMENT, not a calibration input (data-honesty rule).",
   "discovery": "shipped tokyoInland scenario carried no geometry since v1 — engine fallback (s.lat ?? 0) = Null Island, ~zero contribution; R8 LND ratios were measured with the capital source absent",
@@ -101,8 +101,8 @@
      "site": "kochi",
      "r8": 0.523,
      "current": 0.511,
-     "multi": 0.517,
-     "delta": 0.006
+     "multi": 0.518,
+     "delta": 0.007
     },
     {
      "site": "nagoya",
@@ -477,7 +477,7 @@
      "475": {
       "jshisPgvCmS": 12.7,
       "oursPgvCmS": 6.5,
-      "ratioOursOverJshis": 0.514
+      "ratioOursOverJshis": 0.515
      },
      "2500": {
       "jshisPgvCmS": 24.3,
@@ -488,8 +488,8 @@
     "lndMulti": {
      "475": {
       "jshisPgvCmS": 12.7,
-      "oursPgvCmS": 6.5,
-      "ratioOursOverJshis": 0.517
+      "oursPgvCmS": 6.6,
+      "ratioOursOverJshis": 0.518
      },
      "2500": {
       "jshisPgvCmS": 24.3,
@@ -500,8 +500,8 @@
     "lndMultiEqual": {
      "475": {
       "jshisPgvCmS": 12.7,
-      "oursPgvCmS": 6.5,
-      "ratioOursOverJshis": 0.517
+      "oursPgvCmS": 6.6,
+      "ratioOursOverJshis": 0.518
      },
      "2500": {
       "jshisPgvCmS": 24.3,

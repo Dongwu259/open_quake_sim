@@ -1,6 +1,6 @@
 {
  "schema": "quake-sim-nz-epistemic-width-v1",
- "frozenAt": "2026-11-18",
+ "frozenAt": "2026-11-29",
  "preregistration": "see tools/scorecard-nz-epistemic-width.js header (frozen 2026-11-16, before first successful run)",
  "official": {
   "endpoint": "https://nshm-api.gns.cri.nz/kororaa-app-api/graphql",
@@ -51,34 +51,34 @@
    "ours": {
     "pga": {
      "rp475": {
-      "imMin": 218.679,
-      "imMax": 219.01,
-      "ourMeanIm": 218.798,
+      "imMin": 218.681,
+      "imMax": 219.012,
+      "ourMeanIm": 218.8,
       "offMeanIm": 856.107,
-      "width": 0.000656829
+      "width": 0.000656802
      },
      "rp2500": {
-      "imMin": 459.606,
+      "imMin": 459.607,
       "imMax": 459.748,
       "ourMeanIm": 459.649,
       "offMeanIm": 1748.4,
-      "width": 0.000133531
+      "width": 0.00013353
      }
     },
     "sa10": {
      "rp475": {
-      "imMin": 154.129,
-      "imMax": 157.317,
-      "ourMeanIm": 155.381,
+      "imMin": 154.141,
+      "imMax": 157.335,
+      "ourMeanIm": 155.398,
       "offMeanIm": 670.597,
-      "width": 0.00889173
+      "width": 0.00890682
      },
      "rp2500": {
-      "imMin": 326.765,
-      "imMax": 328.997,
-      "ourMeanIm": 327.528,
+      "imMin": 326.773,
+      "imMax": 329.005,
+      "ourMeanIm": 327.536,
       "offMeanIm": 1413.21,
-      "width": 0.00295554
+      "width": 0.00295668
      }
     }
    },
@@ -91,18 +91,18 @@
    ],
    "branchImsGal": {
     "rp475": [
-     154.129,
-     154.798,
-     156.136,
-     154.292,
-     157.317
+     154.141,
+     154.81,
+     156.167,
+     154.304,
+     157.335
     ],
     "rp2500": [
-     326.765,
-     327.108,
-     327.558,
-     326.884,
-     328.997
+     326.773,
+     327.115,
+     327.569,
+     326.892,
+     329.005
     ]
    }
   },
@@ -141,34 +141,34 @@
    "ours": {
     "pga": {
      "rp475": {
-      "imMin": 59.2205,
-      "imMax": 73.4579,
-      "ourMeanIm": 65.8462,
+      "imMin": 59.2751,
+      "imMax": 73.4917,
+      "ourMeanIm": 65.891,
       "offMeanIm": 95.4722,
-      "width": 0.093566
+      "width": 0.093366
      },
      "rp2500": {
-      "imMin": 117.431,
-      "imMax": 139.908,
-      "ourMeanIm": 129.3,
+      "imMin": 117.502,
+      "imMax": 139.957,
+      "ourMeanIm": 129.356,
       "offMeanIm": 219.119,
-      "width": 0.0760579
+      "width": 0.0759483
      }
     },
     "sa10": {
      "rp475": {
-      "imMin": 56.554,
-      "imMax": 75.8889,
-      "ourMeanIm": 66.0569,
+      "imMin": 56.651,
+      "imMax": 76.0119,
+      "ourMeanIm": 66.1572,
       "offMeanIm": 90.7105,
-      "width": 0.127715
+      "width": 0.127674
      },
      "rp2500": {
-      "imMin": 108.081,
-      "imMax": 146.514,
-      "ourMeanIm": 128.319,
+      "imMin": 108.233,
+      "imMax": 146.621,
+      "ourMeanIm": 128.449,
       "offMeanIm": 201.826,
-      "width": 0.132128
+      "width": 0.131836
      }
     }
    },
@@ -181,18 +181,18 @@
    ],
    "branchImsGal": {
     "rp475": [
-     56.554,
-     63.1876,
-     75.8889,
-     62.4151,
-     74.0827
+     56.651,
+     63.2671,
+     76.0119,
+     62.5018,
+     74.1928
     ],
     "rp2500": [
-     108.081,
-     120.989,
-     141.284,
-     122.913,
-     146.514
+     108.233,
+     121.112,
+     141.409,
+     123.038,
+     146.621
     ]
    }
   },
@@ -247,16 +247,16 @@
     },
     "sa10": {
      "rp475": {
-      "imMin": 344.689,
-      "imMax": 438.669,
+      "imMin": 344.69,
+      "imMax": 438.67,
       "ourMeanIm": 378.887,
       "offMeanIm": 268.21,
-      "width": 0.10471
+      "width": 0.104709
      },
      "rp2500": {
       "imMin": 644.109,
       "imMax": 834.526,
-      "ourMeanIm": 707.31,
+      "ourMeanIm": 707.311,
       "offMeanIm": 566.292,
       "width": 0.11248
      }
@@ -273,15 +273,15 @@
     "rp475": [
      349.617,
      374.775,
-     438.669,
-     438.499,
-     344.689
+     438.67,
+     438.5,
+     344.69
     ],
     "rp2500": [
      644.109,
      680.567,
      834.526,
-     834.476,
+     834.477,
      655.082
     ]
    }
@@ -321,15 +321,15 @@
    "ours": {
     "pga": {
      "rp475": {
-      "imMin": 178.355,
-      "imMax": 186.715,
-      "ourMeanIm": 181.848,
+      "imMin": 178.357,
+      "imMax": 186.716,
+      "ourMeanIm": 181.849,
       "offMeanIm": 419.759,
-      "width": 0.0198933
+      "width": 0.0198928
      },
      "rp2500": {
       "imMin": 385.741,
-      "imMax": 395.945,
+      "imMax": 395.946,
       "ourMeanIm": 389.31,
       "offMeanIm": 866.927,
       "width": 0.0113394
@@ -337,18 +337,18 @@
     },
     "sa10": {
      "rp475": {
-      "imMin": 121.701,
-      "imMax": 132.942,
-      "ourMeanIm": 127.396,
+      "imMin": 121.712,
+      "imMax": 132.966,
+      "ourMeanIm": 127.417,
       "offMeanIm": 350.559,
-      "width": 0.0383681
+      "width": 0.0384067
      },
      "rp2500": {
-      "imMin": 264.475,
-      "imMax": 279.411,
-      "ourMeanIm": 271.551,
+      "imMin": 264.48,
+      "imMax": 279.418,
+      "ourMeanIm": 271.557,
       "offMeanIm": 735.104,
-      "width": 0.0238592
+      "width": 0.0238623
      }
     }
    },
@@ -361,18 +361,18 @@
    ],
    "branchImsGal": {
     "rp475": [
-     121.701,
-     126.719,
-     130.091,
-     125.458,
-     132.942
+     121.712,
+     126.727,
+     130.148,
+     125.466,
+     132.966
     ],
     "rp2500": [
-     264.475,
-     270.521,
-     272.542,
-     269.948,
-     279.411
+     264.48,
+     270.525,
+     272.557,
+     269.952,
+     279.418
     ]
    }
   },
@@ -411,34 +411,34 @@
    "ours": {
     "pga": {
      "rp475": {
-      "imMin": 204.023,
-      "imMax": 243.071,
-      "ourMeanIm": 222.676,
+      "imMin": 204.024,
+      "imMax": 243.072,
+      "ourMeanIm": 222.677,
       "offMeanIm": 350.549,
-      "width": 0.0760549
+      "width": 0.0760532
      },
      "rp2500": {
-      "imMin": 386.574,
-      "imMax": 476.341,
+      "imMin": 386.575,
+      "imMax": 476.342,
       "ourMeanIm": 428.921,
       "offMeanIm": 694.725,
-      "width": 0.0906852
+      "width": 0.0906846
      }
     },
     "sa10": {
      "rp475": {
-      "imMin": 124.022,
-      "imMax": 157.235,
-      "ourMeanIm": 139.682,
+      "imMin": 124.043,
+      "imMax": 157.25,
+      "ourMeanIm": 139.698,
       "offMeanIm": 315.334,
-      "width": 0.103051
+      "width": 0.103021
      },
      "rp2500": {
-      "imMin": 270.363,
-      "imMax": 343.518,
-      "ourMeanIm": 303.706,
+      "imMin": 270.375,
+      "imMax": 343.525,
+      "ourMeanIm": 303.715,
       "offMeanIm": 648.692,
-      "width": 0.104003
+      "width": 0.103991
      }
     }
    },
@@ -451,18 +451,18 @@
    ],
    "branchImsGal": {
     "rp475": [
-     124.022,
-     137.005,
-     157.235,
-     154.579,
-     140.36
+     124.043,
+     137.02,
+     157.25,
+     154.592,
+     140.377
     ],
     "rp2500": [
-     270.363,
-     296.604,
-     343.518,
-     342.236,
-     300.548
+     270.375,
+     296.613,
+     343.525,
+     342.243,
+     300.557
     ]
    }
   },
@@ -501,34 +501,34 @@
    "ours": {
     "pga": {
      "rp475": {
-      "imMin": 61.1223,
-      "imMax": 65.1924,
-      "ourMeanIm": 62.6909,
+      "imMin": 61.1268,
+      "imMax": 65.1995,
+      "ourMeanIm": 62.6957,
       "offMeanIm": 248.637,
-      "width": 0.0279974
+      "width": 0.0280127
      },
      "rp2500": {
-      "imMin": 142.784,
-      "imMax": 145.67,
-      "ourMeanIm": 144.226,
+      "imMin": 142.787,
+      "imMax": 145.673,
+      "ourMeanIm": 144.229,
       "offMeanIm": 485.28,
-      "width": 0.00869104
+      "width": 0.00869012
      }
     },
     "sa10": {
      "rp475": {
-      "imMin": 57.6179,
-      "imMax": 67.1474,
-      "ourMeanIm": 61.3897,
+      "imMin": 57.6548,
+      "imMax": 67.4634,
+      "ourMeanIm": 61.5092,
       "offMeanIm": 228.861,
-      "width": 0.0664716
+      "width": 0.0682327
      },
      "rp2500": {
-      "imMin": 129.652,
-      "imMax": 141.981,
-      "ourMeanIm": 135.221,
+      "imMin": 129.672,
+      "imMax": 142.063,
+      "ourMeanIm": 135.282,
       "offMeanIm": 461.126,
-      "width": 0.0394488
+      "width": 0.0396355
      }
     }
    },
@@ -541,18 +541,18 @@
    ],
    "branchImsGal": {
     "rp475": [
-     57.6179,
-     59.2817,
-     67.1474,
-     58.2594,
-     65.1429
+     57.6548,
+     59.302,
+     67.4634,
+     58.2744,
+     65.3154
     ],
     "rp2500": [
-     129.652,
-     132.316,
-     139.878,
-     131.588,
-     141.981
+     129.672,
+     132.33,
+     140.05,
+     131.601,
+     142.063
     ]
    }
   }
@@ -560,43 +560,43 @@
  "widths": {
   "WLG|pga|rp475": {
    "off": 0.393545,
-   "ours": 0.000656829,
-   "meanRatio": 0.255574
+   "ours": 0.000656802,
+   "meanRatio": 0.255576
   },
   "WLG|pga|rp2500": {
    "off": 0.397763,
-   "ours": 0.000133531,
-   "meanRatio": 0.262896
+   "ours": 0.00013353,
+   "meanRatio": 0.262897
   },
   "WLG|sa10|rp475": {
    "off": 0.340912,
-   "ours": 0.00889173,
-   "meanRatio": 0.231706
+   "ours": 0.00890682,
+   "meanRatio": 0.231731
   },
   "WLG|sa10|rp2500": {
    "off": 0.335605,
-   "ours": 0.00295554,
-   "meanRatio": 0.231762
+   "ours": 0.00295668,
+   "meanRatio": 0.231768
   },
   "AKL|pga|rp475": {
    "off": 0.438145,
-   "ours": 0.093566,
-   "meanRatio": 0.68969
+   "ours": 0.093366,
+   "meanRatio": 0.690159
   },
   "AKL|pga|rp2500": {
    "off": 0.440512,
-   "ours": 0.0760579,
-   "meanRatio": 0.590092
+   "ours": 0.0759483,
+   "meanRatio": 0.590348
   },
   "AKL|sa10|rp475": {
    "off": 0.296252,
-   "ours": 0.127715,
-   "meanRatio": 0.728216
+   "ours": 0.127674,
+   "meanRatio": 0.729322
   },
   "AKL|sa10|rp2500": {
    "off": 0.317406,
-   "ours": 0.132128,
-   "meanRatio": 0.635788
+   "ours": 0.131836,
+   "meanRatio": 0.636433
   },
   "CHC|pga|rp475": {
    "off": 0.425444,
@@ -610,7 +610,7 @@
   },
   "CHC|sa10|rp475": {
    "off": 0.364495,
-   "ours": 0.10471,
+   "ours": 0.104709,
    "meanRatio": 1.41265
   },
   "CHC|sa10|rp2500": {
@@ -620,8 +620,8 @@
   },
   "NSN|pga|rp475": {
    "off": 0.331708,
-   "ours": 0.0198933,
-   "meanRatio": 0.433221
+   "ours": 0.0198928,
+   "meanRatio": 0.433223
   },
   "NSN|pga|rp2500": {
    "off": 0.358448,
@@ -630,53 +630,53 @@
   },
   "NSN|sa10|rp475": {
    "off": 0.290842,
-   "ours": 0.0383681,
-   "meanRatio": 0.363409
+   "ours": 0.0384067,
+   "meanRatio": 0.363467
   },
   "NSN|sa10|rp2500": {
    "off": 0.29621,
-   "ours": 0.0238592,
-   "meanRatio": 0.369405
+   "ours": 0.0238623,
+   "meanRatio": 0.369413
   },
   "ZQN|pga|rp475": {
    "off": 0.349394,
-   "ours": 0.0760549,
-   "meanRatio": 0.63522
+   "ours": 0.0760532,
+   "meanRatio": 0.635223
   },
   "ZQN|pga|rp2500": {
    "off": 0.335353,
-   "ours": 0.0906852,
-   "meanRatio": 0.617396
+   "ours": 0.0906846,
+   "meanRatio": 0.617397
   },
   "ZQN|sa10|rp475": {
    "off": 0.358522,
-   "ours": 0.103051,
-   "meanRatio": 0.442963
+   "ours": 0.103021,
+   "meanRatio": 0.443016
   },
   "ZQN|sa10|rp2500": {
    "off": 0.352362,
-   "ours": 0.104003,
-   "meanRatio": 0.468182
+   "ours": 0.103991,
+   "meanRatio": 0.468195
   },
   "IVC|pga|rp475": {
    "off": 0.350192,
-   "ours": 0.0279974,
-   "meanRatio": 0.252139
+   "ours": 0.0280127,
+   "meanRatio": 0.252158
   },
   "IVC|pga|rp2500": {
    "off": 0.32862,
-   "ours": 0.00869104,
-   "meanRatio": 0.297201
+   "ours": 0.00869012,
+   "meanRatio": 0.297208
   },
   "IVC|sa10|rp475": {
    "off": 0.345432,
-   "ours": 0.0664716,
-   "meanRatio": 0.26824
+   "ours": 0.0682327,
+   "meanRatio": 0.268763
   },
   "IVC|sa10|rp2500": {
    "off": 0.31914,
-   "ours": 0.0394488,
-   "meanRatio": 0.293241
+   "ours": 0.0396355,
+   "meanRatio": 0.293372
   }
  },
  "note": "MEASUREMENT ONLY — no calibration, no pack change; quantifies the structural gap between our 5-branch approximation and the official epistemic tree",
@@ -686,7 +686,7 @@
   "H3_broadband_sa10": true
  },
  "findings": [
-  "width comparison at RP475 PGA (ours log10 max/min vs official log10 P90/P10): WLG 0.001/0.394, AKL 0.094/0.438, CHC 0.087/0.425, NSN 0.020/0.332, ZQN 0.076/0.349, IVC 0.028/0.350",
+  "width comparison at RP475 PGA (ours log10 max/min vs official log10 P90/P10): WLG 0.001/0.394, AKL 0.093/0.438, CHC 0.087/0.425, NSN 0.020/0.332, ZQN 0.076/0.349, IVC 0.028/0.350",
   "our mean vs official mean at WLG RP475 PGA: ratio 0.256; official band [P10 492.9 .. P90 1219.8 gal] vs our mean 218.8 gal"
  ]
 }
