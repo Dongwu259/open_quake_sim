@@ -3,7 +3,7 @@
   "info": {
     "title": "Earthquake Simulator Pro API",
     "description": "REST API for earthquake simulation, TTS bulletin generation, station catalog, and real-time seismic data streaming for Japan.",
-    "version": "7.1.1",
+    "version": "7.2.0",
     "contact": {
       "url": "http://localhost:3000/api-docs"
     }
@@ -3164,6 +3164,193 @@
             "description": "Rate limit exceeded (30/min/IP)"
           }
         }
+      }
+    },
+    "/api/version": {
+      "get": {
+        "tags": [
+          "Utility"
+        ],
+        "summary": "Deployed build identity (version + SW marker)",
+        "description": "Live from disk: package.json version and the sw.js CACHE_VERSION the server is currently serving. No auth (same class as /health); the service worker passes /api/* network-first so an update check is always fresh. Consumed by the About dialog update check.",
+        "responses": {
+          "200": {
+            "description": "Build identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "appVersion": {
+                      "type": "string",
+                      "description": "package.json version of the deployed build",
+                      "example": "7.1.1"
+                    },
+                    "sw": {
+                      "type": "string",
+                      "description": "sw.js CACHE_VERSION of the deployed build",
+                      "example": "qs-cache-v812645"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/update/check": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Server self-update: diff against the latest mirror tag",
+        "description": "Fetches the latest tag of the open GitHub mirror, diffs its git tree (blob sha1 per file) against the local deployment, and returns {added, modified, deleted, protected}. Server-owned runtime state (settings/users/keys/logs/recordings, synced with sync-client.py DEFAULT_EXCLUDE) is reported as protected and never planned. Rate limit 6/min/IP. X-Auth-Token: app admin password.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Diff report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing/wrong admin password (X-Auth-Token)"
+          },
+          "429": {
+            "description": "Rate limited (6/min/IP)"
+          },
+          "502": {
+            "description": "GitHub transport error (offline mirror etc.)"
+          }
+        },
+        "security": [
+          {
+            "adminPassword": []
+          }
+        ]
+      }
+    },
+    "/api/admin/update/apply": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Server self-update: stage, verify, swap",
+        "description": "Re-runs the diff, downloads every planned file from the tag, verifies each git blob sha1 (any failure aborts BEFORE the first write), backs up replaced/deleted files under .update-backup/<id>/ (with a rollback manifest), atomically renames the staged files into place, removes deleted files and records .update-state.json. server.js changes need a process restart to take effect.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Applied report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing/wrong admin password (X-Auth-Token)"
+          },
+          "429": {
+            "description": "Rate limited (6/min/IP)"
+          },
+          "502": {
+            "description": "GitHub transport error (offline mirror etc.)"
+          }
+        },
+        "security": [
+          {
+            "adminPassword": []
+          }
+        ]
+      }
+    },
+    "/api/admin/update/rollback": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Server self-update: restore the last backup",
+        "description": "Restores the most recent .update-backup/<id>/ manifest: replaced/deleted files are written back from the backup, added files are removed.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rollback report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing/wrong admin password (X-Auth-Token)"
+          },
+          "429": {
+            "description": "Rate limited (6/min/IP)"
+          },
+          "502": {
+            "description": "GitHub transport error (offline mirror etc.)"
+          }
+        },
+        "security": [
+          {
+            "adminPassword": []
+          }
+        ]
       }
     }
   }

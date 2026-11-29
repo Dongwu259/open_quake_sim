@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#0a0e1a">
 <meta name="description" content="Earthquake Simulator Pro v7.1，面向日本并含全球六区域的可复现地震与海啸情景模拟器。包含多种GMPE、矩守恒有限断层、JMA逐站独立验证、非线性浅水方程、科研结果对比和SREV式实时TTS。">
 <meta name="keywords" content="earthquake simulator,地震模拟,震度,地震波,日本地震,GMPE,Shindo,JMA">
-<meta property="og:title" content="Earthquake Simulator Pro v7.1.1 — 地震与海啸情景模拟">
+<meta property="og:title" content="Earthquake Simulator Pro v7.2.0 — 地震与海啸情景模拟">
 <meta property="og:description" content="Web-based earthquake simulation for Japan. Real physics engine with 6 GMPE models, finite fault editor, TTS bulletin broadcast, and real-time monitoring from 5 data sources.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quake-sim.example.com/">
 <meta property="og:image" content="https://quake-sim.example.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Earthquake Simulator Pro v7.1.1">
+<meta name="twitter:title" content="Earthquake Simulator Pro v7.2.0">
 <meta name="twitter:description" content="Real-time earthquake wave propagation simulator for Japan. 6 GMPE, TTS bulletin, PWA offline.">
 <meta name="twitter:image" content="https://quake-sim.example.com/og-image.png">
 <link rel="canonical" href="https://quake-sim.example.com/">
@@ -21,23 +21,23 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="QuakeSim">
-<link rel="manifest" href="manifest.json?v=ca09b2">
+<link rel="manifest" href="manifest.json?v=ca007c">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<title>日本地震模拟器 v7.1.1 | Earthquake Simulator Pro</title>
+<title>日本地震模拟器 v7.2.0 | Earthquake Simulator Pro</title>
 <link rel="stylesheet" href="leaflet/leaflet.css?v=f885c4">
 <link rel="stylesheet" href="style.css?v=c6f65a">
 <link rel="preload" href="leaflet/leaflet.js?v=5a640f" as="script">
-<link rel="preload" href="app.js?v=e38763" as="script">
+<link rel="preload" href="app.js?v=059242" as="script">
 <link rel="preload" href="style.css?v=c6f65a" as="style">
-<link rel="preload" href="config.js?v=42c183" as="script">
-<link rel="preload" href="physics.js?v=d4b4e6" as="script">
+<link rel="preload" href="config.js?v=8a5a5e" as="script">
+<link rel="preload" href="physics.js?v=1453e5" as="script">
 </head>
 <body>
 <a href="#map" class="skip-link" data-i18n="aria.skip">跳转到内容</a>
 <div id="app" role="application" aria-label="Earthquake Simulator">
   <div id="sidebar" role="complementary" aria-label="控制面板">
     <div id="sidebar-header">
-      <h1 data-i18n="app.title">日本地震模拟器 v7.1.1</h1>
+      <h1 data-i18n="app.title">日本地震模拟器 v7.2.0</h1>
       <div id="build-ver" style="font-size:.65em;color:var(--text-secondary);opacity:.5;margin-top:-2px" data-sw="sw.js=v595277">(······)</div>
       <button id="btn-report-page" class="report-entry-btn" type="button" data-i18n="report.entry_btn">📋 体验报告</button>
       <button id="btn-help" class="help-link" type="button" data-i18n="help.title">使用帮助</button>
@@ -166,6 +166,7 @@
             <label class="switch-row"><input type="checkbox" id="tsunami-enable" checked><span class="switch-ui"></span><span data-i18n="tsunami.enable">启用海啸</span></label>
             <label class="switch-row" id="bathy-row" style="display:none"><input type="checkbox" id="bathy-enable"><span class="switch-ui"></span><span data-i18n="bathy.show">海底地形</span></label>
             <label class="switch-row"><input type="checkbox" id="vs30-enable"><span class="switch-ui"></span><span data-i18n="vs30.show">Vs30 场地分布</span></label>
+            <label class="switch-row" id="hazardmap-row" style="display:none"><input type="checkbox" id="hazardmap-enable"><span class="switch-ui"></span><span data-i18n="hazardmap.show">PSHA 危险地图 (RP475)</span></label>
             <label class="switch-row"><input type="checkbox" id="detect-mode"><span class="switch-ui"></span><span data-i18n="detect.mode">真实检测</span></label>
             <label class="switch-row"><input type="checkbox" id="aftershock-enable"><span class="switch-ui"></span><span data-i18n="aftershock.enable">余震序列</span></label>
             <div id="aftershock-manual" style="display:none">
@@ -641,6 +642,7 @@
         <option value="maxSurface" data-i18n="adv.opt.maxSurface">最大水位</option>
         <option value="arrivalTime" data-i18n="adv.opt.arrivalTime">首次到达时间</option>
         <option value="maxVelocity" data-i18n="adv.opt.maxVelocity">最大流速</option>
+        <option value="flow" data-i18n="adv.opt.flow">流场矢量 (瞬时 Froude)</option>
         <option value="maxInundation" data-i18n="adv.opt.maxInundation">网格最大淹没</option>
         <option value="cityInundation" data-i18n="adv.opt.cityInundation">市域淹没汇总</option>
         <option value="seafloorDeformation" data-i18n="adv.opt.seafloorDeformation">海床形变</option>
@@ -750,14 +752,14 @@
 
 <script src="leaflet/leaflet.js?v=5a640f"></script>
 <script src="turf/turf.min.js?v=07f3b6"></script>
-<script src="config.js?v=42c183"></script>
+<script src="config.js?v=8a5a5e"></script>
 <script src="sim-utils.js?v=b2aa4c"></script>
 <script src="research.js?v=3ee192"></script>
 <script src="data-catalog.js?v=bee20f"></script>
 <script src="grid-package.js?v=865d26"></script>
-<script src="i18n.js?v=9472f0"></script>
+<script src="i18n.js?v=2b008f"></script>
 <script src="dc3d.js?v=2865dd"></script>
-<script src="physics.js?v=d4b4e6"></script>
+<script src="physics.js?v=1453e5"></script>
 <script src="tsunami-solver-host.js?v=2432a8"></script>
 <script src="ensemble-solver-host.js?v=153d61"></script>
 <script src="tsunami-validation.js?v=45a850"></script>
@@ -894,8 +896,8 @@ window._ensureScript = function(globalName, key) {
     </button>
     <button id="btn-promo-whatsnew" class="promo-whatsnew-btn" type="button">
       <span class="promo-whatsnew-spark" aria-hidden="true">✨</span>
-      <span data-i18n="promo.whatsnew_entry">看看 v7.1.1 更新了什么</span>
-      <span class="promo-whatsnew-badge">v7.1.1</span>
+      <span data-i18n="promo.whatsnew_entry">看看 v7.2.0 更新了什么</span>
+      <span class="promo-whatsnew-badge">v7.2.0</span>
     </button>
     <a class="promo-github-btn" href="https://github.com/Dongwu259/open_quake_sim" target="_blank" rel="noopener noreferrer" data-i18n-aria="promo.github_aria" aria-label="GitHub">
       <svg class="promo-github-logo" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -932,7 +934,7 @@ window._ensureScript = function(globalName, key) {
         <span class="wn-epi"></span>
       </div>
       <div class="whatsnew-hero-copy">
-        <h2 id="whatsnew-title" data-i18n="whatsnew.title">v7.1.1 更新</h2>
+        <h2 id="whatsnew-title" data-i18n="whatsnew.title">v7.2.0 更新</h2>
         <p data-i18n="whatsnew.subtitle">全球六区域 × NGA-West2/NGA-Sub 五模型 × UCERF3 时间依赖 PSHA</p>
       </div>
       <div class="wn-waves" aria-hidden="true"><span></span><span></span></div>
@@ -996,7 +998,7 @@ window._ensureScript = function(globalName, key) {
 </div>
 <script src="settings.js?v=f85b22"></script>
 <script src="presets-catalog.js?v=428b4d"></script>
-  <script src="app.js?v=e38763"></script>
+  <script src="app.js?v=059242"></script>
 <script src="aftershock.js?v=e29837"></script>
 <script src="rt-data.js?v=6780e5"></script>
 <script src="rt-kmoni.js?v=b581c5"></script>
@@ -1006,7 +1008,43 @@ window._ensureScript = function(globalName, key) {
 <script src="rt-tsunami.js?v=d59204"></script>
 <script src="rt-waveform.js?v=61c0cb"></script>
 <script src="info-panel.js?v=04f7de"></script>
-<script src="renderer.js?v=fc610a"></script>
+<script src="renderer.js?v=73409d"></script>
+<div id="about-overlay" class="help-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="about-dialog-title">
+  <div class="help-panel" tabindex="-1">
+    <h2 id="about-dialog-title" data-i18n="about.title">关于</h2>
+    <div class="settings-section">
+      <div class="settings-row"><span data-i18n="about.version_label">版本</span>: <strong id="about-version"></strong></div>
+      <div class="settings-row settings-note"><span data-i18n="about.sw_label">构建</span>: <span id="about-sw"></span></div>
+      <div class="settings-row">
+        <button id="about-check" class="rt-mini-btn" type="button" data-i18n="about.check_update">检查更新</button>
+        <button id="about-reload" class="rt-mini-btn" type="button" style="display:none" data-i18n="about.reload">一键刷新</button>
+        <span id="about-status" class="settings-note"></span>
+      </div>
+      <p class="settings-note" data-i18n="about.check_note">与服务器部署版本对比;新版本就绪后一键刷新即升级到最新构建。</p>
+    </div>
+    <div class="settings-section">
+      <h3 data-i18n="about.links_title">相关链接</h3>
+      <div class="settings-row"><a href="https://github.com/Dongwu259/open_quake_sim" target="_blank" rel="noopener noreferrer" data-i18n="about.repo_label">GitHub 开源仓库</a></div>
+      <div class="settings-row"><a href="https://doi.org/10.5281/zenodo.23418061" target="_blank" rel="noopener noreferrer" data-i18n="about.doi_label">Zenodo DOI</a></div>
+    </div>
+    <div class="settings-section">
+      <h3 data-i18n="about.admin_title">服务器更新（管理员）</h3>
+      <div class="settings-row">
+        <input id="about-admin-pw" type="password" autocomplete="off" placeholder="admin password" style="flex:1;min-width:10em">
+      </div>
+      <div class="settings-row">
+        <button id="about-admin-check" class="rt-mini-btn" type="button" data-i18n="about.admin_check">检查服务器更新</button>
+        <button id="about-admin-apply" class="rt-mini-btn" type="button" data-i18n="about.admin_apply">应用更新</button>
+        <button id="about-admin-rollback" class="rt-mini-btn" type="button" data-i18n="about.admin_rollback">回滚上一版本</button>
+      </div>
+      <pre id="about-admin-status" class="settings-note" style="white-space:pre-wrap;max-height:14em;overflow:auto"></pre>
+      <p class="settings-note" data-i18n="about.admin_hint">从 GitHub 镜像最新 tag 同步:逐文件校验后原子替换,被替换文件自动备份;服务器自有文件(settings/用户/密钥/日志)永不触碰。</p>
+    </div>
+    <div class="settings-row" style="justify-content:flex-end">
+      <button id="about-close" class="rt-mini-btn" type="button" data-i18n="about.close">关闭</button>
+    </div>
+  </div>
+</div>
 <div id="settings-overlay" class="help-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="settings-dialog-title">
   <div class="help-panel" tabindex="-1">
     <div class="help-header"><span id="settings-dialog-title" data-i18n="settings.header">⚙ 设置</span><button id="btn-settings-close" class="help-close" data-i18n-aria="aria.close" aria-label="关闭">&times;</button></div>
@@ -1062,6 +1100,13 @@ window._ensureScript = function(globalName, key) {
           <span id="doctor-entry-status" class="settings-note"></span>
         </div>
         <p class="settings-note" data-i18n="doctor.entry_note">检查服务器与本浏览器的音频、地图底图、数据包是否齐全;缺失项可清理缓存后重新拉取。</p>
+      </div>
+      <div class="settings-section">
+        <h3 data-i18n="about.entry_title">关于</h3>
+        <div class="settings-row">
+          <button id="btn-about-open" class="rt-mini-btn" type="button" data-i18n="about.entry_btn">版本与更新</button>
+        </div>
+        <p class="settings-note" data-i18n="about.entry_note">查看当前版本、检查服务器新版本并一键刷新;管理员可在此应用服务器端更新。</p>
       </div>
     </div>
   </div>

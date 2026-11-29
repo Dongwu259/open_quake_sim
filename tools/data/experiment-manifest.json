@@ -1,6 +1,6 @@
 {
  "schema": "quake-sim-experiment-manifest-v1",
- "generated": "2026-11-29T04:02:15.794Z",
+ "generated": "2026-11-29T08:10:47.648Z",
  "identityRule": "qsx1-<sha256[:16] of file bytes>; manifest excluded from its own listing",
  "entries": [
   {
@@ -1084,13 +1084,13 @@
    "mtime": "2026-11-29T04:02:02.234Z"
   },
   {
-   "id": "qsx1-2a8fd283a2f736e6",
+   "id": "qsx1-50285aa40c9f5bba",
    "name": "version-report.json",
    "bytes": 5956,
    "kind": "envelope",
    "track": "R7-5",
    "gate": "tuning-read audit",
-   "mtime": "2026-11-29T04:02:02.217Z"
+   "mtime": "2026-11-29T08:10:34.872Z"
   }
  ]
 }

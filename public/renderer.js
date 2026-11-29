@@ -130,6 +130,7 @@
   safeDraw(drawHistoricalQuakes);
   safeDraw(drawHistoricalTsunamiObservations);
   safeDraw(drawBathymetry);
+  safeDraw(Renderer.drawHazardMap);
   safeDraw(drawVs30Field);
   safeDraw(drawResearchTsunami);
   safeDraw(drawTsunamiWarnings);
@@ -948,6 +949,26 @@
       else if(mode==='arrivalTime'){value=c.arrivalTime;kind='arrival';if(value==null)continue;}
       else if(mode==='maxVelocity'){value=c.maxVelocity;kind='velocity';if(!(value>=0.03))continue;}
       else if(mode==='hydroLoad'){value=Number(c.maxLoad)||0;kind='load';if(!(value>=0.1))continue;}
+      else if(mode==='flow'){
+        // v7.2 flow field: instantaneous u,v arrows (NLSWE snapshots only —
+        // older snapshots lack the fields and render an honest no-op here),
+        // colored by the INSTANTANEOUS Froude number speed/sqrt(g·h).
+        var depthF=c.eta-c.terrain;
+        if(!(depthF>0.05)||!(c.u!=null))continue;
+        var spdF=Math.sqrt(c.u*c.u+c.v*c.v);
+        if(!(spdF>0.05))continue;
+        var fr=spdF/Math.sqrt(9.8*depthF);
+        var frCol=fr>1?'rgba(239,68,68,.95)':(fr>0.5?'rgba(250,204,21,.9)':'rgba(56,189,248,.85)');
+        var cc=toCanvas(c.lat,c.lng);
+        var len=Math.min(22,4+spdF*2.4)* (zoom>=8?1:0.7);
+        var ux=c.u/spdF,uy=-c.v/spdF; // canvas y grows downward
+        var ex=cc.x+ux*len,ey=cc.y+uy*len;
+        waveCtx.strokeStyle=frCol;waveCtx.lineWidth=1.6;
+        waveCtx.beginPath();waveCtx.moveTo(cc.x-ux*len*0.4,cc.y-uy*len*0.4);waveCtx.lineTo(ex,ey);
+        waveCtx.lineTo(ex-ux*4-uy*2.4,ey-uy*4+ux*2.4);waveCtx.lineTo(ex-ux*4+uy*2.4,ey-uy*4-ux*2.4);
+        waveCtx.closePath();waveCtx.stroke();
+        continue;
+      }
       else {value=Math.max(c.maxDepth,c.estDepth||0);if(c.terrain<0||!(value>0.03))continue;}
       cellRect(c.x,c.y,stride,color(value,kind),c);
     }
@@ -962,6 +983,60 @@
   waveCtx.drawImage(cache.canvas,0,0);
 }
 
+  // PSHA hazard-map choropleth (v7.2): precomputed region pack
+  // (quake-sim-region-hazardmap-v1) rendered as 0.25° squares, RP475 PGA
+  // gal with a fixed perceptual ramp; null points stay blank (honest).
+  // Drawn under the thematic layers — it is a regional overview, not
+  // per-station information.
+  function hazardColor(v) {
+    // bands: 10/25/50/100/200/400/800+ gal — yellow → orange → red → dark red
+    var stops = [[0,[254,240,138]],[25,[253,186,116]],[50,[251,146,60]],[100,[234,88,12]],[200,[220,38,38]],[400,[153,27,27]],[800,[82,10,10]]];
+    var x = Math.max(0, Math.min(800, v));
+    for (var i = 1; i < stops.length; i++) {
+      if (x <= stops[i][0]) {
+        var t0 = (x - stops[i-1][0]) / (stops[i][0] - stops[i-1][0]);
+        var a = stops[i-1][1], b = stops[i][1];
+        return 'rgba(' + Math.round(a[0]+(b[0]-a[0])*t0) + ',' + Math.round(a[1]+(b[1]-a[1])*t0) + ',' + Math.round(a[2]+(b[2]-a[2])*t0) + ',0.55)';
+      }
+    }
+    return 'rgba(82,10,10,0.6)';
+  }
+  Renderer.drawHazardMap = function() {
+    var hm = (typeof REGION_STATE !== 'undefined' && REGION_STATE) ? REGION_STATE.hazardMap : null;
+    if (!window._hazardMapShow || !hm || !hm.grid) { releaseLayerCache('hazardMap'); return; }
+    var bounds = map.getBounds(), zoom = map.getZoom();
+    var cache = layerCache('hazardMap');
+    var cacheKey = _renderRevision + '|' + zoom + '|' + hm.region + '|' + hm.grid.nx + 'x' + hm.grid.ny + '|' + ((hm.provenance && hm.provenance.modelSha256) || '');
+    if (cache.key === cacheKey) { waveCtx.drawImage(cache.canvas, 0, 0); return; }
+    var targetCtx = cache.ctx; targetCtx.clearRect(0, 0, cache.canvas.width, cache.canvas.height);
+    var g = hm.grid;
+    var w0 = Math.abs(toCanvas(g.lat0, g.lng0 + g.deg).x - toCanvas(g.lat0, g.lng0).x);
+    var h0 = Math.abs(toCanvas(g.lat0 + g.deg, g.lng0).y - toCanvas(g.lat0, g.lng0).y);
+    var w = Math.max(2, w0), h = Math.max(2, h0);
+    for (var j = 0; j < g.ny; j++) {
+      var lat = g.lat0 + j * g.deg;
+      if (lat < bounds.getSouth() - g.deg || lat > bounds.getNorth() + g.deg) continue;
+      for (var i = 0; i < g.nx; i++) {
+        var v = hm.rp475[j * g.nx + i];
+        if (v == null) continue;
+        var lng = g.lng0 + i * g.deg;
+        if (lng < bounds.getWest() - g.deg || lng > bounds.getEast() + g.deg) continue;
+        var c = toCanvas(lat, lng);
+        targetCtx.fillStyle = hazardColor(v);
+        targetCtx.fillRect(c.x - w / 2, c.y - h / 2, w + 1, h + 1);
+      }
+    }
+    // legend: gradient bar + gal ticks
+    var lx = 12, ly = waveCanvas.height - 116, lw = 120, lh = 10;
+    for (var s = 0; s < lw; s++) targetCtx.fillStyle = hazardColor(Math.pow(10, 1 + (s / lw) * Math.log10(80))) , targetCtx.fillRect(lx + s, ly, 1, lh);
+    targetCtx.save(); targetCtx.font = 'bold 11px sans-serif'; targetCtx.fillStyle = 'rgba(255,255,255,.94)';
+    targetCtx.shadowColor = 'rgba(0,0,0,.9)'; targetCtx.shadowBlur = 4;
+    targetCtx.fillText(t('hazardmap.legend') + ' (gal)', lx, ly - 5);
+    targetCtx.shadowBlur = 0; targetCtx.font = '10px sans-serif';
+    targetCtx.fillText('10', lx - 2, ly + lh + 11); targetCtx.fillText('800', lx + lw - 10, ly + lh + 11);
+    targetCtx.restore();
+    cache.key = cacheKey; waveCtx.drawImage(cache.canvas, 0, 0);
+  };
   Renderer.drawVs30Field = function() {
   if(!_vs30Show){releaseLayerCache('vs30');return;}
   var bounds=map.getBounds(),zoom=map.getZoom(),points=rawLandGrid;

@@ -1,8 +1,8 @@
 {
   "schema": "quake-sim-version-report-v1",
-  "appVersion": "7.1.1",
-  "generatedAt": "2026-11-29T03:47:21.422Z",
-  "gitHead": "30210eb13d458bf6ed1e01b64b2fb1dfc172b3a1",
+  "appVersion": "7.2.0",
+  "generatedAt": "2026-11-29T07:46:41.458Z",
+  "gitHead": "ba4d84476e15fb1937907eb327acdd6aee77d85d",
   "reports": {
     "strong-motion-report.json": {
       "present": true,

@@ -278,7 +278,7 @@ test('GET /api/doctor reports the shipped deployment as healthy', async () => {
   assert.equal(r.packages.regions.length, 6);
   assert.equal(r.packages.regions.every((x) => x.pack && x.stations), true);
   assert.equal(r.packages.faultModelIndex, true);
-  assert.equal(r.manifest.checked, 18);
+  assert.equal(r.manifest.checked, 24); // 2026-11-29 v7.2: +6 region-hazardmap packs registered in research_data_manifest
   assert.equal(r.manifest.resources.every((x) => x.sha256Ok), true);
 });
 

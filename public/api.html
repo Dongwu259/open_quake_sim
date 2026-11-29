@@ -125,6 +125,10 @@ details summary:hover{color:#f1c40f}
 <tr><td><span class="method get">GET</span></td><td><code>/api/v1/counter</code></td><td>无</td><td>1次/秒/IP</td><td>访问计数</td></tr>
 <tr><td><span class="method get">GET</span></td><td><code>/health</code></td><td>无</td><td>无</td><td>健康检查（实时源状态 + 运行时长）</td></tr>
 <tr><td><span class="method get">GET</span></td><td><code>/api/doctor</code></td><td>无</td><td>30次/分钟/IP</td><td>资源诊断清单（音频 / 地图 / 数据包完整性）</td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/api/version</code></td><td>无</td><td>无</td><td>部署版本（package.json 版本 + SW 构建号，About 更新检查用）</td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/api/admin/update/check</code></td><td>无（X-Auth-Token 管理员密码）</td><td>6次/分钟/IP</td><td>服务器自更新：对账 GitHub 镜像最新 tag（git blob sha 全树对比，server-owned 文件列为 protected 永不触碰）</td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/api/admin/update/apply</code></td><td>无（X-Auth-Token）</td><td>6次/分钟/IP</td><td>服务器自更新：全量下载+逐文件 sha 校验（任一失败整体放弃）→备份→原子替换→记录状态</td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/api/admin/update/rollback</code></td><td>无（X-Auth-Token）</td><td>6次/分钟/IP</td><td>服务器自更新：回滚最近一次备份（恢复被替换/删除文件，移除新增文件）</td></tr>
 <tr><td><span class="method post">POST</span></td><td><code>/api/v1/test/earthquake</code></td><td>API Key</td><td>10次/分钟/IP</td><td>注入测试地震事件</td></tr>
 <tr><td><span class="method post">POST</span></td><td><code>/api/v1/test/eew</code></td><td>API Key</td><td>10次/分钟/IP</td><td>注入测试 EEW 帧（调试）</td></tr>
 <tr><td><span class="method post">POST</span></td><td><code>/api/v1/dev/register</code></td><td>无</td><td>3次/小时/IP</td><td>注册开发者账号</td></tr>
@@ -1213,6 +1217,8 @@ curl "http://localhost:3000/api/v1/waveform?station=MAJO&hours=2"</code></pre>
     { path: '/api/v1/ntp', method: 'GET', body: false, desc: 'NTP 校时' },
     { path: '/api/v1/geoip', method: 'GET', body: false, desc: 'GeoIP 定位' },
     { path: '/api/v1/waveform/live', method: 'GET', body: false, desc: '实时波形 (GSN)' },
+    { path: '/api/version', method: 'GET', body: false, desc: '部署版本（更新检查）' },
+    { path: '/api/admin/update/check', method: 'POST', body: true, desc: '服务器自更新对账（管理员）', needsKey: true, defaultBody: '{}' },
     { path: '/api/settings', method: 'GET', body: false, desc: '本机设置读取 (TTS 上游)' },
     { path: '/api/settings', method: 'POST', body: true, desc: '本机设置更新 (仅回环)' },
     { path: '/health', method: 'GET', body: false, desc: '健康检查' },

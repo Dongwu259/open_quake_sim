@@ -100,7 +100,7 @@ var CFG_DEFAULTS = {
   // JMA-style regional mode already applies an uncertainty envelope. Manual
   // uplift is opt-in so a small advisory is not universally promoted.
   tsunamiAlertBias:{ v:0,min:0,max:2,step:1,fmt:'%.0f', cat:'tsunami' },
-  tsunamiMapMode:{ v:'cityInundation', opts:['off','waveField','maxSurface','arrivalTime','maxVelocity','hydroLoad','maxInundation','cityInundation','seafloorDeformation'], cat:'tsunami' },
+  tsunamiMapMode:{ v:'cityInundation', opts:['off','waveField','maxSurface','arrivalTime','maxVelocity','flow','hydroLoad','maxInundation','cityInundation','seafloorDeformation'], cat:'tsunami' },
 
   // Display
   updateHz:     { v:1.0,  min:0.2, max:10.0, step:0.1, fmt:'%.1f Hz',   cat:'display' },

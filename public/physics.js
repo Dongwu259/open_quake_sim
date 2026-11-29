@@ -8835,7 +8835,10 @@ Physics.createNonlinearTsunamiSolver = function(grid, source, options) {
     }
     for(var y=0;y<ny;y+=stride)for(var x=0;x<nx;x+=stride){var i=y*nx+x;
       var eta=h[i]>dry?h[i]+z[i]:0,inund=z[i]>=0?Math.max(0,h[i]):0,est=z[i]>=0?Math.max(0,estRunup[i]-z[i]):0;
-      if((h[i]>dry&&Math.abs(eta)>0.015)||maxDepth[i]>0.03||est>0.03||inund>dry||arrivalTime[i]>=0)cells.push({x:x,y:y,lat:grid.origin[1]+y*grid.res,lng:grid.origin[0]+x*grid.res,res:grid.res,eta:eta,maxEta:isFinite(maxEta[i])?maxEta[i]:0,maxWave:maxAbsEta[i],maxDepth:maxDepth[i],estDepth:est,inundation:inund,maxVelocity:maxSpeed[i],maxLoad:maxLoad[i],maxFroude:maxFroude[i],arrivalTime:arrivalTime[i]>=0?arrivalTime[i]:null,terrain:z[i],wet:wetEver[i]===1});
+      if((h[i]>dry&&Math.abs(eta)>0.015)||maxDepth[i]>0.03||est>0.03||inund>dry||arrivalTime[i]>=0)cells.push({x:x,y:y,lat:grid.origin[1]+y*grid.res,lng:grid.origin[0]+x*grid.res,res:grid.res,eta:eta,maxEta:isFinite(maxEta[i])?maxEta[i]:0,maxWave:maxAbsEta[i],maxDepth:maxDepth[i],estDepth:est,inundation:inund,maxVelocity:maxSpeed[i],maxLoad:maxLoad[i],maxFroude:maxFroude[i],arrivalTime:arrivalTime[i]>=0?arrivalTime[i]:null,terrain:z[i],wet:wetEver[i]===1,
+        // instantaneous flow (2026-11-29 v7.2): live-state momentum → velocity
+        // for the flow-field animation layer; 0 for dry/remembered cells
+        u:h[i]>dry?hu[i]/h[i]:0,v:h[i]>dry?hv[i]/h[i]:0});
     }
     var inundationZones=Object.keys(zoneMap).map(function(key){var zone=zoneMap[key];return{
       id:key,

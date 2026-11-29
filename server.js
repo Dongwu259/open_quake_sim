@@ -3,6 +3,7 @@ const http = require('http');
 const fs   = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const ServerUpdate = require('./server-update.js');
 const net  = require('net');
 
 function normalizeIp(value) {
@@ -591,6 +592,7 @@ var _ttsRateLimit = {};    // {ip: [timestamp, ...]} — rate limit state for TT
 var _ttsSynthesisRateLimit = {}; // independent limiter for dynamic neural TTS
 var _ttsAudioCache = new Map();  // voice+'\n'+text -> Buffer, LRU via delete+set
 var _ttsAudioCacheBytes = 0;
+var _updateRateBuckets = {}; // {ip: {count, reset}} — admin update endpoints
 var _testRateLimit = {};   // {ip: [timestamp, ...]} — rate limit state for test endpoint
 var _wfRateLimit = {};     // {ip: [timestamp, ...]} — rate limit state for webhook delivery
 var _exportRateLimit = {}; // {ip: [timestamp, ...]} — rate limit state for replay export
@@ -1796,6 +1798,19 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // GET /api/version — deployed build identity for the About dialog's
+  // update check (v7.2). Live from disk: package.json version + sw.js
+  // CACHE_VERSION. No auth (same class as /health); the SW passes /api/*
+  // network-first so the check is always fresh.
+  if (reqPath === '/api/version' && req.method === 'GET') {
+    let appVersion = null, swVersion = null;
+    try { appVersion = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8')).version; } catch (_) {}
+    try { swVersion = (fs.readFileSync(path.join(PUBLIC, 'sw.js'), 'utf8').match(/CACHE_VERSION\s*=\s*['"]([^'"]+)['"]/) || [])[1] || null; } catch (_) {}
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' });
+    res.end(JSON.stringify({ ok: true, appVersion: appVersion, sw: swVersion }));
+    return;
+  }
+
 // GET /api/doctor — asset inventory for the client doctor panel.
 if (reqPath === '/api/doctor' && req.method === 'GET') {
   const ip = _reqIp;
@@ -1817,6 +1832,50 @@ if (reqPath === '/api/doctor' && req.method === 'GET') {
 
 
 
+  // POST /api/admin/update/{check,apply,rollback} — v7.2 server self-update.
+  // Auth: the app admin password (X-Auth-Token, same credential as
+  // admin_password.txt); rate limited 6/min/IP; the heavy lifting lives in
+  // server-update.js (pure functions hermetically tested in
+  // tests/admin-update.test.js).
+  if (reqPath.startsWith('/api/admin/update/') && req.method === 'POST') {
+    const action = reqPath.slice('/api/admin/update/'.length);
+    if (action !== 'check' && action !== 'apply' && action !== 'rollback') {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: false, error: 'unknown update action' }));
+      return;
+    }
+    const upIp = _reqIp;
+    const upNow = Date.now();
+    let upBucket = _updateRateBuckets[upIp];
+    if (!upBucket || upNow > upBucket.reset) upBucket = _updateRateBuckets[upIp] = { count: 0, reset: upNow + 60000 };
+    upBucket.count++;
+    if (upBucket.count > 6) {
+      res.writeHead(429, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: false, error: 'Too many requests. Try again later.' }));
+      return;
+    }
+    var upBody = '', upLen = 0;
+    req.on('data', function (c) { upLen += c.length; if (upLen <= 4096) upBody += c; });
+    req.on('end', function () {
+      verifyAdminPasswordAsync(req.headers['x-auth-token'] || '').then(function (ok) {
+        if (!ok) {
+          res.writeHead(401, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: 'unauthorized' }));
+          return;
+        }
+        const opts = { root: __dirname };
+        const dispatch = { check: ServerUpdate.updateCheck, apply: ServerUpdate.updateApply, rollback: ServerUpdate.updateRollback };
+        dispatch[action](opts).then(function (report) {
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' });
+          res.end(JSON.stringify(report));
+        }).catch(function (e) {
+          res.writeHead(502, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: String((e && e.message) || e) }));
+        });
+      });
+    });
+    return;
+  }
   // ---- Admin API ----
   // POST /api/admin/login
   if (reqPath === '/api/admin/login' && req.method === 'POST') {

@@ -9,6 +9,10 @@ var btnStart = document.getElementById('btn-start');
 btnStart.disabled = true; // disabled until map data is loaded
 var _mapReady = false;
 
+// Build identity (v7.2): single source for the scenario snapshot appVersion,
+// the About dialog and the /api/version update check. Bumped at releases.
+var APP_VERSION = 'v7.2.0';
+
 // Debug flags (set to true for verbose console output)
 var _debugEEW = false;    // EEW detection bulletin logs
 // ---- Map loading progress bar ----
@@ -940,6 +944,9 @@ function regionActivate(pack) {
   // equivalents that drive the live shindo coloring + the area forecast
   // table. Optional - absent/failed package means no coloring (honest).
   _regionLoadAreas(pack);
+  // Regional PSHA hazard map (v7.2, precomputed data product): optional —
+  // absent pack keeps the toggle hidden (honest absence).
+  _regionLoadHazardMap(pack);
   // Regional tsunami terrain grids (GEBCO, e.g. cl-megathrust/it-messina):
   // warm them during activation so isOceanPoint has real depth data by the
   // time an epicenter is placed. Optional - failure keeps tsunami off (honest).
@@ -972,6 +979,13 @@ function regionDeactivate() {
     if (opt) opt.remove();
   }
   REGION_STATE.presetIds = [];
+  REGION_STATE.hazardMap = null;
+  var hmRow = document.getElementById('hazardmap-row');
+  if (hmRow) { hmRow.style.display = 'none'; }
+  var hmCb = document.getElementById('hazardmap-enable');
+  if (hmCb) hmCb.checked = false;
+  _hazardMapShow = false;
+  if (typeof Renderer !== 'undefined' && Renderer.invalidateCaches) Renderer.invalidateCaches();
   if (sel.value) { sel.value = ''; applyPresetSelection(''); }
   _regionRestoreJapanBase();
   // reset first (it re-centers on the Japan home view), then jump back to Japan
@@ -1003,6 +1017,23 @@ function regionDeactivate() {
 var _regionAreaCentroids = null;  // [{id, nam, nam_ja, lat, lng}] for _predictPrefectureShindosFor
 var _regionAreaBBoxes = null;
 var _regionAreaForecast = {};     // {areaName: {id, nam, nam_ja, shindo, i, lpgm}}
+function _regionLoadHazardMap(pack) {
+  var rid = pack.id;
+  fetch('/geojson/region-hazardmap-' + rid + '.json').then(function (r) {
+    return r.ok ? r.json() : null;
+  }).catch(function () { return null; }).then(function (pkg) {
+    if (REGION_STATE.active !== rid) return; // switched away while loading
+    var row = document.getElementById('hazardmap-row');
+    if (!pkg || pkg.schema !== 'quake-sim-region-hazardmap-v1' || !pkg.grid) {
+      REGION_STATE.hazardMap = null;
+      if (row) row.style.display = 'none';
+      return; // honest absence
+    }
+    REGION_STATE.hazardMap = pkg;
+    if (row) row.style.display = '';
+    if (typeof Renderer !== 'undefined' && Renderer.invalidateCaches) Renderer.invalidateCaches();
+  });
+}
 function _regionLoadAreas(pack) {
   var rid = pack.id;
   REGION_STATE.areas = null;
@@ -1783,7 +1814,7 @@ function clearTsunamiZoneSelection(redraw) {
 }
 
 function tsunamiModeNeedsNonlinearSolver(mode) {
-  return mode === 'maxInundation' || mode === 'cityInundation' || mode === 'hydroLoad';
+  return mode === 'maxInundation' || mode === 'cityInundation' || mode === 'hydroLoad' || mode === 'flow';
 }
 
 function syncAdvancedSelectValue(key,value) {
@@ -3905,6 +3936,7 @@ function computeTsuSegments() {
 // Seafloor bathymetry visualization (canvas overlay)
 var _bathyShow = false; // toggle via #bathy-enable checkbox
 var _vs30Show = false;
+var _hazardMapShow = false; // PSHA hazard-map choropleth (region packs, v7.2)
 var _tsuResearchSnapshot = null;
 var _tsuResearchSnapshotKey = ''; // event key that produced the snapshot; tracked so a pruned source event does not leave a frozen overlay
 var _tsunamiSelectedZoneId = null, _tsunamiHoveredZoneId = null, _tsunamiZoneDetailSignature = '';
@@ -8363,6 +8395,8 @@ if (bathyCheckbox) {
 }
 var vs30Checkbox = document.getElementById('vs30-enable');
 if (vs30Checkbox) vs30Checkbox.addEventListener('change', function() { _vs30Show = this.checked; });
+var hazardMapCheckbox = document.getElementById('hazardmap-enable');
+if (hazardMapCheckbox) hazardMapCheckbox.addEventListener('change', function() { _hazardMapShow = this.checked; });
 
 (function initObservedMotionImport(){
   var input=document.getElementById('observed-3c-file'),rateInput=document.getElementById('observed-3c-rate');
@@ -9536,7 +9570,7 @@ var ADV_OPTION_LABELS = {
   'slip-depth':'adv.opt.slipDepth',depth:'adv.opt.depthVelocity',constant:'adv.opt.constantVelocity',
   'half-cosine':'adv.opt.halfCosine',triangle:'adv.opt.triangle',brune:'adv.opt.brune',boxcar:'adv.opt.boxcar',
   waveField:'adv.opt.waveField',maxSurface:'adv.opt.maxSurface',arrivalTime:'adv.opt.arrivalTime',maxVelocity:'adv.opt.maxVelocity',hydroLoad:'adv.opt.hydroLoad',
-  maxInundation:'adv.opt.maxInundation',cityInundation:'adv.opt.cityInundation',seafloorDeformation:'adv.opt.seafloorDeformation'
+  maxInundation:'adv.opt.maxInundation',cityInundation:'adv.opt.cityInundation',seafloorDeformation:'adv.opt.seafloorDeformation',flow:'adv.opt.flow'
 };
 function advOptionText(value) { var key = ADV_OPTION_LABELS[value]; return key ? t(key) : value; }
 function advIsModified(key) { return CFG_DEFAULTS[key] && cfgGet(key) !== CFG_DEFAULTS[key].v; }
@@ -10802,8 +10836,167 @@ async function init() {
     navigator.serviceWorker.register('sw.js?v=595277').catch(function(e) {
       console.warn('SW registration failed (non-critical):', e);
     });
+    // v7.2 one-tap update: the SW self-skipWaiting on install, so when a NEW
+    // worker takes over a page that already had a controller mid-session,
+    // offer the refresh (first-visit activation has no stale page to refresh).
+    if (navigator.serviceWorker.controller) {
+      navigator.serviceWorker.addEventListener('controllerchange', function() {
+        showSwUpdateBanner();
+      });
+    }
   }
 }
+
+// --- v7.2 About dialog + update surface --------------------------------
+function _appVerCmp(a, b) {
+  // compare 'v7.2.0' vs '7.2.1' numerically; non-numeric tail sorts lower
+  var pa = String(a || '').replace(/^v/, '').split('.'),
+      pb = String(b || '').replace(/^v/, '').split('.');
+  for (var i = 0; i < 3; i++) {
+    var na = parseInt(pa[i], 10) || 0, nb = parseInt(pb[i], 10) || 0;
+    if (na !== nb) return na - nb;
+  }
+  return 0;
+}
+function showSwUpdateBanner() {
+  if (document.getElementById('sw-update-banner')) return;
+  var b = document.createElement('div');
+  b.id = 'sw-update-banner';
+  b.style.cssText = 'position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:100000;' +
+    'background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:0 0 8px 8px;font-size:.85em;' +
+    'box-shadow:0 2px 10px rgba(0,0,0,.4);display:flex;gap:12px;align-items:center;';
+  var span = document.createElement('span');
+  span.textContent = t('about.sw_banner');
+  var btn = document.createElement('button');
+  btn.className = 'rt-mini-btn';
+  btn.textContent = t('about.reload');
+  btn.addEventListener('click', function() { location.reload(); });
+  b.appendChild(span); b.appendChild(btn);
+  document.body.appendChild(b);
+}
+var AboutDialog = (function() {
+  function tr(k) { return (typeof t === 'function') ? t(k) : k; }
+  function el(id) { return document.getElementById(id); }
+  function open() {
+    var ov = el('about-overlay');
+    if (!ov) return;
+    el('about-version').textContent = APP_VERSION;
+    el('about-sw').textContent = '—'; // filled by the update check
+    el('about-status').textContent = '';
+    el('about-reload').style.display = 'none';
+    if (typeof openAccessibleModal === 'function') openAccessibleModal('about-overlay', '#about-close');
+    else ov.style.display = 'flex';
+  }
+  function close() {
+    var ov = el('about-overlay');
+    if (!ov) return;
+    if (typeof closeAccessibleModal === 'function') closeAccessibleModal('about-overlay');
+    else ov.style.display = 'none';
+  }
+  function setStatus(msg, cls) {
+    var s = el('about-status');
+    if (!s) return;
+    s.textContent = msg || '';
+    s.style.color = cls || '';
+  }
+  function adminStatus(msg) {
+    var s = el('about-admin-status');
+    if (s) s.textContent = msg || '';
+  }
+  function checkUpdate() {
+    setStatus(tr('about.checking'), '#888');
+    fetch('/api/version', { cache: 'no-store' }).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(v) {
+      if (!v || !v.appVersion) throw new Error('bad payload');
+      el('about-sw').textContent = v.sw || '—';
+      var cmp = _appVerCmp(v.appVersion, APP_VERSION);
+      if (cmp > 0) {
+        setStatus(tr('about.new_version').replace('{v}', v.appVersion), '#f59e0b');
+        el('about-reload').style.display = '';
+      } else if (cmp < 0) {
+        setStatus(tr('about.newer_than_server'), '#888');
+        el('about-reload').style.display = 'none';
+      } else {
+        setStatus(tr('about.up_to_date'), '#22c55e');
+        el('about-reload').style.display = 'none';
+      }
+    }).catch(function() {
+      setStatus(tr('about.check_failed'), '#ef4444');
+      el('about-reload').style.display = 'none';
+    });
+  }
+  // --- admin (server self-update, 批4 endpoints; X-Auth-Token like sync-client)
+  function adminHeaders(pw) { return { 'Content-Type': 'application/json', 'X-Auth-Token': pw }; }
+  function adminFetch(action, pw) {
+    return fetch('/api/admin/update/' + action, { method: 'POST', headers: adminHeaders(pw), body: '{}' })
+      .then(function(r) { return r.json().then(function(j) { if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status)); return j; }); });
+  }
+  function fmtChanges(ch) {
+    if (!ch) return '';
+    var rows = [];
+    for (var k of ['modified', 'added', 'deleted']) {
+      var arr = ch[k] || [];
+      if (arr.length) rows.push(k + ' (' + arr.length + '):\n  ' + arr.slice(0, 30).join('\n  ') + (arr.length > 30 ? '\n  … +' + (arr.length - 30) : ''));
+    }
+    if ((ch.protected || []).length) rows.push(tr('about.admin_protected') + ' (' + ch.protected.length + ')');
+    return rows.join('\n') || tr('about.admin_nochange');
+  }
+  function bind() {
+    var ov = el('about-overlay');
+    if (!ov || ov.getAttribute('data-bound') === '1') return;
+    ov.setAttribute('data-bound', '1');
+    var openBtn = el('btn-about-open');
+    if (openBtn) openBtn.addEventListener('click', open);
+    var closeBtn = el('about-close');
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    ov.addEventListener('click', function(e) { if (e.target === ov) close(); });
+    ov.addEventListener('keydown', function(e) {
+      if (typeof trapAccessibleModalKey === 'function') trapAccessibleModalKey(e, ov, close);
+      else if (e.key === 'Escape') close();
+    });
+    var checkBtn = el('about-check');
+    if (checkBtn) checkBtn.addEventListener('click', checkUpdate);
+    var reloadBtn = el('about-reload');
+    if (reloadBtn) reloadBtn.addEventListener('click', function() { location.reload(); });
+    // admin controls — the section stays collapsed until the password field
+    // is filled; every action needs an explicit click (nothing automatic)
+    var pw = el('about-admin-pw');
+    if (pw) pw.placeholder = tr('about.admin_password');
+    function withPw(fn) {
+      var p = pw && pw.value;
+      if (!p) { adminStatus(tr('about.admin_need_pw'), '#ef4444'); return; }
+      adminStatus(tr('about.checking'), '#888');
+      fn(p);
+    }
+    var ac = el('about-admin-check');
+    if (ac) ac.addEventListener('click', function() { withPw(function(p) {
+      adminFetch('check', p).then(function(j) {
+        adminStatus(fmtChanges(j.changes) || tr('about.admin_nochange'), '#22c55e');
+      }).catch(function(e) { adminStatus(tr('about.admin_error') + e.message, '#ef4444'); });
+    }); });
+    var aa = el('about-admin-apply');
+    if (aa) aa.addEventListener('click', function() { withPw(function(p) {
+      if (!confirm(tr('about.admin_confirm'))) return;
+      adminStatus(tr('about.admin_working'), '#888');
+      adminFetch('apply', p).then(function(j) {
+        adminStatus(tr('about.admin_done').replace('{n}', (j.applied || []).length) + (j.backupDir ? '\n' + j.backupDir : ''), '#22c55e');
+      }).catch(function(e) { adminStatus(tr('about.admin_error') + e.message, '#ef4444'); });
+    }); });
+    var ar = el('about-admin-rollback');
+    if (ar) ar.addEventListener('click', function() { withPw(function(p) {
+      if (!confirm(tr('about.admin_rollback_confirm'))) return;
+      adminStatus(tr('about.admin_working'), '#888');
+      adminFetch('rollback', p).then(function(j) {
+        adminStatus(tr('about.admin_rollback_done').replace('{n}', (j.restored || []).length), '#22c55e');
+      }).catch(function(e) { adminStatus(tr('about.admin_error') + e.message, '#ef4444'); });
+    }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+  return { open: open, checkUpdate: checkUpdate, _cmp: _appVerCmp };
+})();
 // init() is invoked at the end of this file, after all UI-enhancement modules
 // (e.g. ScenarioManager) are defined, so applyUrlParams() can use them.
 
@@ -11132,7 +11325,7 @@ var ScenarioManager = (function(){
       if (isFinite(+a.lat) && isFinite(+a.lng)) { e.lat = +a.lat; e.lng = +a.lng; }
       return e;
     });
-    return { schema:Research.SCENARIO_SCHEMA,name:name || tr('scn.untitled'),version:2,appVersion:'v7.1.1',
+    return { schema:Research.SCENARIO_SCHEMA,name:name || tr('scn.untitled'),version:2,appVersion:APP_VERSION,
              seed:Research.normalizeSeed(cfgGet('randomSeed')),events:events,flags:flags,config:JSON.parse(JSON.stringify(CFG)),
              faultOpts:FiniteFaultEditor.getState(),manualAftershocks:manAs,display:_researchDisplayState(),dataVersions:versions.data,modelVersions:versions.model,
              experiment:_currentExperiment,created:(function(){try{return new Date().toISOString();}catch(e){return '';}})() };
