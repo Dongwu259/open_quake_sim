@@ -1,6 +1,6 @@
 {
  "schema": "quake-sim-experiment-manifest-v1",
- "generated": "2026-11-29T08:10:47.648Z",
+ "generated": "2026-12-03T09:40:39.179Z",
  "identityRule": "qsx1-<sha256[:16] of file bytes>; manifest excluded from its own listing",
  "entries": [
   {
@@ -524,6 +524,15 @@
    "track": null,
    "gate": null,
    "mtime": "2026-08-21T16:19:07.612Z"
+  },
+  {
+   "id": "qsx1-e7113a3665db4c30",
+   "name": "efehr-italy-comparison-report.json",
+   "bytes": 7215,
+   "kind": "report",
+   "track": null,
+   "gate": null,
+   "mtime": "2026-12-03T09:40:34.494Z"
   },
   {
    "id": "qsx1-5f55852971222720",
