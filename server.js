@@ -977,9 +977,10 @@ const server = http.createServer((req, res) => {
   trafficStats.requests++;
   // Track request body bytes for upload stats
   req.on('data', function(chunk) { trafficStats.bytesUp += chunk.length; });
-  // IP access log (last 200 entries, HTML pages only)
+  // IP access log (last 200 entries, HTML pages only; /admin is the
+  // admin.html shortcut and logs under the path visitors actually request)
   var _reqIp = getClientIp(req);
-  if (req.url === '/' || req.url.endsWith('.html')) {
+  if (req.url === '/' || req.url === '/admin' || req.url.endsWith('.html')) {
     ipLogs.push({ip: _reqIp, time: Date.now(), path: req.url});
     if (ipLogs.length > 200) ipLogs.shift();
   }

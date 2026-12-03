@@ -133,7 +133,7 @@ for (const m of swMarkers) {
 // index.html plus secondary app pages that reuse versioned assets
 // (report.html links style.css/i18n.js — same immutable-cache coupling).
 const RE = /((?:src|href)\s*=\s*")([^":?#]+?)(\?v=)([^"]*)(")/g;
-const HTML_FILES = ['index.html', 'report.html', 'guide.html'].filter(f => fs.existsSync(path.join(PUBLIC, f)));
+const HTML_FILES = ['index.html', 'report.html', 'guide.html', 'admin.html'].filter(f => fs.existsSync(path.join(PUBLIC, f)));
 const bumped = [];
 for (const hf of HTML_FILES) {
   const before = contentOf(hf);
