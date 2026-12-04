@@ -10126,7 +10126,7 @@ function updateIntensityCurve() {
   // Labels
   var last = intensitySamples[intensitySamples.length - 1];
   intensityCtx.fillStyle = '#888'; intensityCtx.font = '9px monospace';
-  intensityCtx.fillText(t('info.intensity_curve') + ': ' + last.shindo, 4, 10);
+  intensityCtx.fillText((window.t ? window.t('info.intensity_curve') : 'Intensity') + ': ' + last.shindo, 4, 10);
   intensityCtx.fillText('t=' + last.t + 's', W - 55, 10);
 }
 
