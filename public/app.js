@@ -11942,6 +11942,7 @@ function _pshaRegionGated() {
 function _pshaClearForRegionSwitch() {
   _pshaResultCache = null;
   _pshaSourceModel = null; // force a reload of the newly-active scope's pack
+  _pshaLatestKey = null;   // invalidate any in-flight worker job's landing rights
   if (_pshaComputeTimer) { clearTimeout(_pshaComputeTimer); _pshaComputeTimer = null; }
   _pshaSyncTimedToggle();
 }
@@ -12044,7 +12045,12 @@ function _pshaCompute() {
 /** Debounced compute-and-redraw: hazard/UHS cost ~1 s per site, so slider
  *  spam / epicenter drags must not recompute synchronously on every redraw.
  *  Cache hits draw immediately; misses draw the waiting state and schedule
- *  one deferred computation (latest-site wins). */
+ *  one deferred computation (latest-site wins). Since v7.2.1 the deferred
+ *  computation runs in the PSHA worker (PshaSolverHost — same recipe, same
+ *  engine); a worker failure falls back to the synchronous in-process path.
+ *  Results are run-key guarded: only the LATEST requested key may land in
+ *  the cache slot, so superseded/region-switched jobs never redraw. */
+var _pshaLatestKey = null;
 function _pshaScheduleCompute() {
   if (_pshaRegionGated()) return null; // region active but its pack missing: honest absent
   var site = _pshaSite();
@@ -12056,6 +12062,22 @@ function _pshaScheduleCompute() {
   if (_pshaComputeTimer) clearTimeout(_pshaComputeTimer);
   _pshaComputeTimer = setTimeout(function() {
     _pshaComputeTimer = null;
+    _pshaLatestKey = key;
+    var periods = PSHA_UHS_PERIODS;
+    var model = _pshaSourceModel;
+    if (window.PshaSolverHost && !PshaSolverHost.isWorkerDead()) {
+      PshaSolverHost.run(model, site, rp, tdKey === '|td', periods, key).then(function(result) {
+        if (_pshaLatestKey !== result.key) return; // superseded / region-switched
+        result.key = key;
+        _pshaResultCache = result;
+        _redrawInfoCharts();
+      }).catch(function() {
+        if (_pshaLatestKey !== key) return;
+        try { _pshaCompute(); } catch (e) { return; }
+        if (_pshaLatestKey === key) _redrawInfoCharts();
+      });
+      return;
+    }
     try { _pshaCompute(); } catch (e) { return; }
     _redrawInfoCharts();
   }, 350);
