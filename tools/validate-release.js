@@ -299,6 +299,15 @@ function checkDocumentation() {
   check(/v7\.2/.test(json('public/manifest.json').description || ''), 'manifest version is not v7.2');
   check(json('package.json').version === '7.2.0', 'package version is not the 7.2.0 release');
   check(json('public/openapi.json').info.version === '7.2.0', 'openapi version is not the 7.2.0 release');
+  // v7.2.1 C2: the report page byline/footer must track app.js — a stale
+  // literal (v7.0) survived four releases unnoticed
+  const reportHtml = read('public/report.html');
+  const reportVer = /var APP_VERSION = '([^']+)'/.exec(reportHtml);
+  const appVer = /var APP_VERSION = '([^']+)'/.exec(app);
+  check(!!(reportVer && appVer && reportVer[1] === appVer[1]),
+    `report.html APP_VERSION '${reportVer && reportVer[1]}' does not track app.js '${appVer && appVer[1]}'`);
+  check(/<script src="report-core\.js\?v=[0-9a-f]{6}"><\/script>/.test(reportHtml) &&
+    /PRECACHE_URLS = \[[\s\S]*?'report-core\.js'/.test(read('public/sw.js')), 'report-core.js is not loaded by report.html and precached');
   // v5.2 presenter (live/recording) mode wiring
   check(html.includes('id="presenter-mode"') && html.includes('id="presenter-panel"') && html.includes('id="btn-presenter-exit"'), 'presenter mode markup is missing');
   check(/function enterPresenterMode\(\)[\s\S]{0,300}updatePresenterPanel\(\)/.test(app) && /function exitPresenterMode\(\)/.test(app), 'presenter mode enter/exit is not wired in app.js');

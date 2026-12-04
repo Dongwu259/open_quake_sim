@@ -1,0 +1,5163 @@
+{
+ "schema": "quake-sim-hazus-fragility-v1",
+ "provenance": {
+  "source": {
+   "title": "Hazus 6.1 Earthquake Model Technical Manual",
+   "publisher": "Federal Emergency Management Agency (FEMA)",
+   "url": "https://www.fema.gov/sites/default/files/documents/fema_hazus-earthquake-model-technical-manual-6-1.pdf",
+   "sha256": "59b7e55aac842e0c1b8185ef76f58172496e50f52b615af613c359a10f095754",
+   "bytes": 13742737,
+   "lastModified": "Fri, 27 Sep 2024 17:48:00 GMT",
+   "pdfCreated": "2024-07-11",
+   "pdfModified": "2024-09-11",
+   "pages": 477,
+   "retrieved": "2026-12-05",
+   "retrieval": "real-browser ranged navigations (the origin's edge answers curl with 403); bytes equal Content-Length",
+   "license": "US Government work (FEMA) — public domain"
+  },
+  "pdfMetadataTitle": "Hazus 6.1 Earthquake Model Techincal Manual",
+  "tables": {
+   "buildingPeriod": "Table 5-8 (PDF page 107)",
+   "structuralRepairCostRatioPct": "Table 11-2 (PDF page 382)",
+   "structural.SC": "Table 5-17 (PDF page 122)",
+   "structural.VC": "Table 5-18 (PDF page 123)",
+   "structural.HC": "Table 5-19 (PDF page 124)",
+   "structural.MC": "Table 5-20 (PDF page 126)",
+   "structural.LC": "Table 5-21 (PDF page 128)",
+   "structural.PC": "Table 5-22 (PDF page 129)"
+  },
+  "damageStates": [
+   "slight",
+   "moderate",
+   "extensive",
+   "complete"
+  ],
+  "designLevels": [
+   "SC",
+   "VC",
+   "HC",
+   "MC",
+   "LC",
+   "PC"
+  ],
+  "designLevelNames": {
+   "SC": "Severe-Code",
+   "VC": "Very High-Code",
+   "HC": "High-Code",
+   "MC": "Moderate-Code",
+   "LC": "Low-Code",
+   "PC": "Pre-Code"
+  },
+  "medianUnit": "spectral displacement, inches (5% damped)",
+  "extractor": "tools/extract-hazus-fragility.py (PyMuPDF find_tables layout parse, zero hand-copy)",
+  "validation": {
+   "eq54": "Sd_med = driftRatio x modalHeight (manual Eq. 5-4) — 512 medians checked, 1 documented errata, max |dev| of the rest 0.0574 in (within operand rounding)",
+   "errata": [
+    {
+     "designLevel": "HC",
+     "type": "MH",
+     "damageState": "complete",
+     "printedDrift": 0.007,
+     "printedMedianIn": 8.4,
+     "devIn": 7.56
+    }
+   ],
+   "modalHeight": "modal = alpha2 x height(ft) x 12 (Table 5-8) — max |dev| 0.20 in",
+   "rowCounts": {
+    "buildingPeriod": 36,
+    "SC": 36,
+    "VC": 36,
+    "HC": 36,
+    "MC": 36,
+    "LC": 36,
+    "PC": 36,
+    "repairCostRatio": 28
+   }
+  }
+ },
+ "buildingPeriod": {
+  "W1": {
+   "heightFt": 14.0,
+   "periodSec": 0.35,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 3.0
+  },
+  "W2": {
+   "heightFt": 24.0,
+   "periodSec": 0.4,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.5
+  },
+  "S1L": {
+   "heightFt": 24.0,
+   "periodSec": 0.5,
+   "alpha1": 0.8,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 3.0
+  },
+  "S1M": {
+   "heightFt": 60.0,
+   "periodSec": 1.08,
+   "alpha1": 0.8,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.25,
+   "overstrengthUltimate": 3.0
+  },
+  "S1H": {
+   "heightFt": 156.0,
+   "periodSec": 2.21,
+   "alpha1": 0.75,
+   "alpha2": 0.6,
+   "overstrengthYield": 1.1,
+   "overstrengthUltimate": 3.0
+  },
+  "S2L": {
+   "heightFt": 24.0,
+   "periodSec": 0.4,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.0
+  },
+  "S2M": {
+   "heightFt": 60.0,
+   "periodSec": 0.86,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.25,
+   "overstrengthUltimate": 2.0
+  },
+  "S2H": {
+   "heightFt": 156.0,
+   "periodSec": 1.77,
+   "alpha1": 0.65,
+   "alpha2": 0.6,
+   "overstrengthYield": 1.1,
+   "overstrengthUltimate": 2.0
+  },
+  "S3": {
+   "heightFt": 15.0,
+   "periodSec": 0.4,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.0
+  },
+  "S4L": {
+   "heightFt": 24.0,
+   "periodSec": 0.35,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.25
+  },
+  "S4M": {
+   "heightFt": 60.0,
+   "periodSec": 0.65,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.25,
+   "overstrengthUltimate": 2.25
+  },
+  "S4H": {
+   "heightFt": 156.0,
+   "periodSec": 1.32,
+   "alpha1": 0.65,
+   "alpha2": 0.6,
+   "overstrengthYield": 1.1,
+   "overstrengthUltimate": 2.25
+  },
+  "S5L": {
+   "heightFt": 24.0,
+   "periodSec": 0.35,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.0
+  },
+  "S5M": {
+   "heightFt": 60.0,
+   "periodSec": 0.65,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.25,
+   "overstrengthUltimate": 2.0
+  },
+  "S5H": {
+   "heightFt": 156.0,
+   "periodSec": 1.32,
+   "alpha1": 0.65,
+   "alpha2": 0.6,
+   "overstrengthYield": 1.1,
+   "overstrengthUltimate": 2.0
+  },
+  "C1L": {
+   "heightFt": 20.0,
+   "periodSec": 0.4,
+   "alpha1": 0.8,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 3.0
+  },
+  "C1M": {
+   "heightFt": 50.0,
+   "periodSec": 0.75,
+   "alpha1": 0.8,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.25,
+   "overstrengthUltimate": 3.0
+  },
+  "C1H": {
+   "heightFt": 120.0,
+   "periodSec": 1.45,
+   "alpha1": 0.75,
+   "alpha2": 0.6,
+   "overstrengthYield": 1.1,
+   "overstrengthUltimate": 3.0
+  },
+  "C2L": {
+   "heightFt": 20.0,
+   "periodSec": 0.35,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.5
+  },
+  "C2M": {
+   "heightFt": 50.0,
+   "periodSec": 0.56,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.25,
+   "overstrengthUltimate": 2.5
+  },
+  "C2H": {
+   "heightFt": 120.0,
+   "periodSec": 1.09,
+   "alpha1": 0.65,
+   "alpha2": 0.6,
+   "overstrengthYield": 1.1,
+   "overstrengthUltimate": 2.5
+  },
+  "C3L": {
+   "heightFt": 20.0,
+   "periodSec": 0.35,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.25
+  },
+  "C3M": {
+   "heightFt": 50.0,
+   "periodSec": 0.56,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.25,
+   "overstrengthUltimate": 2.25
+  },
+  "C3H": {
+   "heightFt": 120.0,
+   "periodSec": 1.09,
+   "alpha1": 0.65,
+   "alpha2": 0.6,
+   "overstrengthYield": 1.1,
+   "overstrengthUltimate": 2.25
+  },
+  "PC1": {
+   "heightFt": 15.0,
+   "periodSec": 0.35,
+   "alpha1": 0.5,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.0
+  },
+  "PC2L": {
+   "heightFt": 20.0,
+   "periodSec": 0.35,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.0
+  },
+  "PC2M": {
+   "heightFt": 50.0,
+   "periodSec": 0.56,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.25,
+   "overstrengthUltimate": 2.0
+  },
+  "PC2H": {
+   "heightFt": 120.0,
+   "periodSec": 1.09,
+   "alpha1": 0.65,
+   "alpha2": 0.6,
+   "overstrengthYield": 1.1,
+   "overstrengthUltimate": 2.0
+  },
+  "RM1L": {
+   "heightFt": 20.0,
+   "periodSec": 0.35,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.0
+  },
+  "RM1M": {
+   "heightFt": 50.0,
+   "periodSec": 0.56,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.25,
+   "overstrengthUltimate": 2.0
+  },
+  "RM2L": {
+   "heightFt": 20.0,
+   "periodSec": 0.35,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.0
+  },
+  "RM2M": {
+   "heightFt": 50.0,
+   "periodSec": 0.56,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.25,
+   "overstrengthUltimate": 2.0
+  },
+  "RM2H": {
+   "heightFt": 120.0,
+   "periodSec": 1.09,
+   "alpha1": 0.65,
+   "alpha2": 0.6,
+   "overstrengthYield": 1.1,
+   "overstrengthUltimate": 2.0
+  },
+  "URML": {
+   "heightFt": 15.0,
+   "periodSec": 0.35,
+   "alpha1": 0.5,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.0
+  },
+  "URMM": {
+   "heightFt": 35.0,
+   "periodSec": 0.5,
+   "alpha1": 0.75,
+   "alpha2": 0.75,
+   "overstrengthYield": 1.25,
+   "overstrengthUltimate": 2.0
+  },
+  "MH": {
+   "heightFt": 10.0,
+   "periodSec": 0.35,
+   "alpha1": 1.0,
+   "alpha2": 1.0,
+   "overstrengthYield": 1.5,
+   "overstrengthUltimate": 2.0
+  }
+ },
+ "structural": {
+  "SC": {
+   "W1": {
+    "roofHeightIn": 168.0,
+    "modalHeightIn": 126.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.625,
+     1.8875,
+     6.3,
+     15.75
+    ],
+    "beta": [
+     0.8,
+     0.81,
+     0.85,
+     0.97
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "W2": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.075,
+     3.2375,
+     10.8,
+     27.0
+    ],
+    "beta": [
+     0.82,
+     0.88,
+     0.9,
+     0.83
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.625,
+     3.2375,
+     8.1,
+     21.6
+    ],
+    "beta": [
+     0.8,
+     0.76,
+     0.69,
+     0.72
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": null,
+    "medianIn": [
+     2.7,
+     5.4,
+     13.5,
+     36.0
+    ],
+    "beta": [
+     0.65,
+     0.65,
+     0.67,
+     0.74
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": null,
+    "medianIn": [
+     4.2125,
+     8.425,
+     21.0625,
+     56.1625
+    ],
+    "beta": [
+     0.64,
+     0.64,
+     0.65,
+     0.67
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.35,
+     2.7,
+     8.1,
+     21.6
+    ],
+    "beta": [
+     0.81,
+     0.89,
+     0.94,
+     0.83
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": null,
+    "medianIn": [
+     2.25,
+     4.5,
+     13.5,
+     36.0
+    ],
+    "beta": [
+     0.67,
+     0.67,
+     0.68,
+     0.79
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": null,
+    "medianIn": [
+     3.5125,
+     7.025,
+     21.0625,
+     56.1625
+    ],
+    "beta": [
+     0.63,
+     0.63,
+     0.64,
+     0.71
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S3": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.675,
+     1.35,
+     4.05,
+     11.8125
+    ],
+    "beta": [
+     0.81,
+     0.83,
+     0.91,
+     0.9
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.075,
+     2.1625,
+     6.475,
+     18.9
+    ],
+    "beta": [
+     0.88,
+     0.9,
+     0.98,
+     0.87
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.8,
+     3.6,
+     10.8,
+     31.5
+    ],
+    "beta": [
+     0.77,
+     0.73,
+     0.71,
+     0.88
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": null,
+    "medianIn": [
+     2.8125,
+     5.6125,
+     16.85,
+     49.1375
+    ],
+    "beta": [
+     0.64,
+     0.66,
+     0.69,
+     0.77
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S5L": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     0.65,
+     1.3,
+     3.24,
+     7.56
+    ],
+    "beta": [
+     1.12,
+     1.04,
+     0.99,
+     0.95
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "S5M": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     1.08,
+     2.16,
+     5.4,
+     12.6
+    ],
+    "beta": [
+     0.77,
+     0.79,
+     0.87,
+     0.99
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "S5H": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     1.68,
+     3.37,
+     8.42,
+     19.66
+    ],
+    "beta": [
+     0.7,
+     0.73,
+     0.89,
+     0.97
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.125,
+     2.25,
+     6.75,
+     18.0
+    ],
+    "beta": [
+     0.81,
+     0.84,
+     0.86,
+     0.8
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.875,
+     3.75,
+     11.25,
+     30.0
+    ],
+    "beta": [
+     0.68,
+     0.67,
+     0.68,
+     0.81
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": null,
+    "medianIn": [
+     2.7,
+     5.4,
+     16.2,
+     43.2
+    ],
+    "beta": [
+     0.66,
+     0.64,
+     0.67,
+     0.78
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.9,
+     2.25,
+     6.75,
+     18.0
+    ],
+    "beta": [
+     0.82,
+     0.84,
+     0.93,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.5,
+     3.75,
+     11.25,
+     30.0
+    ],
+    "beta": [
+     0.74,
+     0.77,
+     0.68,
+     0.77
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": null,
+    "medianIn": [
+     2.1625,
+     5.4,
+     16.2,
+     43.2
+    ],
+    "beta": [
+     0.68,
+     0.65,
+     0.66,
+     0.76
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C3L": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     0.54,
+     1.08,
+     2.7,
+     6.3
+    ],
+    "beta": [
+     1.09,
+     1.07,
+     1.08,
+     0.91
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C3M": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     0.9,
+     1.8,
+     4.5,
+     10.5
+    ],
+    "beta": [
+     0.85,
+     0.83,
+     0.79,
+     0.98
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C3H": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     1.3,
+     2.59,
+     6.48,
+     15.12
+    ],
+    "beta": [
+     0.71,
+     0.74,
+     0.9,
+     0.96
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "PC1": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.675,
+     1.35,
+     4.05,
+     11.8125
+    ],
+    "beta": [
+     0.76,
+     0.86,
+     0.88,
+     1.0
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.9,
+     1.8,
+     5.4,
+     15.75
+    ],
+    "beta": [
+     0.84,
+     0.88,
+     0.98,
+     0.94
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.5,
+     3.0,
+     9.0,
+     26.25
+    ],
+    "beta": [
+     0.77,
+     0.8,
+     0.7,
+     0.83
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": null,
+    "medianIn": [
+     2.1625,
+     4.325,
+     12.9625,
+     37.8
+    ],
+    "beta": [
+     0.64,
+     0.66,
+     0.68,
+     0.8
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.9,
+     1.8,
+     5.4,
+     15.75
+    ],
+    "beta": [
+     0.84,
+     0.86,
+     0.92,
+     1.01
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.5,
+     3.0,
+     9.0,
+     26.25
+    ],
+    "beta": [
+     0.71,
+     0.8,
+     0.77,
+     0.75
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.9,
+     1.8,
+     5.4,
+     15.75
+    ],
+    "beta": [
+     0.8,
+     0.82,
+     0.91,
+     0.98
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.5,
+     3.0,
+     9.0,
+     26.25
+    ],
+    "beta": [
+     0.71,
+     0.79,
+     0.7,
+     0.73
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": null,
+    "medianIn": [
+     2.1625,
+     4.325,
+     12.9625,
+     37.8
+    ],
+    "beta": [
+     0.67,
+     0.65,
+     0.66,
+     0.72
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "URML": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     0.41,
+     0.81,
+     2.03,
+     4.73
+    ],
+    "beta": [
+     1.0,
+     1.05,
+     1.09,
+     1.08
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "URMM": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     0.63,
+     1.26,
+     3.15,
+     7.35
+    ],
+    "beta": [
+     0.91,
+     0.92,
+     0.87,
+     0.91
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "MH": {
+    "roofHeightIn": 120.0,
+    "modalHeightIn": 120.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.6,
+     1.2,
+     3.6,
+     10.5
+    ],
+    "beta": [
+     0.91,
+     1.0,
+     1.03,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   }
+  },
+  "VC": {
+   "W1": {
+    "roofHeightIn": 168.0,
+    "modalHeightIn": 126.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.575,
+     1.7365,
+     5.796,
+     14.49
+    ],
+    "beta": [
+     0.8,
+     0.81,
+     0.85,
+     0.97
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "W2": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.989,
+     2.9785,
+     9.936,
+     24.84
+    ],
+    "beta": [
+     0.82,
+     0.88,
+     0.9,
+     0.83
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.495,
+     2.9785,
+     7.452,
+     19.872
+    ],
+    "beta": [
+     0.8,
+     0.76,
+     0.69,
+     0.72
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": null,
+    "medianIn": [
+     2.484,
+     4.968,
+     12.42,
+     33.12
+    ],
+    "beta": [
+     0.65,
+     0.65,
+     0.67,
+     0.74
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": null,
+    "medianIn": [
+     3.8755,
+     7.751,
+     19.3775,
+     51.6695
+    ],
+    "beta": [
+     0.64,
+     0.64,
+     0.65,
+     0.67
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.242,
+     2.484,
+     7.452,
+     19.872
+    ],
+    "beta": [
+     0.81,
+     0.89,
+     0.94,
+     0.83
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": null,
+    "medianIn": [
+     2.07,
+     4.14,
+     12.42,
+     33.12
+    ],
+    "beta": [
+     0.67,
+     0.67,
+     0.68,
+     0.79
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": null,
+    "medianIn": [
+     3.2315,
+     6.463,
+     19.3775,
+     51.6695
+    ],
+    "beta": [
+     0.63,
+     0.63,
+     0.64,
+     0.71
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S3": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.621,
+     1.242,
+     3.726,
+     10.8675
+    ],
+    "beta": [
+     0.81,
+     0.83,
+     0.91,
+     0.9
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.989,
+     1.9895,
+     5.957,
+     17.388
+    ],
+    "beta": [
+     0.88,
+     0.9,
+     0.98,
+     0.87
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.656,
+     3.312,
+     9.936,
+     28.98
+    ],
+    "beta": [
+     0.77,
+     0.73,
+     0.71,
+     0.88
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": null,
+    "medianIn": [
+     2.5875,
+     5.1635,
+     15.502,
+     45.2065
+    ],
+    "beta": [
+     0.64,
+     0.66,
+     0.69,
+     0.77
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S5L": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     0.65,
+     1.3,
+     3.24,
+     7.56
+    ],
+    "beta": [
+     1.12,
+     1.04,
+     0.99,
+     0.95
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "S5M": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     1.08,
+     2.16,
+     5.4,
+     12.6
+    ],
+    "beta": [
+     0.77,
+     0.79,
+     0.87,
+     0.99
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "S5H": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     1.68,
+     3.37,
+     8.42,
+     19.66
+    ],
+    "beta": [
+     0.7,
+     0.73,
+     0.89,
+     0.97
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.035,
+     2.07,
+     6.21,
+     16.56
+    ],
+    "beta": [
+     0.81,
+     0.84,
+     0.86,
+     0.8
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.725,
+     3.45,
+     10.35,
+     27.6
+    ],
+    "beta": [
+     0.68,
+     0.67,
+     0.68,
+     0.81
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": null,
+    "medianIn": [
+     2.484,
+     4.968,
+     14.904,
+     39.744
+    ],
+    "beta": [
+     0.66,
+     0.64,
+     0.67,
+     0.78
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.828,
+     2.07,
+     6.21,
+     16.56
+    ],
+    "beta": [
+     0.82,
+     0.84,
+     0.93,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.38,
+     3.45,
+     10.35,
+     27.6
+    ],
+    "beta": [
+     0.74,
+     0.77,
+     0.68,
+     0.77
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.9895,
+     4.968,
+     14.904,
+     39.744
+    ],
+    "beta": [
+     0.68,
+     0.65,
+     0.66,
+     0.76
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C3L": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     0.54,
+     1.08,
+     2.7,
+     6.3
+    ],
+    "beta": [
+     1.09,
+     1.07,
+     1.08,
+     0.91
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C3M": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     0.9,
+     1.8,
+     4.5,
+     10.5
+    ],
+    "beta": [
+     0.85,
+     0.83,
+     0.79,
+     0.98
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C3H": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     1.3,
+     2.59,
+     6.48,
+     15.12
+    ],
+    "beta": [
+     0.71,
+     0.74,
+     0.9,
+     0.96
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "PC1": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.621,
+     1.242,
+     3.726,
+     10.8675
+    ],
+    "beta": [
+     0.76,
+     0.86,
+     0.88,
+     1.0
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.828,
+     1.656,
+     4.968,
+     14.49
+    ],
+    "beta": [
+     0.84,
+     0.88,
+     0.98,
+     0.94
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.38,
+     2.76,
+     8.28,
+     24.15
+    ],
+    "beta": [
+     0.77,
+     0.8,
+     0.7,
+     0.83
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.9895,
+     3.979,
+     11.9255,
+     34.776
+    ],
+    "beta": [
+     0.64,
+     0.66,
+     0.68,
+     0.8
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.828,
+     1.656,
+     4.968,
+     14.49
+    ],
+    "beta": [
+     0.84,
+     0.86,
+     0.92,
+     1.01
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.38,
+     2.76,
+     8.28,
+     24.15
+    ],
+    "beta": [
+     0.71,
+     0.8,
+     0.77,
+     0.75
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.828,
+     1.656,
+     4.968,
+     14.49
+    ],
+    "beta": [
+     0.8,
+     0.82,
+     0.91,
+     0.98
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.38,
+     2.76,
+     8.28,
+     24.15
+    ],
+    "beta": [
+     0.71,
+     0.79,
+     0.7,
+     0.73
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": null,
+    "medianIn": [
+     1.9895,
+     3.979,
+     11.9255,
+     34.776
+    ],
+    "beta": [
+     0.67,
+     0.65,
+     0.66,
+     0.72
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "URML": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     0.41,
+     0.81,
+     2.03,
+     4.73
+    ],
+    "beta": [
+     1.0,
+     1.05,
+     1.09,
+     1.08
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "URMM": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": null,
+    "medianIn": [
+     0.63,
+     1.26,
+     3.15,
+     7.35
+    ],
+    "beta": [
+     0.91,
+     0.92,
+     0.87,
+     0.91
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "MH": {
+    "roofHeightIn": 120.0,
+    "modalHeightIn": 120.0,
+    "driftRatio": null,
+    "medianIn": [
+     0.552,
+     1.104,
+     3.312,
+     9.66
+    ],
+    "beta": [
+     0.91,
+     1.0,
+     1.03,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   }
+  },
+  "HC": {
+   "W1": {
+    "roofHeightIn": 168.0,
+    "modalHeightIn": 126.0,
+    "driftRatio": [
+     0.004,
+     0.012,
+     0.04,
+     0.1
+    ],
+    "medianIn": [
+     0.5,
+     1.51,
+     5.04,
+     12.6
+    ],
+    "beta": [
+     0.8,
+     0.81,
+     0.85,
+     0.97
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "W2": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.004,
+     0.012,
+     0.04,
+     0.1
+    ],
+    "medianIn": [
+     0.86,
+     2.59,
+     8.64,
+     21.6
+    ],
+    "beta": [
+     0.82,
+     0.88,
+     0.9,
+     0.83
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.006,
+     0.012,
+     0.03,
+     0.08
+    ],
+    "medianIn": [
+     1.3,
+     2.59,
+     6.48,
+     17.28
+    ],
+    "beta": [
+     0.8,
+     0.76,
+     0.69,
+     0.72
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.004,
+     0.008,
+     0.02,
+     0.0533
+    ],
+    "medianIn": [
+     2.16,
+     4.32,
+     10.8,
+     28.8
+    ],
+    "beta": [
+     0.65,
+     0.65,
+     0.67,
+     0.74
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.003,
+     0.006,
+     0.015,
+     0.04
+    ],
+    "medianIn": [
+     3.37,
+     6.74,
+     16.85,
+     44.93
+    ],
+    "beta": [
+     0.64,
+     0.64,
+     0.65,
+     0.67
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.005,
+     0.01,
+     0.03,
+     0.08
+    ],
+    "medianIn": [
+     1.08,
+     2.16,
+     6.48,
+     17.28
+    ],
+    "beta": [
+     0.81,
+     0.89,
+     0.94,
+     0.83
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.0033,
+     0.0067,
+     0.02,
+     0.0533
+    ],
+    "medianIn": [
+     1.8,
+     3.6,
+     10.8,
+     28.8
+    ],
+    "beta": [
+     0.67,
+     0.67,
+     0.68,
+     0.79
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.0025,
+     0.005,
+     0.015,
+     0.04
+    ],
+    "medianIn": [
+     2.81,
+     5.62,
+     16.85,
+     44.93
+    ],
+    "beta": [
+     0.63,
+     0.63,
+     0.64,
+     0.71
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S3": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": [
+     0.004,
+     0.008,
+     0.024,
+     0.07
+    ],
+    "medianIn": [
+     0.54,
+     1.08,
+     3.24,
+     9.45
+    ],
+    "beta": [
+     0.81,
+     0.83,
+     0.91,
+     0.9
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.004,
+     0.008,
+     0.024,
+     0.07
+    ],
+    "medianIn": [
+     0.86,
+     1.73,
+     5.18,
+     15.12
+    ],
+    "beta": [
+     0.88,
+     0.9,
+     0.98,
+     0.87
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.0027,
+     0.0053,
+     0.016,
+     0.0467
+    ],
+    "medianIn": [
+     1.44,
+     2.88,
+     8.64,
+     25.2
+    ],
+    "beta": [
+     0.77,
+     0.73,
+     0.71,
+     0.88
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.002,
+     0.004,
+     0.012,
+     0.035
+    ],
+    "medianIn": [
+     2.25,
+     4.49,
+     13.48,
+     39.31
+    ],
+    "beta": [
+     0.64,
+     0.66,
+     0.69,
+     0.77
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S5L": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     0.65,
+     1.3,
+     3.24,
+     7.56
+    ],
+    "beta": [
+     1.12,
+     1.04,
+     0.99,
+     0.95
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "S5M": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     1.08,
+     2.16,
+     5.4,
+     12.6
+    ],
+    "beta": [
+     0.77,
+     0.79,
+     0.87,
+     0.99
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "S5H": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     1.68,
+     3.37,
+     8.42,
+     19.66
+    ],
+    "beta": [
+     0.7,
+     0.73,
+     0.89,
+     0.97
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.005,
+     0.01,
+     0.03,
+     0.08
+    ],
+    "medianIn": [
+     0.9,
+     1.8,
+     5.4,
+     14.4
+    ],
+    "beta": [
+     0.81,
+     0.84,
+     0.86,
+     0.8
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0033,
+     0.0067,
+     0.02,
+     0.0533
+    ],
+    "medianIn": [
+     1.5,
+     3.0,
+     9.0,
+     24.0
+    ],
+    "beta": [
+     0.68,
+     0.67,
+     0.68,
+     0.81
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.0025,
+     0.005,
+     0.015,
+     0.04
+    ],
+    "medianIn": [
+     2.16,
+     4.32,
+     12.96,
+     34.56
+    ],
+    "beta": [
+     0.66,
+     0.64,
+     0.67,
+     0.78
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.01,
+     0.03,
+     0.08
+    ],
+    "medianIn": [
+     0.72,
+     1.8,
+     5.4,
+     14.4
+    ],
+    "beta": [
+     0.82,
+     0.84,
+     0.93,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0067,
+     0.02,
+     0.0533
+    ],
+    "medianIn": [
+     1.2,
+     3.0,
+     9.0,
+     24.0
+    ],
+    "beta": [
+     0.74,
+     0.77,
+     0.68,
+     0.77
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.002,
+     0.005,
+     0.015,
+     0.04
+    ],
+    "medianIn": [
+     1.73,
+     4.32,
+     12.96,
+     34.56
+    ],
+    "beta": [
+     0.68,
+     0.65,
+     0.66,
+     0.76
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C3L": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     0.54,
+     1.08,
+     2.7,
+     6.3
+    ],
+    "beta": [
+     1.09,
+     1.07,
+     1.08,
+     0.91
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C3M": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     0.9,
+     1.8,
+     4.5,
+     10.5
+    ],
+    "beta": [
+     0.85,
+     0.83,
+     0.79,
+     0.98
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C3H": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     1.3,
+     2.59,
+     6.48,
+     15.12
+    ],
+    "beta": [
+     0.71,
+     0.74,
+     0.9,
+     0.96
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "PC1": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": [
+     0.004,
+     0.008,
+     0.024,
+     0.07
+    ],
+    "medianIn": [
+     0.54,
+     1.08,
+     3.24,
+     9.45
+    ],
+    "beta": [
+     0.76,
+     0.86,
+     0.88,
+     1.0
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.008,
+     0.024,
+     0.07
+    ],
+    "medianIn": [
+     0.72,
+     1.44,
+     4.32,
+     12.6
+    ],
+    "beta": [
+     0.84,
+     0.88,
+     0.98,
+     0.94
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0053,
+     0.016,
+     0.0467
+    ],
+    "medianIn": [
+     1.2,
+     2.4,
+     7.2,
+     21.0
+    ],
+    "beta": [
+     0.77,
+     0.8,
+     0.7,
+     0.83
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.002,
+     0.004,
+     0.012,
+     0.035
+    ],
+    "medianIn": [
+     1.73,
+     3.46,
+     10.37,
+     30.24
+    ],
+    "beta": [
+     0.64,
+     0.66,
+     0.68,
+     0.8
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.008,
+     0.024,
+     0.07
+    ],
+    "medianIn": [
+     0.72,
+     1.44,
+     4.32,
+     12.6
+    ],
+    "beta": [
+     0.84,
+     0.86,
+     0.92,
+     1.01
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0053,
+     0.016,
+     0.0467
+    ],
+    "medianIn": [
+     1.2,
+     2.4,
+     7.2,
+     21.0
+    ],
+    "beta": [
+     0.71,
+     0.8,
+     0.77,
+     0.75
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.008,
+     0.024,
+     0.07
+    ],
+    "medianIn": [
+     0.72,
+     1.44,
+     4.32,
+     12.6
+    ],
+    "beta": [
+     0.8,
+     0.82,
+     0.91,
+     0.98
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0053,
+     0.016,
+     0.0467
+    ],
+    "medianIn": [
+     1.2,
+     2.4,
+     7.2,
+     21.0
+    ],
+    "beta": [
+     0.71,
+     0.79,
+     0.7,
+     0.73
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.002,
+     0.004,
+     0.012,
+     0.035
+    ],
+    "medianIn": [
+     1.73,
+     3.46,
+     10.37,
+     30.24
+    ],
+    "beta": [
+     0.67,
+     0.65,
+     0.66,
+     0.72
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "URML": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     0.41,
+     0.81,
+     2.03,
+     4.73
+    ],
+    "beta": [
+     1.0,
+     1.05,
+     1.09,
+     1.08
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "URMM": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     0.63,
+     1.26,
+     3.15,
+     7.35
+    ],
+    "beta": [
+     0.91,
+     0.92,
+     0.87,
+     0.91
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "MH": {
+    "roofHeightIn": 120.0,
+    "modalHeightIn": 120.0,
+    "driftRatio": [
+     0.004,
+     0.008,
+     0.024,
+     0.007
+    ],
+    "medianIn": [
+     0.48,
+     0.96,
+     2.88,
+     8.4
+    ],
+    "beta": [
+     0.91,
+     1.0,
+     1.03,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false,
+    "errata": [
+     "Table 5-19 prints a Complete-damage drift ratio of 0.00700 for MH, but the printed median 8.40 in equals 0.0700 x 120 in modal height — taken for a manual typo; both printed values are kept, the median is what the engine consumes."
+    ]
+   }
+  },
+  "MC": {
+   "W1": {
+    "roofHeightIn": 168.0,
+    "modalHeightIn": 126.0,
+    "driftRatio": [
+     0.004,
+     0.0099,
+     0.0306,
+     0.075
+    ],
+    "medianIn": [
+     0.5,
+     1.25,
+     3.86,
+     9.45
+    ],
+    "beta": [
+     0.84,
+     0.86,
+     0.89,
+     1.04
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "W2": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.004,
+     0.0099,
+     0.0306,
+     0.075
+    ],
+    "medianIn": [
+     0.86,
+     2.14,
+     6.62,
+     16.2
+    ],
+    "beta": [
+     0.89,
+     0.94,
+     0.94,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.006,
+     0.0104,
+     0.0235,
+     0.06
+    ],
+    "medianIn": [
+     1.3,
+     2.24,
+     5.08,
+     12.96
+    ],
+    "beta": [
+     0.8,
+     0.76,
+     0.74,
+     0.87
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.004,
+     0.0069,
+     0.0157,
+     0.04
+    ],
+    "medianIn": [
+     2.16,
+     3.74,
+     8.46,
+     21.6
+    ],
+    "beta": [
+     0.65,
+     0.68,
+     0.69,
+     0.87
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.003,
+     0.0052,
+     0.0118,
+     0.03
+    ],
+    "medianIn": [
+     3.37,
+     5.83,
+     13.21,
+     33.7
+    ],
+    "beta": [
+     0.64,
+     0.64,
+     0.71,
+     0.83
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.005,
+     0.0087,
+     0.0233,
+     0.06
+    ],
+    "medianIn": [
+     1.08,
+     1.87,
+     5.04,
+     12.96
+    ],
+    "beta": [
+     0.93,
+     0.92,
+     0.93,
+     0.93
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.0033,
+     0.0058,
+     0.0156,
+     0.04
+    ],
+    "medianIn": [
+     1.8,
+     3.12,
+     8.4,
+     21.6
+    ],
+    "beta": [
+     0.7,
+     0.69,
+     0.69,
+     0.89
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.0025,
+     0.0043,
+     0.0117,
+     0.03
+    ],
+    "medianIn": [
+     2.81,
+     4.87,
+     13.1,
+     33.7
+    ],
+    "beta": [
+     0.66,
+     0.64,
+     0.69,
+     0.8
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S3": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": [
+     0.004,
+     0.007,
+     0.0187,
+     0.0525
+    ],
+    "medianIn": [
+     0.54,
+     0.94,
+     2.52,
+     7.09
+    ],
+    "beta": [
+     0.88,
+     0.93,
+     0.97,
+     0.89
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.004,
+     0.0069,
+     0.0187,
+     0.0525
+    ],
+    "medianIn": [
+     0.86,
+     1.5,
+     4.04,
+     11.34
+    ],
+    "beta": [
+     0.96,
+     1.0,
+     1.03,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.0027,
+     0.0046,
+     0.0125,
+     0.035
+    ],
+    "medianIn": [
+     1.44,
+     2.5,
+     6.73,
+     18.9
+    ],
+    "beta": [
+     0.75,
+     0.72,
+     0.72,
+     0.94
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.002,
+     0.0035,
+     0.0093,
+     0.0262
+    ],
+    "medianIn": [
+     2.25,
+     3.9,
+     10.5,
+     29.48
+    ],
+    "beta": [
+     0.66,
+     0.67,
+     0.7,
+     0.9
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S5L": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     0.65,
+     1.3,
+     3.24,
+     7.56
+    ],
+    "beta": [
+     1.12,
+     1.04,
+     0.99,
+     0.95
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "S5M": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     1.08,
+     2.16,
+     5.4,
+     12.6
+    ],
+    "beta": [
+     0.77,
+     0.79,
+     0.87,
+     0.99
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "S5H": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     1.68,
+     3.37,
+     8.42,
+     19.66
+    ],
+    "beta": [
+     0.7,
+     0.73,
+     0.89,
+     0.97
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.005,
+     0.0087,
+     0.0233,
+     0.06
+    ],
+    "medianIn": [
+     0.9,
+     1.56,
+     4.2,
+     10.8
+    ],
+    "beta": [
+     0.89,
+     0.9,
+     0.9,
+     0.88
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0033,
+     0.0058,
+     0.0156,
+     0.04
+    ],
+    "medianIn": [
+     1.5,
+     2.6,
+     7.0,
+     18.0
+    ],
+    "beta": [
+     0.69,
+     0.69,
+     0.69,
+     0.9
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.0025,
+     0.0043,
+     0.0117,
+     0.03
+    ],
+    "medianIn": [
+     2.16,
+     3.74,
+     10.08,
+     25.92
+    ],
+    "beta": [
+     0.66,
+     0.67,
+     0.76,
+     0.91
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.0084,
+     0.0232,
+     0.06
+    ],
+    "medianIn": [
+     0.72,
+     1.52,
+     4.17,
+     10.8
+    ],
+    "beta": [
+     0.92,
+     0.97,
+     1.03,
+     0.87
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0056,
+     0.0154,
+     0.04
+    ],
+    "medianIn": [
+     1.2,
+     2.53,
+     6.95,
+     18.0
+    ],
+    "beta": [
+     0.821,
+     0.77,
+     0.73,
+     0.91
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.002,
+     0.0042,
+     0.0116,
+     0.03
+    ],
+    "medianIn": [
+     1.73,
+     3.64,
+     10.0,
+     25.92
+    ],
+    "beta": [
+     0.66,
+     0.68,
+     0.7,
+     0.87
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C3L": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     0.54,
+     1.08,
+     2.7,
+     6.3
+    ],
+    "beta": [
+     1.09,
+     1.07,
+     1.08,
+     0.91
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C3M": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     0.9,
+     1.8,
+     4.5,
+     10.5
+    ],
+    "beta": [
+     0.85,
+     0.83,
+     0.79,
+     0.98
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C3H": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     1.3,
+     2.59,
+     6.48,
+     15.12
+    ],
+    "beta": [
+     0.71,
+     0.74,
+     0.9,
+     0.96
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "PC1": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": [
+     0.004,
+     0.007,
+     0.0187,
+     0.0525
+    ],
+    "medianIn": [
+     0.54,
+     0.94,
+     2.52,
+     7.09
+    ],
+    "beta": [
+     0.89,
+     0.92,
+     0.97,
+     1.04
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.0069,
+     0.0187,
+     0.0525
+    ],
+    "medianIn": [
+     0.72,
+     1.25,
+     3.37,
+     9.45
+    ],
+    "beta": [
+     0.96,
+     1.0,
+     1.04,
+     0.88
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0046,
+     0.0125,
+     0.035
+    ],
+    "medianIn": [
+     1.2,
+     2.08,
+     5.61,
+     15.75
+    ],
+    "beta": [
+     0.82,
+     0.79,
+     0.75,
+     0.93
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.002,
+     0.0035,
+     0.0094,
+     0.0263
+    ],
+    "medianIn": [
+     1.73,
+     3.0,
+     8.08,
+     22.68
+    ],
+    "beta": [
+     0.68,
+     0.69,
+     0.77,
+     0.89
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.0069,
+     0.0187,
+     0.0525
+    ],
+    "medianIn": [
+     0.72,
+     1.25,
+     3.37,
+     9.45
+    ],
+    "beta": [
+     0.96,
+     1.0,
+     1.05,
+     0.94
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0046,
+     0.0125,
+     0.035
+    ],
+    "medianIn": [
+     1.2,
+     2.08,
+     5.61,
+     15.75
+    ],
+    "beta": [
+     0.82,
+     0.82,
+     0.8,
+     0.88
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.0069,
+     0.0187,
+     0.0525
+    ],
+    "medianIn": [
+     0.72,
+     1.25,
+     3.37,
+     9.45
+    ],
+    "beta": [
+     0.91,
+     0.95,
+     1.02,
+     0.93
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0046,
+     0.0125,
+     0.035
+    ],
+    "medianIn": [
+     1.2,
+     2.08,
+     5.61,
+     15.75
+    ],
+    "beta": [
+     0.8,
+     0.8,
+     0.76,
+     0.88
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.002,
+     0.0035,
+     0.0094,
+     0.0263
+    ],
+    "medianIn": [
+     1.73,
+     3.0,
+     8.08,
+     22.68
+    ],
+    "beta": [
+     0.68,
+     0.68,
+     0.7,
+     0.86
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "URML": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     0.41,
+     0.81,
+     2.03,
+     4.73
+    ],
+    "beta": [
+     1.0,
+     1.05,
+     1.09,
+     1.08
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "URMM": {
+    "roofHeightIn": null,
+    "modalHeightIn": null,
+    "driftRatio": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "medianIn": [
+     0.63,
+     1.26,
+     3.15,
+     7.35
+    ],
+    "beta": [
+     0.91,
+     0.92,
+     0.87,
+     0.91
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "MH": {
+    "roofHeightIn": 120.0,
+    "modalHeightIn": 120.0,
+    "driftRatio": [
+     0.004,
+     0.008,
+     0.024,
+     0.07
+    ],
+    "medianIn": [
+     0.48,
+     0.96,
+     2.88,
+     8.4
+    ],
+    "beta": [
+     0.91,
+     1.0,
+     1.03,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   }
+  },
+  "LC": {
+   "W1": {
+    "roofHeightIn": 168.0,
+    "modalHeightIn": 126.0,
+    "driftRatio": [
+     0.004,
+     0.0099,
+     0.0306,
+     0.075
+    ],
+    "medianIn": [
+     0.5,
+     1.25,
+     3.86,
+     9.45
+    ],
+    "beta": [
+     0.93,
+     0.97,
+     1.03,
+     0.99
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "W2": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.004,
+     0.0099,
+     0.0306,
+     0.075
+    ],
+    "medianIn": [
+     0.86,
+     2.14,
+     6.62,
+     16.2
+    ],
+    "beta": [
+     0.97,
+     0.91,
+     0.88,
+     1.0
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.006,
+     0.0096,
+     0.0203,
+     0.05
+    ],
+    "medianIn": [
+     1.3,
+     2.07,
+     4.38,
+     10.8
+    ],
+    "beta": [
+     0.78,
+     0.78,
+     0.78,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.004,
+     0.0064,
+     0.0135,
+     0.0333
+    ],
+    "medianIn": [
+     2.16,
+     3.44,
+     7.3,
+     18.0
+    ],
+    "beta": [
+     0.68,
+     0.78,
+     0.85,
+     0.98
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.003,
+     0.0048,
+     0.0101,
+     0.025
+    ],
+    "medianIn": [
+     3.37,
+     5.37,
+     11.38,
+     28.08
+    ],
+    "beta": [
+     0.66,
+     0.7,
+     0.76,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.005,
+     0.008,
+     0.02,
+     0.05
+    ],
+    "medianIn": [
+     1.08,
+     1.73,
+     4.32,
+     10.8
+    ],
+    "beta": [
+     0.95,
+     0.9,
+     0.86,
+     0.99
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.0033,
+     0.0053,
+     0.0133,
+     0.0333
+    ],
+    "medianIn": [
+     1.8,
+     2.88,
+     7.2,
+     18.0
+    ],
+    "beta": [
+     0.69,
+     0.73,
+     0.85,
+     0.97
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.0025,
+     0.004,
+     0.01,
+     0.025
+    ],
+    "medianIn": [
+     2.81,
+     4.49,
+     11.23,
+     28.08
+    ],
+    "beta": [
+     0.66,
+     0.68,
+     0.74,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S3": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": [
+     0.004,
+     0.0064,
+     0.0161,
+     0.0438
+    ],
+    "medianIn": [
+     0.54,
+     0.87,
+     2.17,
+     5.91
+    ],
+    "beta": [
+     0.99,
+     0.99,
+     1.01,
+     0.91
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.004,
+     0.0064,
+     0.0161,
+     0.0438
+    ],
+    "medianIn": [
+     0.86,
+     1.38,
+     3.47,
+     9.45
+    ],
+    "beta": [
+     1.05,
+     0.98,
+     0.9,
+     0.99
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.0027,
+     0.0043,
+     0.0107,
+     0.0292
+    ],
+    "medianIn": [
+     1.44,
+     2.31,
+     5.78,
+     15.75
+    ],
+    "beta": [
+     0.76,
+     0.78,
+     0.9,
+     0.99
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.002,
+     0.0032,
+     0.008,
+     0.0219
+    ],
+    "medianIn": [
+     2.25,
+     3.6,
+     9.01,
+     24.57
+    ],
+    "beta": [
+     0.7,
+     0.74,
+     0.9,
+     0.98
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S5L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.003,
+     0.006,
+     0.015,
+     0.035
+    ],
+    "medianIn": [
+     0.65,
+     1.3,
+     3.24,
+     7.56
+    ],
+    "beta": [
+     1.12,
+     1.04,
+     0.99,
+     0.95
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "S5M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.002,
+     0.004,
+     0.01,
+     0.0233
+    ],
+    "medianIn": [
+     1.08,
+     2.16,
+     5.4,
+     12.6
+    ],
+    "beta": [
+     0.77,
+     0.79,
+     0.87,
+     0.99
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "S5H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.0015,
+     0.003,
+     0.0075,
+     0.0175
+    ],
+    "medianIn": [
+     1.68,
+     3.37,
+     8.42,
+     19.66
+    ],
+    "beta": [
+     0.7,
+     0.73,
+     0.89,
+     0.97
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.005,
+     0.008,
+     0.02,
+     0.05
+    ],
+    "medianIn": [
+     0.9,
+     1.44,
+     3.6,
+     9.0
+    ],
+    "beta": [
+     0.95,
+     0.91,
+     0.85,
+     0.97
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0033,
+     0.0053,
+     0.0133,
+     0.0333
+    ],
+    "medianIn": [
+     1.5,
+     2.4,
+     6.0,
+     15.0
+    ],
+    "beta": [
+     0.71,
+     0.74,
+     0.86,
+     0.98
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.0025,
+     0.004,
+     0.01,
+     0.025
+    ],
+    "medianIn": [
+     2.16,
+     3.46,
+     8.64,
+     21.6
+    ],
+    "beta": [
+     0.7,
+     0.81,
+     0.89,
+     0.97
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.0076,
+     0.0197,
+     0.05
+    ],
+    "medianIn": [
+     0.72,
+     1.37,
+     3.55,
+     9.0
+    ],
+    "beta": [
+     1.04,
+     1.02,
+     0.99,
+     0.95
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0051,
+     0.0132,
+     0.0333
+    ],
+    "medianIn": [
+     1.2,
+     2.29,
+     5.92,
+     15.0
+    ],
+    "beta": [
+     0.83,
+     0.81,
+     0.82,
+     1.0
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.002,
+     0.0038,
+     0.0099,
+     0.025
+    ],
+    "medianIn": [
+     1.73,
+     3.3,
+     8.53,
+     21.6
+    ],
+    "beta": [
+     0.68,
+     0.73,
+     0.84,
+     0.95
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C3L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.003,
+     0.006,
+     0.015,
+     0.035
+    ],
+    "medianIn": [
+     0.54,
+     1.08,
+     2.7,
+     6.3
+    ],
+    "beta": [
+     1.09,
+     1.07,
+     1.08,
+     0.91
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C3M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.002,
+     0.004,
+     0.01,
+     0.0233
+    ],
+    "medianIn": [
+     0.9,
+     1.8,
+     4.5,
+     10.5
+    ],
+    "beta": [
+     0.85,
+     0.83,
+     0.79,
+     0.98
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "C3H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.0015,
+     0.003,
+     0.0075,
+     0.0175
+    ],
+    "medianIn": [
+     1.3,
+     2.59,
+     6.48,
+     15.12
+    ],
+    "beta": [
+     0.71,
+     0.74,
+     0.9,
+     0.96
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "PC1": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": [
+     0.004,
+     0.0064,
+     0.0161,
+     0.0438
+    ],
+    "medianIn": [
+     0.54,
+     0.87,
+     2.17,
+     5.91
+    ],
+    "beta": [
+     1.0,
+     1.05,
+     1.12,
+     0.89
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.0064,
+     0.0161,
+     0.0438
+    ],
+    "medianIn": [
+     0.72,
+     1.15,
+     2.89,
+     7.88
+    ],
+    "beta": [
+     1.08,
+     1.03,
+     0.98,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0043,
+     0.0107,
+     0.0292
+    ],
+    "medianIn": [
+     1.2,
+     1.92,
+     4.81,
+     13.12
+    ],
+    "beta": [
+     0.81,
+     0.79,
+     0.84,
+     0.99
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.002,
+     0.0032,
+     0.008,
+     0.0219
+    ],
+    "medianIn": [
+     1.73,
+     2.77,
+     6.93,
+     18.9
+    ],
+    "beta": [
+     0.72,
+     0.75,
+     0.89,
+     0.98
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.0064,
+     0.0161,
+     0.0438
+    ],
+    "medianIn": [
+     0.72,
+     1.15,
+     2.89,
+     7.88
+    ],
+    "beta": [
+     1.12,
+     1.1,
+     1.1,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0043,
+     0.0107,
+     0.0292
+    ],
+    "medianIn": [
+     1.2,
+     1.92,
+     4.81,
+     13.12
+    ],
+    "beta": [
+     0.87,
+     0.84,
+     0.79,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.0064,
+     0.0161,
+     0.0438
+    ],
+    "medianIn": [
+     0.72,
+     1.15,
+     2.89,
+     7.88
+    ],
+    "beta": [
+     1.05,
+     1.07,
+     1.08,
+     0.91
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0043,
+     0.0107,
+     0.0292
+    ],
+    "medianIn": [
+     1.2,
+     1.92,
+     4.81,
+     13.12
+    ],
+    "beta": [
+     0.84,
+     0.81,
+     0.77,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.002,
+     0.0032,
+     0.008,
+     0.0219
+    ],
+    "medianIn": [
+     1.73,
+     2.77,
+     6.93,
+     18.9
+    ],
+    "beta": [
+     0.69,
+     0.72,
+     0.87,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "URML": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": [
+     0.003,
+     0.006,
+     0.015,
+     0.035
+    ],
+    "medianIn": [
+     0.41,
+     0.81,
+     2.03,
+     4.73
+    ],
+    "beta": [
+     1.0,
+     1.05,
+     1.09,
+     1.08
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "URMM": {
+    "roofHeightIn": 420.0,
+    "modalHeightIn": 315.0,
+    "driftRatio": [
+     0.002,
+     0.004,
+     0.01,
+     0.0233
+    ],
+    "medianIn": [
+     0.63,
+     1.26,
+     3.15,
+     7.35
+    ],
+    "beta": [
+     0.91,
+     0.92,
+     0.87,
+     0.91
+    ],
+    "notPermittedByCurrentCode": true
+   },
+   "MH": {
+    "roofHeightIn": 120.0,
+    "modalHeightIn": 120.0,
+    "driftRatio": [
+     0.004,
+     0.008,
+     0.024,
+     0.07
+    ],
+    "medianIn": [
+     0.48,
+     0.96,
+     2.88,
+     8.4
+    ],
+    "beta": [
+     0.91,
+     1.0,
+     1.03,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   }
+  },
+  "PC": {
+   "W1": {
+    "roofHeightIn": 168.0,
+    "modalHeightIn": 126.0,
+    "driftRatio": [
+     0.0032,
+     0.0079,
+     0.0245,
+     0.06
+    ],
+    "medianIn": [
+     0.4,
+     1.0,
+     3.09,
+     7.56
+    ],
+    "beta": [
+     1.01,
+     1.05,
+     1.07,
+     1.05
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "W2": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.0032,
+     0.0079,
+     0.0245,
+     0.06
+    ],
+    "medianIn": [
+     0.69,
+     1.71,
+     5.29,
+     12.96
+    ],
+    "beta": [
+     1.04,
+     0.96,
+     0.9,
+     1.0
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.0048,
+     0.0076,
+     0.0162,
+     0.04
+    ],
+    "medianIn": [
+     1.04,
+     1.65,
+     3.5,
+     8.64
+    ],
+    "beta": [
+     0.85,
+     0.83,
+     0.79,
+     0.95
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.0032,
+     0.0051,
+     0.0108,
+     0.0267
+    ],
+    "medianIn": [
+     1.73,
+     2.76,
+     5.84,
+     14.4
+    ],
+    "beta": [
+     0.71,
+     0.76,
+     0.82,
+     0.97
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S1H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.0024,
+     0.0038,
+     0.0081,
+     0.02
+    ],
+    "medianIn": [
+     2.7,
+     4.3,
+     9.11,
+     22.46
+    ],
+    "beta": [
+     0.68,
+     0.71,
+     0.85,
+     0.93
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.004,
+     0.0064,
+     0.016,
+     0.04
+    ],
+    "medianIn": [
+     0.86,
+     1.38,
+     3.46,
+     8.64
+    ],
+    "beta": [
+     1.01,
+     0.96,
+     0.88,
+     0.98
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.0027,
+     0.0043,
+     0.0107,
+     0.0267
+    ],
+    "medianIn": [
+     1.44,
+     2.3,
+     5.76,
+     14.4
+    ],
+    "beta": [
+     0.73,
+     0.75,
+     0.79,
+     0.97
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S2H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.002,
+     0.0032,
+     0.008,
+     0.02
+    ],
+    "medianIn": [
+     2.25,
+     3.59,
+     8.99,
+     22.46
+    ],
+    "beta": [
+     0.71,
+     0.7,
+     0.84,
+     0.91
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S3": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": [
+     0.0032,
+     0.0051,
+     0.0128,
+     0.035
+    ],
+    "medianIn": [
+     0.43,
+     0.69,
+     1.73,
+     4.73
+    ],
+    "beta": [
+     1.06,
+     1.03,
+     1.07,
+     0.88
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.0032,
+     0.0051,
+     0.0128,
+     0.035
+    ],
+    "medianIn": [
+     0.69,
+     1.11,
+     2.77,
+     7.56
+    ],
+    "beta": [
+     1.11,
+     1.03,
+     0.99,
+     0.98
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.0021,
+     0.0034,
+     0.0086,
+     0.0233
+    ],
+    "medianIn": [
+     1.15,
+     1.85,
+     4.62,
+     12.6
+    ],
+    "beta": [
+     0.81,
+     0.79,
+     0.94,
+     1.0
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S4H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.0016,
+     0.0026,
+     0.0064,
+     0.0175
+    ],
+    "medianIn": [
+     1.8,
+     2.88,
+     7.21,
+     19.66
+    ],
+    "beta": [
+     0.73,
+     0.76,
+     0.9,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S5L": {
+    "roofHeightIn": 288.0,
+    "modalHeightIn": 216.0,
+    "driftRatio": [
+     0.0024,
+     0.0048,
+     0.012,
+     0.028
+    ],
+    "medianIn": [
+     0.52,
+     1.04,
+     2.59,
+     6.05
+    ],
+    "beta": [
+     1.2,
+     1.11,
+     1.08,
+     0.95
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S5M": {
+    "roofHeightIn": 720.0,
+    "modalHeightIn": 540.0,
+    "driftRatio": [
+     0.0016,
+     0.0032,
+     0.008,
+     0.0187
+    ],
+    "medianIn": [
+     0.86,
+     1.73,
+     4.32,
+     10.08
+    ],
+    "beta": [
+     0.85,
+     0.83,
+     0.94,
+     0.99
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "S5H": {
+    "roofHeightIn": 1872.0,
+    "modalHeightIn": 1123.0,
+    "driftRatio": [
+     0.0012,
+     0.0024,
+     0.006,
+     0.014
+    ],
+    "medianIn": [
+     1.35,
+     2.7,
+     6.74,
+     15.72
+    ],
+    "beta": [
+     0.72,
+     0.75,
+     0.92,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.004,
+     0.0064,
+     0.016,
+     0.04
+    ],
+    "medianIn": [
+     0.72,
+     1.15,
+     2.88,
+     7.2
+    ],
+    "beta": [
+     0.98,
+     0.94,
+     0.9,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0027,
+     0.0043,
+     0.0107,
+     0.0267
+    ],
+    "medianIn": [
+     1.2,
+     1.92,
+     4.8,
+     12.0
+    ],
+    "beta": [
+     0.73,
+     0.77,
+     0.84,
+     0.98
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C1H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.002,
+     0.0032,
+     0.008,
+     0.02
+    ],
+    "medianIn": [
+     1.73,
+     2.76,
+     6.91,
+     17.28
+    ],
+    "beta": [
+     0.71,
+     0.8,
+     0.94,
+     1.01
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.0032,
+     0.0061,
+     0.0158,
+     0.04
+    ],
+    "medianIn": [
+     0.58,
+     1.1,
+     2.84,
+     7.2
+    ],
+    "beta": [
+     1.12,
+     1.08,
+     1.06,
+     0.93
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0021,
+     0.0041,
+     0.0105,
+     0.0267
+    ],
+    "medianIn": [
+     0.96,
+     1.83,
+     4.74,
+     12.0
+    ],
+    "beta": [
+     0.86,
+     0.83,
+     0.8,
+     0.98
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.0016,
+     0.0031,
+     0.0079,
+     0.02
+    ],
+    "medianIn": [
+     1.38,
+     2.64,
+     6.82,
+     17.28
+    ],
+    "beta": [
+     0.73,
+     0.75,
+     0.92,
+     0.97
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C3L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.0024,
+     0.0048,
+     0.012,
+     0.028
+    ],
+    "medianIn": [
+     0.43,
+     0.86,
+     2.16,
+     5.04
+    ],
+    "beta": [
+     1.19,
+     1.15,
+     1.16,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C3M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0016,
+     0.0032,
+     0.008,
+     0.0187
+    ],
+    "medianIn": [
+     0.72,
+     1.44,
+     3.6,
+     8.4
+    ],
+    "beta": [
+     0.9,
+     0.86,
+     0.9,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "C3H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.0012,
+     0.0024,
+     0.006,
+     0.014
+    ],
+    "medianIn": [
+     1.04,
+     2.07,
+     5.18,
+     12.1
+    ],
+    "beta": [
+     0.73,
+     0.74,
+     0.9,
+     0.95
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC1": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": [
+     0.0032,
+     0.0051,
+     0.0128,
+     0.035
+    ],
+    "medianIn": [
+     0.43,
+     0.69,
+     1.73,
+     4.73
+    ],
+    "beta": [
+     1.14,
+     1.14,
+     1.17,
+     0.99
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.0032,
+     0.0051,
+     0.0128,
+     0.035
+    ],
+    "medianIn": [
+     0.58,
+     0.92,
+     2.31,
+     6.3
+    ],
+    "beta": [
+     1.14,
+     1.1,
+     1.1,
+     0.93
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0021,
+     0.0034,
+     0.0086,
+     0.0233
+    ],
+    "medianIn": [
+     0.96,
+     1.54,
+     3.85,
+     10.5
+    ],
+    "beta": [
+     0.87,
+     0.83,
+     0.92,
+     1.0
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "PC2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.0016,
+     0.0026,
+     0.0064,
+     0.0175
+    ],
+    "medianIn": [
+     1.38,
+     2.21,
+     5.55,
+     15.12
+    ],
+    "beta": [
+     0.74,
+     0.76,
+     0.91,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.0032,
+     0.0051,
+     0.0128,
+     0.035
+    ],
+    "medianIn": [
+     0.58,
+     0.92,
+     2.31,
+     6.3
+    ],
+    "beta": [
+     1.2,
+     1.17,
+     1.17,
+     0.94
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM1M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0021,
+     0.0034,
+     0.0086,
+     0.0233
+    ],
+    "medianIn": [
+     0.96,
+     1.54,
+     3.85,
+     10.5
+    ],
+    "beta": [
+     0.92,
+     0.89,
+     0.88,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2L": {
+    "roofHeightIn": 240.0,
+    "modalHeightIn": 180.0,
+    "driftRatio": [
+     0.0032,
+     0.0051,
+     0.0128,
+     0.035
+    ],
+    "medianIn": [
+     0.58,
+     0.92,
+     2.31,
+     6.3
+    ],
+    "beta": [
+     1.14,
+     1.1,
+     1.15,
+     0.92
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2M": {
+    "roofHeightIn": 600.0,
+    "modalHeightIn": 450.0,
+    "driftRatio": [
+     0.0021,
+     0.0034,
+     0.0086,
+     0.0233
+    ],
+    "medianIn": [
+     0.96,
+     1.54,
+     3.85,
+     10.5
+    ],
+    "beta": [
+     0.9,
+     0.87,
+     0.86,
+     0.96
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "RM2H": {
+    "roofHeightIn": 1440.0,
+    "modalHeightIn": 864.0,
+    "driftRatio": [
+     0.0016,
+     0.0026,
+     0.0064,
+     0.0175
+    ],
+    "medianIn": [
+     1.38,
+     2.21,
+     5.55,
+     15.12
+    ],
+    "beta": [
+     0.75,
+     0.75,
+     0.85,
+     0.94
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "URML": {
+    "roofHeightIn": 180.0,
+    "modalHeightIn": 135.0,
+    "driftRatio": [
+     0.0024,
+     0.0048,
+     0.012,
+     0.028
+    ],
+    "medianIn": [
+     0.32,
+     0.65,
+     1.62,
+     3.78
+    ],
+    "beta": [
+     1.15,
+     1.19,
+     1.2,
+     1.18
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "URMM": {
+    "roofHeightIn": 420.0,
+    "modalHeightIn": 315.0,
+    "driftRatio": [
+     0.0016,
+     0.0032,
+     0.008,
+     0.0187
+    ],
+    "medianIn": [
+     0.5,
+     1.01,
+     2.52,
+     5.88
+    ],
+    "beta": [
+     1.0,
+     0.97,
+     0.9,
+     0.88
+    ],
+    "notPermittedByCurrentCode": false
+   },
+   "MH": {
+    "roofHeightIn": 120.0,
+    "modalHeightIn": 120.0,
+    "driftRatio": [
+     0.0032,
+     0.0064,
+     0.0192,
+     0.056
+    ],
+    "medianIn": [
+     0.38,
+     0.77,
+     2.3,
+     6.72
+    ],
+    "beta": [
+     1.12,
+     1.1,
+     0.95,
+     0.97
+    ],
+    "notPermittedByCurrentCode": false
+   }
+  }
+ },
+ "structuralRepairCostRatioPct": {
+  "RES1": [
+   0.5,
+   2.3,
+   11.7,
+   23.4
+  ],
+  "RES2": [
+   0.4,
+   2.4,
+   7.3,
+   24.4
+  ],
+  "RES3A-F": [
+   0.3,
+   1.4,
+   6.9,
+   13.8
+  ],
+  "RES4": [
+   0.2,
+   1.4,
+   6.8,
+   13.6
+  ],
+  "RES5": [
+   0.4,
+   1.9,
+   9.4,
+   18.8
+  ],
+  "RES6": [
+   0.4,
+   1.8,
+   9.2,
+   18.4
+  ],
+  "COM1": [
+   0.6,
+   2.9,
+   14.7,
+   29.4
+  ],
+  "COM2": [
+   0.6,
+   3.2,
+   16.2,
+   32.4
+  ],
+  "COM3": [
+   0.3,
+   1.6,
+   8.1,
+   16.2
+  ],
+  "COM4": [
+   0.4,
+   1.9,
+   9.6,
+   19.2
+  ],
+  "COM5": [
+   0.3,
+   1.4,
+   6.9,
+   13.8
+  ],
+  "COM6": [
+   0.2,
+   1.4,
+   7.0,
+   14.0
+  ],
+  "COM7": [
+   0.3,
+   1.4,
+   7.2,
+   14.4
+  ],
+  "COM8": [
+   0.2,
+   1.0,
+   5.0,
+   10.0
+  ],
+  "COM9": [
+   0.3,
+   1.2,
+   6.1,
+   12.2
+  ],
+  "COM10": [
+   1.3,
+   6.1,
+   30.4,
+   60.9
+  ],
+  "IND1": [
+   0.4,
+   1.6,
+   7.8,
+   15.7
+  ],
+  "IND2": [
+   0.4,
+   1.6,
+   7.8,
+   15.7
+  ],
+  "IND3": [
+   0.4,
+   1.6,
+   7.8,
+   15.7
+  ],
+  "IND4": [
+   0.4,
+   1.6,
+   7.8,
+   15.7
+  ],
+  "IND5": [
+   0.4,
+   1.6,
+   7.8,
+   15.7
+  ],
+  "IND6": [
+   0.4,
+   1.6,
+   7.8,
+   15.7
+  ],
+  "AGR1": [
+   0.8,
+   4.6,
+   23.1,
+   46.2
+  ],
+  "REL1": [
+   0.3,
+   2.0,
+   9.9,
+   19.8
+  ],
+  "GOV1": [
+   0.3,
+   1.8,
+   9.0,
+   17.9
+  ],
+  "GOV2": [
+   0.3,
+   1.5,
+   7.7,
+   15.3
+  ],
+  "EDU1": [
+   0.4,
+   1.9,
+   9.5,
+   18.9
+  ],
+  "EDU2": [
+   0.2,
+   1.1,
+   5.5,
+   11.0
+  ]
+ }
+}

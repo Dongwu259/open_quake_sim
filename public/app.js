@@ -2257,6 +2257,15 @@ function refreshDynamicUI() {
   refreshCanvasA11yDescriptions();
   // PSHA deagg table rows carry t()-rendered class names — rebuild on language switch
   if (typeof drawPshaDeagg === 'function') drawPshaDeagg();
+  // same for the tsunami evacuation table (origin-relative leads do not change
+  // the render signature, so a language switch must force the rebuild)
+  if (_tsuLastEtaRows && _tsuLastEtaRows.length && !_tsuEvacHidden()) {
+    _tsuEvacSignature = '';
+    _renderTsunamiEvac(_tsuLastEtaRows);
+  }
+}
+function _tsuEvacHidden() {
+  return !_tsuEtaBlock || _tsuEtaBlock.hidden || !isRunning;
 }
 
 var _canvasA11yState = null;
@@ -6354,15 +6363,18 @@ function _tsuEtaRows() {
   for (var i = 0; i < tsunamiCircles.length; i++) {
     var w = tsunamiCircles[i];
     if (!w.areaCode) continue;
-    var bestEta = Infinity;
+    var bestEta = Infinity, bestOrigin = null;
     for (var ei = 0; ei < activeEvents.length; ei++) {
       var ev = activeEvents[ei];
       if (ev.originTime > simElapsed || !isOceanPoint(ev.lat, ev.lng)) continue;
       var eta = _tsuAreaEta(ev, w.areaCode);
-      if (eta != null && eta < bestEta) bestEta = eta;
+      if (eta != null && eta < bestEta) { bestEta = eta; bestOrigin = ev.originTime; }
     }
     if (bestEta === Infinity) continue;
-    rows.push({name: w.areaName || w.areaCode, level: w.level, remain: bestEta - simElapsed});
+    // lead = first-wave arrival measured from the winning event's origin —
+    // the guideline's 津波到達時間 axis for the evacuation-time analysis
+    rows.push({name: w.areaName || w.areaCode, level: w.level, remain: bestEta - simElapsed,
+      lead: bestOrigin != null ? bestEta - bestOrigin : null});
   }
   // Pending arrivals first (soonest first), arrived areas last.
   rows.sort(function(a, b) {
@@ -6372,6 +6384,32 @@ function _tsuEtaRows() {
   return rows;
 }
 var _tsuEtaBlock = null, _tsuEtaList = null;
+// The floating tsunami panel and the map legend share the map's right edge
+// (legend top-anchored, panel bottom-anchored, equal z-index, legend later in
+// the stacking order): a tall panel — ETA list plus an opened evacuation
+// analysis — slid up UNDER the legend and its header/first rows were covered
+// (measured 1440x900: 12 of 28 evacuation chips reachable). Cap the panel's
+// max-height to the free room below the legend; the panel scrolls inside.
+var _tsuCtlFitAt = -Infinity;
+function _tsuFitLayerControl(force) {
+  var control = document.getElementById('tsunami-layer-control');
+  if (!control || control.hidden) return;
+  var now = Date.now();
+  if (!force && now - _tsuCtlFitAt < 1000 && control.style.maxHeight) return; // re-fit at 1 Hz
+  _tsuCtlFitAt = now;
+  var cr = control.getBoundingClientRect();
+  var topLimit = 0, legend = document.getElementById('legend');
+  if (legend && legend.classList.contains('show')) {
+    var lr = legend.getBoundingClientRect();
+    // only a legend that horizontally overlaps the panel constrains it
+    if (lr.width > 0 && lr.x < cr.right && lr.right > cr.x && lr.bottom < cr.bottom - 160) topLimit = lr.bottom + 8;
+  }
+  var h = Math.max(160, Math.floor(cr.bottom - topLimit - 2));
+  if (control.style.maxHeight !== h + 'px') control.style.maxHeight = h + 'px';
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('resize', function () { _tsuFitLayerControl(true); });
+}
 function _updateTsunamiEtaPanel() {
   if (!_tsuEtaBlock) {
     _tsuEtaBlock = document.getElementById('tsunami-eta-block');
@@ -6379,7 +6417,13 @@ function _updateTsunamiEtaPanel() {
   }
   if (!_tsuEtaBlock || !_tsuEtaList) return;
   var rows = _tsuEtaRows();
-  if (!isRunning || !rows.length) { _tsuEtaBlock.hidden = true; return; }
+  if (!isRunning || !rows.length) {
+    _tsuEtaBlock.hidden = true;
+    var ctl = document.getElementById('tsunami-layer-control');
+    if (ctl) ctl.style.maxHeight = ''; // back to the stylesheet cap
+    return;
+  }
+  _tsuFitLayerControl(false);
   var html = '';
   for (var r = 0; r < Math.min(rows.length, 6); r++) {
     var row = rows[r];
@@ -6396,6 +6440,57 @@ function _updateTsunamiEtaPanel() {
   if (_tsuAreasRegional) html += '<div class="tsunami-eta-note">' + escapeHTML(t('tsunami.eta.regional_note')) + '</div>';
   _tsuEtaList.innerHTML = html;
   _tsuEtaBlock.hidden = false;
+  _tsuLastEtaRows = rows;
+  _renderTsunamiEvac(rows);
+}
+
+// Evacuation-time analysis (v7.2.1 batch C1): the FDMA municipal tsunami
+// evacuation planning guideline's 避難可能距離 = walking speed x (arrival -
+// start), evaluated for every warned area under four frozen profiles
+// (public/tsunami-evac.js — the source and its limits are documented there).
+var _tsuLastEtaRows = null;
+var _tsuEvacBody = null, _tsuEvacSummary = null, _tsuEvacSignature = '';
+function _renderTsunamiEvac(rows) {
+  if (!_tsuEvacBody) {
+    _tsuEvacBody = document.getElementById('tsunami-evac-body');
+    _tsuEvacSummary = document.getElementById('tsunami-evac-summary');
+    // opening the analysis scrolls it into view inside the (height-capped)
+    // floating panel — otherwise the rows stay below the fold
+    var evacDetails = document.getElementById('tsunami-evac');
+    if (evacDetails) evacDetails.addEventListener('toggle', function () {
+      if (evacDetails.open) evacDetails.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  }
+  if (!_tsuEvacBody || !_tsuEvacSummary || typeof TsunamiEvac === 'undefined') return;
+  var res = TsunamiEvac.analyze(rows);
+  var sig = rows.map(function(r) { return r.name + ':' + r.level + ':' + (r.lead == null ? '' : r.lead.toFixed(0)); }).join('|');
+  if (sig === _tsuEvacSignature) return; // lead is origin-relative: stable while paused
+  _tsuEvacSignature = sig;
+  // two-line rows (area + arrival clock, then one chip per profile): fits a
+  // narrow sidebar / phone without horizontal scrolling, unlike a 6-column table
+  var profs = TsunamiEvac.PROFILES, html = '';
+  for (var i = 0; i < res.rows.length; i++) {
+    var r = res.rows[i];
+    html += '<div class="evac-row lvl-' + r.level + '"><div class="evac-row-head">' +
+      '<span class="evac-area" title="' + escapeHTML(r.name) + '">' + escapeHTML(r.name) + '</span>' +
+      '<span class="evac-eta">' + escapeHTML(t('tsunami.evac.col_eta')) + ' ' + TsunamiEvac.formatClock(r.lead) + '</span></div>';
+    html += '<div class="evac-chips">';
+    for (var k = 0; r.evac && k < r.evac.profiles.length; k++) {
+      var pr = r.evac.profiles[k];
+      html += '<span class="evac-chip' + (pr.belowLimit ? ' evac-below' : '') + ' evac-' + pr.id + '"' +
+        (pr.belowLimit ? ' title="' + escapeHTML(t('tsunami.evac.below_limit', {m: TsunamiEvac.LIMIT_M})) + '"' : '') + '>' +
+        '<span class="evac-chip-label">' + escapeHTML(t('tsunami.evac.prof_' + pr.id)) + '</span>' +
+        '<span class="evac-chip-value">' + TsunamiEvac.formatMetres(pr.reachM) + '</span></span>';
+    }
+    html += '</div></div>';
+  }
+  _tsuEvacBody.innerHTML = html;
+  var s = res.summary;
+  _tsuEvacSummary.textContent = t('tsunami.evac.summary', {
+    n: s.n, day: s.belowLimit.day, night: s.belowLimit.night, slow: s.belowLimit.slow,
+    observed: s.belowLimit.observed, m: s.limitM,
+    min: s.minLeadSec != null ? TsunamiEvac.formatClock(s.minLeadSec) : '—'
+  });
 }
 
 function _activateJmaTsunamiWarnings() {
@@ -10833,7 +10928,7 @@ async function init() {
   initMobileToggle();
   // Register service worker for offline PWA support (non-critical)
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js?v=595277').catch(function(e) {
+    navigator.serviceWorker.register('sw.js?v=379555').catch(function(e) {
       console.warn('SW registration failed (non-critical):', e);
     });
     // v7.2 one-tap update: the SW self-skipWaiting on install, so when a NEW
@@ -12101,11 +12196,20 @@ function drawPshaHazard() {
   var res = _pshaScheduleCompute();
   if (!res) { _pshaWaiting(ctx, W, H); return; }
   var hz = res.hazard;
-  // log-log frame over the curve's valid range
+  // log-log frame over the curve's valid range. The axis anchor is the
+  // first FINITE positive rate: the time-dependent curve's low-IM head is an
+  // honest Infinity (50-year exceedance rounds to 1, so the equivalent
+  // annual rate leaves float range) — anchoring on meanRate[0] there made
+  // rateTop infinite and flattened every finite point onto the bottom axis
+  // (the BPT hazard curve drew as a line on the x-axis since v6.2).
   var lo = hz.imLevels[0], hi = hz.imLevels[hz.imLevels.length - 1];
-  var maxRate = hz.meanRate[0];
+  var maxRate = NaN;
+  for (var mi = 0; mi < hz.meanRate.length; mi++) {
+    if (isFinite(hz.meanRate[mi]) && hz.meanRate[mi] > 0) { maxRate = hz.meanRate[mi]; break; }
+  }
   if (!(maxRate > 0)) { _pshaWaiting(ctx, W, H, 'PSHA — no contribution'); return; }
   var rateTop = Math.max(maxRate, 1e-5), rateBot = Math.min(1e-6, maxRate / 1e3);
+  function ratePlottable(i) { return isFinite(hz.meanRate[i]) && hz.meanRate[i] > 0; }
   function xOf(gal) { return 30 + (Math.log10(gal) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) * (W - 40); }
   function yOf(rate) {
     return 10 + (1 - (Math.log10(Math.max(rate, rateBot)) - Math.log10(rateBot)) / (Math.log10(rateTop) - Math.log10(rateBot))) * (H - 25);
@@ -12128,9 +12232,9 @@ function drawPshaHazard() {
   });
   ctx.beginPath(); ctx.strokeStyle = '#e94560'; ctx.lineWidth = 2;
   for (var i = 0; i < hz.imLevels.length; i++) {
-    if (!(hz.meanRate[i] > 0)) continue;
+    if (!ratePlottable(i)) continue;
     var x = xOf(hz.imLevels[i]), y = yOf(hz.meanRate[i]);
-    if (i === 0 || !(hz.meanRate[i - 1] > 0)) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    if (i === 0 || !ratePlottable(i - 1)) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   }
   ctx.stroke();
   // return-period reference line: rate = 1/RP

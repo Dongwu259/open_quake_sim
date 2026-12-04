@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="report.page_title">地震模拟体验报告 · Earthquake Simulator Pro</title>
-  <link rel="stylesheet" href="style.css?v=c6f65a">
+  <link rel="stylesheet" href="style.css?v=40d887">
   <style>
     /* report page — full-window standalone; relies on style.css theme vars */
     .report-page-body { margin:0; background:var(--bg); color:var(--text); font-family:inherit; }
@@ -14,7 +14,7 @@
     .report-app { margin:4px 0 0; color:var(--text-secondary); font-size:.85em; }
     .report-actions { display:flex; gap:10px; align-items:center; }
     .report-actions button, .report-actions a {
-      border:1px solid var(--border); background:var(--panel); color:var(--text);
+      border:1px solid var(--border); background:var(--panel-bg); color:var(--text);
       padding:8px 14px; border-radius:8px; cursor:pointer; font-size:.9em; text-decoration:none;
     }
     .report-actions button:hover, .report-actions a:hover { filter:brightness(1.15); }
@@ -29,7 +29,7 @@
       display:grid; grid-template-columns:1.4fr 1fr; gap:14px; margin-top:22px;
     }
     @media (max-width:720px){ .report-event-card { grid-template-columns:1fr; } }
-    .report-facts, .report-max { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .report-facts, .report-max { background:var(--panel-bg); border:1px solid var(--border); border-radius:12px; padding:16px; }
     .report-facts h2, .report-section h2 { margin:0 0 10px; font-size:1.05em; }
     .report-facts dl { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0; font-size:.9em; }
     .report-facts dt { color:var(--text-secondary); }
@@ -41,15 +41,15 @@
     .report-mini-stats { display:flex; gap:16px; font-size:.85em; color:var(--text-secondary); flex-wrap:wrap; justify-content:center; }
     .report-mini-stats strong { color:var(--text); }
     .report-section { margin-top:26px; }
-    .report-section > table { width:100%; border-collapse:collapse; font-size:.88em; background:var(--panel); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+    .report-section > table { width:100%; border-collapse:collapse; font-size:.88em; background:var(--panel-bg); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
     .report-section th, .report-section td { padding:8px 12px; text-align:left; border-bottom:1px solid var(--border); }
     .report-section th { color:var(--text-secondary); font-weight:600; background:rgba(127,127,127,.08); }
     .report-section tr:last-child td { border-bottom:none; }
     .shindo-cell { display:inline-block; min-width:44px; padding:2px 8px; border-radius:6px; color:#fff; text-align:center; font-weight:600; }
-    .report-spectrum-wrap { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px; }
+    .report-spectrum-wrap { background:var(--panel-bg); border:1px solid var(--border); border-radius:12px; padding:12px; }
     .report-spectrum-wrap canvas { width:100%; height:260px; display:block; }
     .report-wave-summary { font-size:.88em; color:var(--text-secondary); margin:2px 0 10px; }
-    .report-wave-station { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:14px; break-inside:avoid; }
+    .report-wave-station { background:var(--panel-bg); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:14px; break-inside:avoid; }
     .report-wave-head { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:8px; }
     .report-wave-role { font-size:.78em; color:var(--text-secondary); border:1px solid var(--border); border-radius:8px; padding:1px 8px; }
     .report-wave-station canvas { width:100%; height:120px; display:block; border-radius:8px; }
@@ -57,11 +57,30 @@
     .report-wave-table td { padding:3px 8px; }
     .report-wave-table td:first-child { color:var(--text-secondary); width:38%; }
     .report-footer { margin-top:34px; padding-top:14px; border-top:1px solid var(--border); color:var(--text-secondary); font-size:.78em; line-height:1.6; }
+    /* v7.2.1 C2 print/PDF pass. The page draws in dark-theme ink; a printed
+       page is white paper, so print switches the theme variables to a light
+       set and the canvases are re-drawn with dark ink on beforeprint
+       (public/report-core.js). Shindo badges must survive the user's default
+       "background graphics: off" (white digits on white before the fix) —
+       print-color-adjust: exact forces their fills onto the paper. */
     @media print {
+      @page { size: A4; margin: 12mm 10mm 14mm; }
+      :root { --bg:#ffffff; --panel-bg:#f4f5f7; --accent:#b3263a; --text:#111111; --text-secondary:#555555; --border:#c4c4c4; }
       .report-actions, #report-back { display:none !important; }
-      .report-page-body { background:#fff; color:#000; }
-      .report-root { max-width:none; padding:0; }
-      .report-facts, .report-max, .report-section > table, .report-spectrum-wrap { border-color:#bbb; }
+      .report-page-body { background:#fff !important; color:#000 !important; }
+      .report-root { max-width:none; padding:0; font-size: 10.5pt; }
+      .report-hero-head { margin-bottom: 6px; }
+      .report-event-card { margin-top: 12px; }
+      .report-facts, .report-max, .report-section > table, .report-spectrum-wrap, .report-wave-station, .report-demo-banner { border-color:#bbb !important; }
+      .report-facts, .report-max, .report-demo-banner, .report-spectrum-wrap, .report-wave-station { break-inside: avoid; }
+      .report-section { margin-top: 18px; }
+      .report-section > table { break-inside: auto; }
+      .report-section thead { display: table-header-group; }
+      .report-section tr { break-inside: avoid; }
+      .report-section > h2, .report-facts h2, .report-wave-summary { break-after: avoid-page; }
+      .report-footer { break-inside: avoid; }
+      .shindo-cell, #rf-shindo { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      a { color: inherit; text-decoration: none; }
     }
   </style>
 </head>
@@ -175,7 +194,8 @@
   </section>
 </main>
 
-<script src="i18n.js?v=2b008f"></script>
+<script src="i18n.js?v=ffd370"></script>
+<script src="report-core.js?v=49b287"></script>
 <script>
 (function () {
   'use strict';
@@ -191,7 +211,9 @@
   var lang = localStorage.getItem('qs-lang') || 'zh';
   applyLanguage(lang);
 
-  var APP_VERSION = 'v7.0';
+  // tracks public/app.js `var APP_VERSION` (validate-release.js pins the two
+  // literals equal — this page kept reporting a stale v7.0 for four releases)
+  var APP_VERSION = 'v7.2.0';
   el('report-byline').textContent = 'Earthquake Simulator Pro ' + APP_VERSION;
   el('btn-report-print').addEventListener('click', function () { window.print(); });
 
@@ -243,34 +265,38 @@
     }
   }
 
-  function drawWaveTrace(canvas, trace) {
-    if (!canvas || !trace || !trace.z || trace.z.length < 2) return;
-    var ctx = canvas.getContext('2d');
-    var W = canvas.width, H = canvas.height;
-    ctx.clearRect(0, 0, W, H);
-    var z = trace.z, n = z.length, lo = 0, hi = 0;
-    for (var i = 0; i < n; i++) { if (z[i] < lo) lo = z[i]; if (z[i] > hi) hi = z[i]; }
-    if (!(hi > lo)) hi = lo + 1;
-    var pad = (hi - lo) * 0.12 + 1; lo -= pad; hi += pad;
-    var dark = document.body.classList.contains('light-mode') === false; // report body defaults dark-theme vars
-    ctx.strokeStyle = 'rgba(128,128,128,0.4)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, ((0 - lo) / (hi - lo)) * H);
-    ctx.lineTo(W, ((0 - lo) / (hi - lo)) * H);
-    ctx.stroke();
-    ctx.strokeStyle = '#7ec9ff';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    for (var j = 0; j < n; j++) {
-      var x = j / (n - 1) * W, y = H - (z[j] - lo) / (hi - lo) * H;
-      if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-    ctx.fillStyle = 'rgba(127,150,170,0.9)';
-    ctx.font = '12px sans-serif';
-    ctx.fillText('Z · ' + Math.max(Math.abs(lo + pad), Math.abs(hi - pad)).toFixed(0) + ' gal/div', 8, 14);
+  // chart ink: dark-theme colours on screen, dark lines on white paper.
+  // beforeprint/afterprint re-draw the canvases through the same geometry
+  // (ReportCore) — a print preview or "Save as PDF" gets readable charts.
+  var printInk = false, lastSnap = null;
+  function ink() { return printInk ? ReportCore.PRINT_INK : ReportCore.SCREEN_INK; }
+  function spectrumInk() {
+    var cv = el('spectrum-canvas');
+    var computed = cv ? getComputedStyle(cv).color : '';
+    var base = ink();
+    return { curve: printInk ? base.curve : (computed || base.curve), trace: base.trace, note: base.note };
   }
+  function redrawCharts() {
+    if (!lastSnap) return;
+    var sp = lastSnap.spectrum;
+    if (sp && sp.periods && sp.periods.length > 2) {
+      var cv = el('spectrum-canvas');
+      if (cv) ReportCore.drawSpectrum(cv.getContext('2d'), cv.width, cv.height, sp.periods, sp.psaGal, spectrumInk());
+    }
+    var wa = lastSnap.waveAnalysis;
+    if (wa && wa.stations) {
+      for (var k = 0; k < wa.stations.length; k++) {
+        var c = el('wave-tr-' + k);
+        if (c) ReportCore.drawWaveTrace(c.getContext('2d'), c.width, c.height, wa.stations[k].trace, ink());
+      }
+    }
+  }
+  function drawWaveTrace(canvas, trace) {
+    if (!canvas) return;
+    ReportCore.drawWaveTrace(canvas.getContext('2d'), canvas.width, canvas.height, trace, ink());
+  }
+  window.addEventListener('beforeprint', function () { printInk = true; redrawCharts(); });
+  window.addEventListener('afterprint', function () { printInk = false; redrawCharts(); });
 
   function render(snap) {
     var ev = snap.event || {}, s = snap.summary || {};
@@ -343,32 +369,13 @@
       t('report.footer_meta', { v: APP_VERSION }) + ' · ' + (snap.kind === 'demo' ? t('report.demo_tag') : t('report.sim_tag')) +
       ' · ' + fmtTime(snap.capturedAt, lang);
     el('report-content').hidden = false;
+    // the browser's "Save as PDF" proposes document.title as the file name
+    lastSnap = snap;
+    document.title = ReportCore.printTitle(t('report.page_title'), snap, t('report.demo_tag'));
   }
 
   function drawSpectrum(cv, periods, psa) {
-    var ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-    var xs = function (T) { return Math.log(T / 0.05) / Math.log(10 / 0.05) * (W - 56) + 46; };
-    var maxP = Math.max.apply(null, psa), minP = Math.min.apply(null, psa.filter(function (v) { return v > 0; }));
-    var ys = function (v) {
-      var lv = Math.max(v, minP / 1.3);
-      return H - 24 - (Math.log(lv / (minP / 1.3)) / Math.log((maxP * 1.4) / (minP / 1.3))) * (H - 44);
-    };
-    ctx.strokeStyle = 'rgba(127,127,127,.35)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(xs(0.05), H - 24); ctx.lineTo(xs(10), H - 24); ctx.stroke();
-    var ticks = [0.1, 0.5, 1, 2, 5];
-    ctx.fillStyle = 'rgba(127,127,127,.8)'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
-    for (var i = 0; i < ticks.length; i++) ctx.fillText(ticks[i] + 's', xs(ticks[i]), H - 8);
-    ctx.strokeStyle = getComputedStyle(cv).color || '#6cf'; ctx.lineWidth = 2; ctx.beginPath();
-    var started = false;
-    for (var j = 0; j < periods.length; j++) {
-      if (!(psa[j] > 0)) continue;
-      var x = xs(periods[j]), y = ys(psa[j]);
-      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-    ctx.textAlign = 'left';
-    ctx.fillText(Math.round(maxP) + ' gal', 8, ys(maxP) - 4);
+    ReportCore.drawSpectrum(cv.getContext('2d'), cv.width, cv.height, periods, psa, spectrumInk());
   }
 
   function boot(snapshot) {

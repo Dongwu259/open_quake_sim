@@ -1,0 +1,1346 @@
+{
+ "schema": "quake-sim-loss-california-v1",
+ "generatedAt": "2026-12-05",
+ "preregistration": "tools/scorecard-loss-california.js header (frozen 2026-12-05, before the first scoring run)",
+ "method": {
+  "demand": "elastic 5%-damped spectral displacement Sd(Te) = Sa(Te) Te^2/(4 pi^2) — equal-displacement approximation (screening level; NOT the Hazus ATC-40 capacity-spectrum performance point)",
+  "fragility": "Hazus Eq. 5-3 lognormal in Sd, published medians/betas, structural only",
+  "loss": "structural repair-cost ratio only (Hazus Table 11-2); no nonstructural/contents/BI",
+  "integration": "annual rate of each damage state by Gauss-Legendre over a log Sd grid (0.001-300 in, 140 levels)",
+  "probabilities": "Poisson, 50-year horizon",
+  "units": {
+   "sd": "inches",
+   "sa": "gal",
+   "rates": "per year",
+   "ealRatio": "fraction of structural replacement value per year"
+  }
+ },
+ "provenance": {
+  "hazus": {
+   "title": "Hazus 6.1 Earthquake Model Technical Manual",
+   "url": "https://www.fema.gov/sites/default/files/documents/fema_hazus-earthquake-model-technical-manual-6-1.pdf",
+   "pdfSha256": "59b7e55aac842e0c1b8185ef76f58172496e50f52b615af613c359a10f095754",
+   "dataFileSha256": "50876b93d55e445c95e1783deb8b9cb9f2d27d6ebb7910918ee66af5c8ca42d7",
+   "validation": {
+    "eq54": "Sd_med = driftRatio x modalHeight (manual Eq. 5-4) — 512 medians checked, 1 documented errata, max |dev| of the rest 0.0574 in (within operand rounding)",
+    "errata": [
+     {
+      "designLevel": "HC",
+      "type": "MH",
+      "damageState": "complete",
+      "printedDrift": 0.007,
+      "printedMedianIn": 8.4,
+      "devIn": 7.56
+     }
+    ],
+    "modalHeight": "modal = alpha2 x height(ft) x 12 (Table 5-8) — max |dev| 0.20 in",
+    "rowCounts": {
+     "buildingPeriod": 36,
+     "SC": 36,
+     "VC": 36,
+     "HC": 36,
+     "MC": 36,
+     "LC": 36,
+     "PC": 36,
+     "repairCostRatio": 28
+    }
+   }
+  },
+  "hazard": {
+   "model": "public/geojson/psha-source-model-california.json",
+   "sha256": "c5e4fdfe9e80111baa150cf7f808258d2129f18973b51c944f4c176eff68ada9",
+   "schema": "quake-sim-psha-source-v3",
+   "vs30": 600,
+   "gmpeTreeCrustal": [
+    {
+     "model": "bssa14",
+     "weight": 0.25,
+     "variant": "base"
+    },
+    {
+     "model": "cy14",
+     "weight": 0.25
+    },
+    {
+     "model": "cb14",
+     "weight": 0.125,
+     "variant": "HighQ"
+    },
+    {
+     "model": "cb14",
+     "weight": 0.125,
+     "variant": "LowQ"
+    },
+    {
+     "model": "ask14",
+     "weight": 0.25
+    }
+   ]
+  },
+  "engine": {
+   "file": "public/loss-estimation.js",
+   "sdInPerGalS2": 0.009972557445111987,
+   "grid": [
+    0.001,
+    300,
+    140
+   ]
+  }
+ },
+ "sites": {
+  "losangeles": {
+   "label": "Los Angeles",
+   "lat": 34.0522,
+   "lng": -118.2437,
+   "vs30": 600
+  },
+  "sanfrancisco": {
+   "label": "San Francisco",
+   "lat": 37.7749,
+   "lng": -122.4194,
+   "vs30": 600
+  },
+  "sandiego": {
+   "label": "San Diego",
+   "lat": 32.7157,
+   "lng": -117.1611,
+   "vs30": 600
+  },
+  "sacramento": {
+   "label": "Sacramento",
+   "lat": 38.5816,
+   "lng": -121.4944,
+   "vs30": 600
+  },
+  "fresno": {
+   "label": "Fresno",
+   "lat": 36.7378,
+   "lng": -119.7871,
+   "vs30": 600
+  }
+ },
+ "typologies": [
+  {
+   "id": "W1-HC-RES1",
+   "type": "W1",
+   "level": "HC",
+   "occupancy": "RES1"
+  },
+  {
+   "id": "W1-PC-RES1",
+   "type": "W1",
+   "level": "PC",
+   "occupancy": "RES1"
+  },
+  {
+   "id": "URML-PC-RES1",
+   "type": "URML",
+   "level": "PC",
+   "occupancy": "RES1"
+  },
+  {
+   "id": "C1M-HC-COM4",
+   "type": "C1M",
+   "level": "HC",
+   "occupancy": "COM4"
+  },
+  {
+   "id": "S1M-HC-COM4",
+   "type": "S1M",
+   "level": "HC",
+   "occupancy": "COM4"
+  }
+ ],
+ "results": {
+  "losangeles": {
+   "W1-HC-RES1": {
+    "type": "W1",
+    "designLevel": "HC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.5,
+     1.51,
+     5.04,
+     12.6
+    ],
+    "beta": [
+     0.8,
+     0.81,
+     0.85,
+     0.97
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 1.5363982,
+    "sa475Gal": 1257.6539,
+    "damageStateRates": [
+     0.037136218,
+     0.0070687136,
+     0.00073368434,
+     0.00014695882
+    ],
+    "damageStateProbs50y": [
+     0.84383012,
+     0.29772884,
+     0.036019504,
+     0.007321011
+    ],
+    "ealRatio": 0.00039907845
+   },
+   "W1-PC-RES1": {
+    "type": "W1",
+    "designLevel": "PC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.4,
+     1,
+     3.09,
+     7.56
+    ],
+    "beta": [
+     1.01,
+     1.05,
+     1.07,
+     1.05
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 1.5363982,
+    "sa475Gal": 1257.6539,
+    "damageStateRates": [
+     0.061871579,
+     0.02071893,
+     0.0038683025,
+     0.00067549097
+    ],
+    "damageStateProbs50y": [
+     0.9546606,
+     0.64510967,
+     0.17586022,
+     0.033210556
+    ],
+    "ealRatio": 0.0011249515
+   },
+   "URML-PC-RES1": {
+    "type": "URML",
+    "designLevel": "PC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.32,
+     0.65,
+     1.62,
+     3.78
+    ],
+    "beta": [
+     1.15,
+     1.19,
+     1.2,
+     1.18
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 1.5363982,
+    "sa475Gal": 1257.6539,
+    "damageStateRates": [
+     0.091685165,
+     0.043985014,
+     0.014029262,
+     0.0037449982
+    ],
+    "damageStateProbs50y": [
+     0.98978868,
+     0.88911379,
+     0.50414071,
+     0.17076352
+    ],
+    "ealRatio": 0.0030070715
+   },
+   "C1M-HC-COM4": {
+    "type": "C1M",
+    "designLevel": "HC",
+    "occupancy": "COM4",
+    "periodSec": 0.75,
+    "medianIn": [
+     1.5,
+     3,
+     9,
+     24
+    ],
+    "beta": [
+     0.68,
+     0.67,
+     0.68,
+     0.81
+    ],
+    "repairRatioPct": [
+     0.4,
+     1.9,
+     9.6,
+     19.2
+    ],
+    "sd475In": 4.0316586,
+    "sa475Gal": 718.71163,
+    "damageStateRates": [
+     0.02537856,
+     0.008435886,
+     0.00096572661,
+     0.00014689788
+    ],
+    "damageStateProbs50y": [
+     0.71886716,
+     0.34413106,
+     0.047139085,
+     0.0073179861
+    ],
+    "ealRatio": 0.00031651568
+   },
+   "S1M-HC-COM4": {
+    "type": "S1M",
+    "designLevel": "HC",
+    "occupancy": "COM4",
+    "periodSec": 1.08,
+    "medianIn": [
+     2.16,
+     4.32,
+     10.8,
+     28.8
+    ],
+    "beta": [
+     0.65,
+     0.65,
+     0.67,
+     0.74
+    ],
+    "repairRatioPct": [
+     0.4,
+     1.9,
+     9.6,
+     19.2
+    ],
+    "sd475In": 5.7439398,
+    "sa475Gal": 493.80539,
+    "damageStateRates": [
+     0.023006976,
+     0.0077417837,
+     0.0013653359,
+     0.00016699911
+    ],
+    "damageStateProbs50y": [
+     0.68347365,
+     0.32096947,
+     0.065988751,
+     0.0083151915
+    ],
+    "ealRatio": 0.00032931744
+   }
+  },
+  "sanfrancisco": {
+   "W1-HC-RES1": {
+    "type": "W1",
+    "designLevel": "HC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.5,
+     1.51,
+     5.04,
+     12.6
+    ],
+    "beta": [
+     0.8,
+     0.81,
+     0.85,
+     0.97
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 1.6366304,
+    "sa475Gal": 1339.7013,
+    "damageStateRates": [
+     0.037634363,
+     0.0079260233,
+     0.00085774499,
+     0.00017189543
+    ],
+    "damageStateProbs50y": [
+     0.84767184,
+     0.32719596,
+     0.041980599,
+     0.0085579419
+    ],
+    "ealRatio": 0.00043158003
+   },
+   "W1-PC-RES1": {
+    "type": "W1",
+    "designLevel": "PC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.4,
+     1,
+     3.09,
+     7.56
+    ],
+    "beta": [
+     1.01,
+     1.05,
+     1.07,
+     1.05
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 1.6366304,
+    "sa475Gal": 1339.7013,
+    "damageStateRates": [
+     0.058830816,
+     0.021141069,
+     0.0042654821,
+     0.0007775799
+    ],
+    "damageStateProbs50y": [
+     0.94721566,
+     0.65252183,
+     0.19206535,
+     0.038132907
+    ],
+    "ealRatio": 0.0011666255
+   },
+   "URML-PC-RES1": {
+    "type": "URML",
+    "designLevel": "PC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.32,
+     0.65,
+     1.62,
+     3.78
+    ],
+    "beta": [
+     1.15,
+     1.19,
+     1.2,
+     1.18
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 1.6366304,
+    "sa475Gal": 1339.7013,
+    "damageStateRates": [
+     0.08408664,
+     0.042086417,
+     0.014329045,
+     0.0040670279
+    ],
+    "damageStateProbs50y": [
+     0.98506924,
+     0.87807155,
+     0.5115178,
+     0.18400855
+    ],
+    "ealRatio": 0.0030007612
+   },
+   "C1M-HC-COM4": {
+    "type": "C1M",
+    "designLevel": "HC",
+    "occupancy": "COM4",
+    "periodSec": 0.75,
+    "medianIn": [
+     1.5,
+     3,
+     9,
+     24
+    ],
+    "beta": [
+     0.68,
+     0.67,
+     0.68,
+     0.81
+    ],
+    "repairRatioPct": [
+     0.4,
+     1.9,
+     9.6,
+     19.2
+    ],
+    "sd475In": 4.3745904,
+    "sa475Gal": 779.84506,
+    "damageStateRates": [
+     0.026158302,
+     0.0093582002,
+     0.0011494639,
+     0.00017576411
+    ],
+    "damageStateProbs50y": [
+     0.7296168,
+     0.37369012,
+     0.055852803,
+     0.0087497019
+    ],
+    "ealRatio": 0.00035038829
+   },
+   "S1M-HC-COM4": {
+    "type": "S1M",
+    "designLevel": "HC",
+    "occupancy": "COM4",
+    "periodSec": 1.08,
+    "medianIn": [
+     2.16,
+     4.32,
+     10.8,
+     28.8
+    ],
+    "beta": [
+     0.65,
+     0.65,
+     0.67,
+     0.74
+    ],
+    "repairRatioPct": [
+     0.4,
+     1.9,
+     9.6,
+     19.2
+    ],
+    "sd475In": 6.3253857,
+    "sa475Gal": 543.79218,
+    "damageStateRates": [
+     0.0239352,
+     0.008710211,
+     0.001651234,
+     0.00020621115
+    ],
+    "damageStateProbs50y": [
+     0.69782834,
+     0.35306571,
+     0.079245376,
+     0.010257586
+    ],
+    "ealRatio": 0.00037333526
+   }
+  },
+  "sandiego": {
+   "W1-HC-RES1": {
+    "type": "W1",
+    "designLevel": "HC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.5,
+     1.51,
+     5.04,
+     12.6
+    ],
+    "beta": [
+     0.8,
+     0.81,
+     0.85,
+     0.97
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 1.030806,
+    "sa475Gal": 843.78983,
+    "damageStateRates": [
+     0.015086021,
+     0.0026107552,
+     0.00030707639,
+     0.000066099948
+    ],
+    "damageStateProbs50y": [
+     0.52966075,
+     0.12237665,
+     0.015236551,
+     0.0032995419
+    ],
+    "ealRatio": 0.00015902257
+   },
+   "W1-PC-RES1": {
+    "type": "W1",
+    "designLevel": "PC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.4,
+     1,
+     3.09,
+     7.56
+    ],
+    "beta": [
+     1.01,
+     1.05,
+     1.07,
+     1.05
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 1.030806,
+    "sa475Gal": 843.78983,
+    "damageStateRates": [
+     0.030099333,
+     0.0086449485,
+     0.0014866533,
+     0.00027223376
+    ],
+    "damageStateProbs50y": [
+     0.7779753,
+     0.35095123,
+     0.071637192,
+     0.013519468
+    ],
+    "ealRatio": 0.0004777025
+   },
+   "URML-PC-RES1": {
+    "type": "URML",
+    "designLevel": "PC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.32,
+     0.65,
+     1.62,
+     3.78
+    ],
+    "beta": [
+     1.15,
+     1.19,
+     1.2,
+     1.18
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 1.030806,
+    "sa475Gal": 843.78983,
+    "damageStateRates": [
+     0.051204039,
+     0.021683188,
+     0.0059634521,
+     0.0014679334
+    ],
+    "damageStateProbs50y": [
+     0.92271087,
+     0.66181406,
+     0.25782678,
+     0.07076784
+    ],
+    "ealRatio": 0.0013786303
+   },
+   "C1M-HC-COM4": {
+    "type": "C1M",
+    "designLevel": "HC",
+    "occupancy": "COM4",
+    "periodSec": 0.75,
+    "medianIn": [
+     1.5,
+     3,
+     9,
+     24
+    ],
+    "beta": [
+     0.68,
+     0.67,
+     0.68,
+     0.81
+    ],
+    "repairRatioPct": [
+     0.4,
+     1.9,
+     9.6,
+     19.2
+    ],
+    "sd475In": 2.6697381,
+    "sa475Gal": 475.92616,
+    "damageStateRates": [
+     0.011336433,
+     0.0034297192,
+     0.00041300083,
+     0.000068181019
+    ],
+    "damageStateProbs50y": [
+     0.43267426,
+     0.1575879,
+     0.02043829,
+     0.0034032467
+    ],
+    "ealRatio": 0.00013513796
+   },
+   "S1M-HC-COM4": {
+    "type": "S1M",
+    "designLevel": "HC",
+    "occupancy": "COM4",
+    "periodSec": 1.08,
+    "medianIn": [
+     2.16,
+     4.32,
+     10.8,
+     28.8
+    ],
+    "beta": [
+     0.65,
+     0.65,
+     0.67,
+     0.74
+    ],
+    "repairRatioPct": [
+     0.4,
+     1.9,
+     9.6,
+     19.2
+    ],
+    "sd475In": 3.7031466,
+    "sa475Gal": 318.35879,
+    "damageStateRates": [
+     0.010415621,
+     0.0031442949,
+     0.0005499652,
+     0.000072909523
+    ],
+    "damageStateProbs50y": [
+     0.40594363,
+     0.14547946,
+     0.027123625,
+     0.0036388395
+    ],
+    "ealRatio": 0.00013817354
+   }
+  },
+  "sacramento": {
+   "W1-HC-RES1": {
+    "type": "W1",
+    "designLevel": "HC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.5,
+     1.51,
+     5.04,
+     12.6
+    ],
+    "beta": [
+     0.8,
+     0.81,
+     0.85,
+     0.97
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 0.53176256,
+    "sa475Gal": 435.28642,
+    "damageStateRates": [
+     0.0099815171,
+     0.0010118365,
+     0.000051220757,
+     0.0000083261204
+    ],
+    "damageStateProbs50y": [
+     0.39290856,
+     0.049333368,
+     0.0025577612,
+     0.00041621938
+    ],
+    "ealRatio": 0.000073909549
+   },
+   "W1-PC-RES1": {
+    "type": "W1",
+    "designLevel": "PC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.4,
+     1,
+     3.09,
+     7.56
+    ],
+    "beta": [
+     1.01,
+     1.05,
+     1.07,
+     1.05
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 0.53176256,
+    "sa475Gal": 435.28642,
+    "damageStateRates": [
+     0.022557617,
+     0.00550569,
+     0.00062925892,
+     0.000065202039
+    ],
+    "damageStateProbs50y": [
+     0.67628147,
+     0.24064394,
+     0.030973138,
+     0.0032547936
+    ],
+    "ealRatio": 0.00027866948
+   },
+   "URML-PC-RES1": {
+    "type": "URML",
+    "designLevel": "PC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.32,
+     0.65,
+     1.62,
+     3.78
+    ],
+    "beta": [
+     1.15,
+     1.19,
+     1.2,
+     1.18
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 0.53176256,
+    "sa475Gal": 435.28642,
+    "damageStateRates": [
+     0.040251683,
+     0.016029146,
+     0.0037519864,
+     0.00068600728
+    ],
+    "damageStateProbs50y": [
+     0.86635713,
+     0.55132537,
+     0.17105322,
+     0.033718775
+    ],
+    "ealRatio": 0.00092273262
+   },
+   "C1M-HC-COM4": {
+    "type": "C1M",
+    "designLevel": "HC",
+    "occupancy": "COM4",
+    "periodSec": 0.75,
+    "medianIn": [
+     1.5,
+     3,
+     9,
+     24
+    ],
+    "beta": [
+     0.68,
+     0.67,
+     0.68,
+     0.81
+    ],
+    "repairRatioPct": [
+     0.4,
+     1.9,
+     9.6,
+     19.2
+    ],
+    "sd475In": 1.5459478,
+    "sa475Gal": 275.59146,
+    "damageStateRates": [
+     0.0070972206,
+     0.0014649436,
+     0.000069880278,
+     0.0000074791241
+    ],
+    "damageStateProbs50y": [
+     0.29872911,
+     0.070628922,
+     0.003487917,
+     0.00037388629
+    ],
+    "ealRatio": 0.000056461814
+   },
+   "S1M-HC-COM4": {
+    "type": "S1M",
+    "designLevel": "HC",
+    "occupancy": "COM4",
+    "periodSec": 1.08,
+    "medianIn": [
+     2.16,
+     4.32,
+     10.8,
+     28.8
+    ],
+    "beta": [
+     0.65,
+     0.65,
+     0.67,
+     0.74
+    ],
+    "repairRatioPct": [
+     0.4,
+     1.9,
+     9.6,
+     19.2
+    ],
+    "sd475In": 2.2048655,
+    "sa475Gal": 189.55185,
+    "damageStateRates": [
+     0.006394464,
+     0.0013215128,
+     0.00011303412,
+     0.0000074216322
+    ],
+    "damageStateProbs50y": [
+     0.27364994,
+     0.063939943,
+     0.0056357652,
+     0.00037101277
+    ],
+    "ealRatio": 0.000054816652
+   }
+  },
+  "fresno": {
+   "W1-HC-RES1": {
+    "type": "W1",
+    "designLevel": "HC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.5,
+     1.51,
+     5.04,
+     12.6
+    ],
+    "beta": [
+     0.8,
+     0.81,
+     0.85,
+     0.97
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 0.54231355,
+    "sa475Gal": 443.92317,
+    "damageStateRates": [
+     0.010244114,
+     0.0010356442,
+     0.000058646235,
+     0.0000099525017
+    ],
+    "damageStateProbs50y": [
+     0.40082746,
+     0.050464357,
+     0.0029280167,
+     0.00049750129
+    ],
+    "ealRatio": 0.000076539353
+   },
+   "W1-PC-RES1": {
+    "type": "W1",
+    "designLevel": "PC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.4,
+     1,
+     3.09,
+     7.56
+    ],
+    "beta": [
+     1.01,
+     1.05,
+     1.07,
+     1.05
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 0.54231355,
+    "sa475Gal": 443.92317,
+    "damageStateRates": [
+     0.025301759,
+     0.0058131341,
+     0.0006495716,
+     0.000070484516
+    ],
+    "damageStateProbs50y": [
+     0.71778552,
+     0.25222766,
+     0.031956815,
+     0.003518023
+    ],
+    "ealRatio": 0.00030045163
+   },
+   "URML-PC-RES1": {
+    "type": "URML",
+    "designLevel": "PC",
+    "occupancy": "RES1",
+    "periodSec": 0.35,
+    "medianIn": [
+     0.32,
+     0.65,
+     1.62,
+     3.78
+    ],
+    "beta": [
+     1.15,
+     1.19,
+     1.2,
+     1.18
+    ],
+    "repairRatioPct": [
+     0.5,
+     2.3,
+     11.7,
+     23.4
+    ],
+    "sd475In": 0.54231355,
+    "sa475Gal": 443.92317,
+    "damageStateRates": [
+     0.048092773,
+     0.018252999,
+     0.0040233468,
+     0.00071309938
+    ],
+    "damageStateProbs50y": [
+     0.90970188,
+     0.59854104,
+     0.18222443,
+     0.035026818
+    ],
+    "ealRatio": 0.0010306451
+   },
+   "C1M-HC-COM4": {
+    "type": "C1M",
+    "designLevel": "HC",
+    "occupancy": "COM4",
+    "periodSec": 0.75,
+    "medianIn": [
+     1.5,
+     3,
+     9,
+     24
+    ],
+    "beta": [
+     0.68,
+     0.67,
+     0.68,
+     0.81
+    ],
+    "repairRatioPct": [
+     0.4,
+     1.9,
+     9.6,
+     19.2
+    ],
+    "sd475In": 1.6077635,
+    "sa475Gal": 286.61116,
+    "damageStateRates": [
+     0.0075546106,
+     0.0015886469,
+     0.000084680658,
+     0.0000095669969
+    ],
+    "damageStateProbs50y": [
+     0.31458483,
+     0.076359492,
+     0.004225082,
+     0.00047823545
+    ],
+    "ealRatio": 0.000061486988
+   },
+   "S1M-HC-COM4": {
+    "type": "S1M",
+    "designLevel": "HC",
+    "occupancy": "COM4",
+    "periodSec": 1.08,
+    "medianIn": [
+     2.16,
+     4.32,
+     10.8,
+     28.8
+    ],
+    "beta": [
+     0.65,
+     0.65,
+     0.67,
+     0.74
+    ],
+    "repairRatioPct": [
+     0.4,
+     1.9,
+     9.6,
+     19.2
+    ],
+    "sd475In": 2.3020931,
+    "sa475Gal": 197.9105,
+    "damageStateRates": [
+     0.0068557053,
+     0.0014538746,
+     0.00013549861,
+     0.0000097894383
+    ],
+    "damageStateProbs50y": [
+     0.29020939,
+     0.070114419,
+     0.0067520325,
+     0.00048935214
+    ],
+    "ealRatio": 0.00006060412
+   }
+  }
+ },
+ "verdicts": {
+  "partial": false,
+  "H1_engine_closed_form": {
+   "hypotheses": "relDiff <= 1e-6 on every case at the 140-level working grid",
+   "cases": [
+    {
+     "case": "W1-HC complete",
+     "medianIn": 12.6,
+     "beta": 0.97,
+     "hazardExponent": 2.2,
+     "closedForm": 1.8582057e-7,
+     "numerical": 1.8582056e-7,
+     "relDiff": 3.293e-8,
+     "pass": true
+    },
+    {
+     "case": "URML-PC slight",
+     "medianIn": 0.32,
+     "beta": 1.15,
+     "hazardExponent": 1.8,
+     "closedForm": 0.0052716858,
+     "numerical": 0.0052716858,
+     "relDiff": 2.872e-12,
+     "pass": true
+    },
+    {
+     "case": "C1M-HC moderate",
+     "medianIn": 3,
+     "beta": 0.67,
+     "hazardExponent": 2.6,
+     "closedForm": 2.0768348e-8,
+     "numerical": 2.0768348e-8,
+     "relDiff": 5.53e-13,
+     "pass": true
+    },
+    {
+     "case": "steep hazard",
+     "medianIn": 1,
+     "beta": 0.5,
+     "hazardExponent": 3.5,
+     "closedForm": 2.9244448e-10,
+     "numerical": 2.9244448e-10,
+     "relDiff": 8.662e-15,
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  "H2_regional_consistency": {
+   "hypothesis": "Spearman(AAL, Sa(Te) RP475) = 1 per typology",
+   "rows": [
+    {
+     "typology": "W1-HC-RES1",
+     "ealRatio": [
+      0.00039907845,
+      0.00043158003,
+      0.00015902257,
+      0.000073909549,
+      0.000076539353
+     ],
+     "sd475In": [
+      1.5363982,
+      1.6366304,
+      1.030806,
+      0.53176256,
+      0.54231355
+     ],
+     "spearman": 1,
+     "pass": true
+    },
+    {
+     "typology": "W1-PC-RES1",
+     "ealRatio": [
+      0.0011249515,
+      0.0011666255,
+      0.0004777025,
+      0.00027866948,
+      0.00030045163
+     ],
+     "sd475In": [
+      1.5363982,
+      1.6366304,
+      1.030806,
+      0.53176256,
+      0.54231355
+     ],
+     "spearman": 1,
+     "pass": true
+    },
+    {
+     "typology": "URML-PC-RES1",
+     "ealRatio": [
+      0.0030070715,
+      0.0030007612,
+      0.0013786303,
+      0.00092273262,
+      0.0010306451
+     ],
+     "sd475In": [
+      1.5363982,
+      1.6366304,
+      1.030806,
+      0.53176256,
+      0.54231355
+     ],
+     "spearman": 0.9,
+     "pass": false
+    },
+    {
+     "typology": "C1M-HC-COM4",
+     "ealRatio": [
+      0.00031651568,
+      0.00035038829,
+      0.00013513796,
+      0.000056461814,
+      0.000061486988
+     ],
+     "sd475In": [
+      4.0316586,
+      4.3745904,
+      2.6697381,
+      1.5459478,
+      1.6077635
+     ],
+     "spearman": 1,
+     "pass": true
+    },
+    {
+     "typology": "S1M-HC-COM4",
+     "ealRatio": [
+      0.00032931744,
+      0.00037333526,
+      0.00013817354,
+      0.000054816652,
+      0.00006060412
+     ],
+     "sd475In": [
+      5.7439398,
+      6.3253857,
+      3.7031466,
+      2.2048655,
+      2.3020931
+     ],
+     "spearman": 1,
+     "pass": true
+    }
+   ],
+   "pass": false,
+   "evaluated": true
+  },
+  "H3_vulnerability_order": {
+   "hypothesis": "URML-PC complete rate / W1-HC complete rate in [3, 3000] at every site",
+   "rows": [
+    {
+     "site": "losangeles",
+     "urmlPcCompleteRate": 0.0037449982,
+     "w1HcCompleteRate": 0.00014695882,
+     "ratio": 25.483317,
+     "pass": true
+    },
+    {
+     "site": "sanfrancisco",
+     "urmlPcCompleteRate": 0.0040670279,
+     "w1HcCompleteRate": 0.00017189543,
+     "ratio": 23.659895,
+     "pass": true
+    },
+    {
+     "site": "sandiego",
+     "urmlPcCompleteRate": 0.0014679334,
+     "w1HcCompleteRate": 0.000066099948,
+     "ratio": 22.207784,
+     "pass": true
+    },
+    {
+     "site": "sacramento",
+     "urmlPcCompleteRate": 0.00068600728,
+     "w1HcCompleteRate": 0.0000083261204,
+     "ratio": 82.392188,
+     "pass": true
+    },
+    {
+     "site": "fresno",
+     "urmlPcCompleteRate": 0.00071309938,
+     "w1HcCompleteRate": 0.0000099525017,
+     "ratio": 71.650265,
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "evaluated": true
+  },
+  "H4_plausibility_band": {
+   "hypothesis": "W1-HC RES1 structural AAL ratio at Los Angeles in [1e-4, 1e-2] per year (expert band, not a calibration)",
+   "evaluated": true,
+   "site": "losangeles",
+   "typology": "W1-HC-RES1",
+   "ealRatio": 0.00039907845,
+   "band": [
+    0.0001,
+    0.01
+   ],
+   "pass": true
+  }
+ }
+}

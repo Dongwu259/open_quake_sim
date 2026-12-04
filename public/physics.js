@@ -5185,6 +5185,13 @@ Physics._pshaInvertCurve = function(imLevels, rates, targetRate) {
     if (rates[i] <= targetRate) {
       var r0 = rates[i - 1], r1 = rates[i];
       if (r0 <= 0) return imLevels[i - 1];
+      // The time-dependent curve's low-IM head can be an honest Infinity
+      // (50-year exceedance rounds to 1). log(Infinity) made the bracket
+      // fraction NaN — an overflowed head cannot resolve a target above the
+      // first finite rate (~0.7/yr), so this is outside the computable grid:
+      // return null, never a NaN intensity. Unreachable for the shipped
+      // return periods; every frozen Poisson-path anchor is untouched.
+      if (!isFinite(r0)) return null;
       var f = r1 === r0 ? 0 : (Math.log(r0) - Math.log(targetRate)) / (Math.log(r0) - Math.log(r1));
       var x0 = Math.log10(imLevels[i - 1]), x1 = Math.log10(imLevels[i]);
       return Math.pow(10, x0 + f * (x1 - x0));

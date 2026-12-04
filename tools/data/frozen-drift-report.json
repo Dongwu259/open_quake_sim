@@ -1,7 +1,7 @@
 {
   "schema": "quake-sim-frozen-drift-report-v1",
-  "generatedAt": "2026-11-08T14:44:12.792Z",
-  "month": "2026-11",
+  "generatedAt": "2026-12-03T08:28:59.642Z",
+  "month": "2026-12",
   "sources": [
     {
       "id": "jma-shindo-db",
@@ -20,7 +20,7 @@
         },
         "countsChanged": false
       },
-      "snapshotWritten": "tools\\data\\frozen\\2026-11\\jma-shindo-db.json"
+      "snapshotWritten": "tools\\data\\frozen\\2026-12\\jma-shindo-db.json"
     },
     {
       "id": "usgs-shakemap",
@@ -43,7 +43,7 @@
         },
         "countsChanged": false
       },
-      "snapshotWritten": "tools\\data\\frozen\\2026-11\\usgs-shakemap.json"
+      "snapshotWritten": "tools\\data\\frozen\\2026-12\\usgs-shakemap.json"
     },
     {
       "id": "ncei-tsunami-observations",
@@ -66,9 +66,9 @@
         },
         "countsChanged": false
       },
-      "snapshotWritten": "tools\\data\\frozen\\2026-11\\ncei-tsunami-observations.json"
+      "snapshotWritten": "tools\\data\\frozen\\2026-12\\ncei-tsunami-observations.json"
     }
   ],
   "note": "reachability probes gate upstream refresh; per-event re-import stays a reviewed manual step (see AGENTS.md R7-1)",
-  "previousGeneratedAt": "2026-10-01T03:15:11.726Z"
+  "previousGeneratedAt": "2026-11-08T14:44:12.792Z"
 }

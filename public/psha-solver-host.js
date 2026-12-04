@@ -27,7 +27,7 @@
 }(typeof self !== 'undefined' ? self : this, function(getPhysics, getWorkerCore) {
 'use strict';
 
-var PSHA_WORKER_V = 'b16976'; // content hash of psha-worker.js — set by bump before release
+var PSHA_WORKER_V = 'b16976'; // sha1[:6] of psha-worker.js — locked by tests/worker-versions.test.js
 var _worker = null;        // shared Worker instance
 var _workerDead = false;   // permanent fallback after a failure
 var _pending = {};         // id -> {resolve, reject}

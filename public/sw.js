@@ -2,7 +2,7 @@
 //  QuakeSim Service Worker — PWA shell (v5.6, cache-first)
 //  Bump CACHE_VERSION when changing SW behavior to purge old caches.
 // ============================================================
-var CACHE_VERSION = 'qs-cache-v595277';
+var CACHE_VERSION = 'qs-cache-v379555';
 var CORE_CACHE    = CACHE_VERSION + '-core';
 
 // v4.2: Slim precache — app shell + critical JS/CSS only.
@@ -16,6 +16,7 @@ var PRECACHE_URLS = [
   './',
   'index.html',
   'report.html',          // v6.2 experience report page
+  'report-core.js',        // v7.2.1 print-safe report charts (report.html dependency)
   'guide.html',           // v6.2 illustrated guide page
   'geojson/report-demo.json',  // v6.2 report demo snapshot (~40KB)
   'style.css',
@@ -29,6 +30,7 @@ var PRECACHE_URLS = [
   'grid-package.js',
   'tsunami-validation.js',
   'tsunami-solver-host.js',
+  'tsunami-evac.js',
   'tsunami-worker.js',
   'ensemble-solver-host.js',
   'ensemble-worker.js',

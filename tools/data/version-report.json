@@ -1,8 +1,8 @@
 {
   "schema": "quake-sim-version-report-v1",
   "appVersion": "7.2.0",
-  "generatedAt": "2026-11-29T07:46:41.458Z",
-  "gitHead": "ba4d84476e15fb1937907eb327acdd6aee77d85d",
+  "generatedAt": "2026-12-03T08:29:10.479Z",
+  "gitHead": "09822277e58edc2f7858763aa628a762e3930dca",
   "reports": {
     "strong-motion-report.json": {
       "present": true,
@@ -97,7 +97,7 @@
     "frozen-drift-report.json": {
       "present": true,
       "schema": "quake-sim-frozen-drift-report-v1",
-      "generatedAt": "2026-11-08T14:44:12.792Z"
+      "generatedAt": "2026-12-03T08:28:59.642Z"
     }
   },
   "tuningReads": [

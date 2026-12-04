@@ -34,7 +34,7 @@
 }(typeof self !== 'undefined' ? self : this, function(getPhysics, getWorkerCore) {
 'use strict';
 
-var TSUNAMI_WORKER_V = 'ef900d'; // content hash of tsunami-worker.js — set before release
+var TSUNAMI_WORKER_V = '7dde4c'; // sha1[:6] of tsunami-worker.js — locked by tests/worker-versions.test.js
 var WORKER_URL = 'tsunami-worker.js?v=';
 
 var _worker = null;          // Worker instance

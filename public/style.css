@@ -75,6 +75,24 @@ select{background:var(--input-bg);border:1px solid var(--border);color:var(--tex
 .tsunami-eta-row .eta-dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.35em;vertical-align:baseline}
 .tsunami-eta-row.lvl-major .eta-dot{background:#d32f2f}.tsunami-eta-row.lvl-warn .eta-dot{background:#f57c00}.tsunami-eta-row.lvl-adv .eta-dot{background:#fbc02d}
 .tsunami-eta-note{font-size:.72em;color:var(--text-secondary);line-height:1.4;padding-top:.35em;margin-top:.2em;border-top:1px dashed var(--border)}
+/* v7.2.1 C1 evacuation-time analysis (FDMA guideline budgets per warned area) */
+.tsunami-evac{margin-top:.45em;padding-top:.4em;border-top:1px dashed var(--border)}
+.tsunami-evac>summary{font-size:.8em;color:var(--text);cursor:pointer}
+.tsunami-evac-summary{font-size:.74em;color:var(--text-secondary);line-height:1.4;margin-top:.3em}
+.tsunami-evac-body{margin-top:.25em;display:flex;flex-direction:column;gap:.3em}
+.evac-row{padding:.15em 0 .25em .45em;border-bottom:1px dotted var(--border)}
+.evac-row:last-child{border-bottom:none}
+.evac-row.lvl-major{box-shadow:inset 2px 0 0 #d32f2f}.evac-row.lvl-warn{box-shadow:inset 2px 0 0 #f57c00}.evac-row.lvl-adv{box-shadow:inset 2px 0 0 #fbc02d}
+.evac-row-head{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;font-size:.8em;line-height:1.35}
+.evac-row .evac-area{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evac-row .evac-eta{font-family:monospace;color:var(--text-secondary);flex-shrink:0;font-size:.86em}
+.evac-chips{display:flex;flex-wrap:wrap;gap:.25em .4em;margin-top:.15em}
+.evac-chip{display:inline-flex;align-items:baseline;gap:.25em;padding:0 .45em;border:1px solid var(--border);border-radius:999px;font-size:.72em;line-height:1.5;white-space:nowrap}
+.evac-chip-label{color:var(--text-secondary)}
+.evac-chip-value{font-family:monospace;color:var(--text)}
+.evac-chip.evac-below{border-color:#ff8a65}
+.evac-chip.evac-below .evac-chip-value{color:#ff8a65;font-weight:700}
+.tsunami-evac-note{font-size:.66em;color:var(--text-secondary);line-height:1.45;margin:.35em 0 0}
 .tsunami-zone-details{margin-top:.55em;padding-top:.5em;border-top:1px solid var(--border)}
 /* Editable multi-event orchestration list */
 #multi-event-info{max-height:12em;overflow-y:auto}
