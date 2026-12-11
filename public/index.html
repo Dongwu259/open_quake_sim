@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="leaflet/leaflet.css?v=f885c4">
 <link rel="stylesheet" href="style.css?v=40d887">
 <link rel="preload" href="leaflet/leaflet.js?v=5a640f" as="script">
-<link rel="preload" href="app.js?v=ab73af" as="script">
+<link rel="preload" href="app.js?v=2830f8" as="script">
 <link rel="preload" href="style.css?v=40d887" as="style">
 <link rel="preload" href="config.js?v=8a5a5e" as="script">
 <link rel="preload" href="physics.js?v=71eb52" as="script">
@@ -38,7 +38,7 @@
   <div id="sidebar" role="complementary" aria-label="控制面板">
     <div id="sidebar-header">
       <h1 data-i18n="app.title">日本地震模拟器 v7.2.0</h1>
-      <div id="build-ver" style="font-size:.65em;color:var(--text-secondary);opacity:.5;margin-top:-2px" data-sw="sw.js=v379555">(······)</div>
+      <div id="build-ver" style="font-size:.65em;color:var(--text-secondary);opacity:.5;margin-top:-2px" data-sw="sw.js=v588722">(······)</div>
       <button id="btn-report-page" class="report-entry-btn" type="button" data-i18n="report.entry_btn">📋 体验报告</button>
       <button id="btn-help" class="help-link" type="button" data-i18n="help.title">使用帮助</button>
       <button id="btn-formulas" class="help-link" type="button" data-i18n="formulas.title">公式原理</button>
@@ -479,6 +479,18 @@
               <p class="info-note" data-i18n="info.psha_note">简化自算震源模型（USGS ComCat + 南海/首都直下情景源）；绝对水平与官方 J-SHIS 曲线的对照待完成。站点=当前震中或地图中心，Vs30=600。</p>
             </div>
           </details>
+          <details class="info-card" id="loss-card">
+            <summary><span data-i18n="info.loss">建筑损失估算</span></summary>
+            <div class="info-card-body">
+              <div class="rt-opt-row" style="margin-bottom:4px"><label for="loss-type-select" data-i18n="info.loss_type">建筑类型</label>
+                <select id="loss-type-select" class="rt-select" data-i18n-aria="info.loss_type" aria-label="Building type"></select>
+                <select id="loss-level-select" class="rt-select rt-select-narrow" data-i18n-aria="info.loss_level" aria-label="Design level"></select>
+                <select id="loss-occ-select" class="rt-select rt-select-narrow" data-i18n-aria="info.loss_occ" aria-label="Occupancy"></select>
+              </div>
+              <div id="loss-body" class="wfa-note" aria-live="polite"></div>
+              <p class="info-note" data-i18n="info.loss_note">Hazus 6.1 能力谱法（结构 + 漂移敏感 + 加速度敏感非结构，含完损下限规则）在当前场址危险（震中或地图中心，Vs30=600）下的单一建筑类型年期望修复损失比与 50 年超越概率。筛选级估算，非工程判断。</p>
+            </div>
+          </details>
           <details class="info-card">
             <summary><span data-i18n="info.source_propagation">震源与传播</span></summary>
             <div class="info-card-body">
@@ -763,9 +775,10 @@
 <script src="research.js?v=3ee192"></script>
 <script src="data-catalog.js?v=bee20f"></script>
 <script src="grid-package.js?v=865d26"></script>
-<script src="i18n.js?v=ffd370"></script>
+<script src="i18n.js?v=6fcef0"></script>
 <script src="dc3d.js?v=2865dd"></script>
 <script src="physics.js?v=71eb52"></script>
+<script src="loss-estimation.js?v=697ef1"></script>
 <script src="tsunami-solver-host.js?v=b9ec39"></script>
 <script src="ensemble-solver-host.js?v=153d61"></script>
 <script src="psha-solver-host.js?v=2dca30"></script>
@@ -1006,7 +1019,7 @@ window._ensureScript = function(globalName, key) {
 <script src="settings.js?v=f85b22"></script>
 <script src="presets-catalog.js?v=428b4d"></script>
   <script src="tsunami-evac.js?v=dfa9be"></script>
-  <script src="app.js?v=ab73af"></script>
+  <script src="app.js?v=2830f8"></script>
 <script src="aftershock.js?v=e29837"></script>
 <script src="rt-data.js?v=6780e5"></script>
 <script src="rt-kmoni.js?v=b581c5"></script>
@@ -1015,7 +1028,7 @@ window._ensureScript = function(globalName, key) {
 <script src="rt-quakeinfo.js?v=b6b2bc"></script>
 <script src="rt-tsunami.js?v=d59204"></script>
 <script src="rt-waveform.js?v=61c0cb"></script>
-<script src="info-panel.js?v=04f7de"></script>
+<script src="info-panel.js?v=395400"></script>
 <script src="renderer.js?v=73409d"></script>
 <div id="about-overlay" class="help-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="about-dialog-title">
   <div class="help-panel" tabindex="-1">

@@ -1,6 +1,6 @@
 {
  "schema": "quake-sim-experiment-manifest-v1",
- "generated": "2026-12-05T07:41:03.360Z",
+ "generated": "2026-12-11T13:15:53.888Z",
  "identityRule": "qsx1-<sha256[:16] of file bytes>; manifest excluded from its own listing",
  "entries": [
   {
@@ -19,7 +19,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-05T07:40:46.577Z"
+   "mtime": "2026-12-11T13:15:41.732Z"
   },
   {
    "id": "qsx1-c2f5892ba9d0c58f",
@@ -37,7 +37,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-05T07:40:46.581Z"
+   "mtime": "2026-12-11T13:15:41.735Z"
   },
   {
    "id": "qsx1-47654bd24604b25a",
@@ -487,7 +487,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-05T07:40:46.597Z"
+   "mtime": "2026-12-11T13:15:41.760Z"
   },
   {
    "id": "qsx1-228c17a0c7536365",
@@ -595,7 +595,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-05T07:40:46.612Z"
+   "mtime": "2026-12-11T13:15:41.773Z"
   },
   {
    "id": "qsx1-997155606d66c6d7",
@@ -613,7 +613,7 @@
    "kind": "fixture",
    "track": "v6.7 NGA-West2",
    "gate": "tests/gmpe-bssa14.test.js",
-   "mtime": "2026-12-05T07:40:46.639Z"
+   "mtime": "2026-12-11T13:15:41.807Z"
   },
   {
    "id": "qsx1-8a2ff4c46477f049",
@@ -649,7 +649,7 @@
    "kind": "fixture",
    "track": "R0-3",
    "gate": "tests/gmpe-benchmarks.test.js",
-   "mtime": "2026-12-05T07:40:46.660Z"
+   "mtime": "2026-12-11T13:15:41.832Z"
   },
   {
    "id": "qsx1-bf7231c8999bc8e5",
@@ -658,7 +658,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-05T07:40:46.663Z"
+   "mtime": "2026-12-11T13:15:41.836Z"
   },
   {
    "id": "qsx1-2b7cc0c30bd9088c",
@@ -713,6 +713,33 @@
    "track": null,
    "gate": null,
    "mtime": "2026-08-25T05:16:39.990Z"
+  },
+  {
+   "id": "qsx1-74e45c9a1829800d",
+   "name": "loss-california-csm-report.json",
+   "bytes": 101062,
+   "kind": "report",
+   "track": null,
+   "gate": null,
+   "mtime": "2026-12-11T13:02:58.102Z"
+  },
+  {
+   "id": "qsx1-54bc6a36d141fec9",
+   "name": "loss-california-exposure-report.json",
+   "bytes": 146913,
+   "kind": "report",
+   "track": null,
+   "gate": null,
+   "mtime": "2026-12-11T13:02:06.279Z"
+  },
+  {
+   "id": "qsx1-5021b9aaf59ec55e",
+   "name": "loss-california-ns-report.json",
+   "bytes": 51351,
+   "kind": "report",
+   "track": null,
+   "gate": null,
+   "mtime": "2026-12-11T13:02:06.280Z"
   },
   {
    "id": "qsx1-d888e1b886dde8c0",
@@ -928,7 +955,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-05T07:40:46.675Z"
+   "mtime": "2026-12-11T13:15:41.856Z"
   },
   {
    "id": "qsx1-366276b0b3c534f7",
@@ -973,7 +1000,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-05T07:40:46.679Z"
+   "mtime": "2026-12-11T13:15:41.861Z"
   },
   {
    "id": "qsx1-7bc3f861bd4a0a1e",
@@ -1009,7 +1036,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-05T07:40:46.683Z"
+   "mtime": "2026-12-11T13:15:41.867Z"
   },
   {
    "id": "qsx1-bbaac4f5cba7266d",
@@ -1036,7 +1063,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-05T07:40:46.685Z"
+   "mtime": "2026-12-11T13:15:41.871Z"
   },
   {
    "id": "qsx1-53e62f0b81c94ef0",

@@ -10928,7 +10928,7 @@ async function init() {
   initMobileToggle();
   // Register service worker for offline PWA support (non-critical)
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js?v=379555').catch(function(e) {
+    navigator.serviceWorker.register('sw.js?v=588722').catch(function(e) {
       console.warn('SW registration failed (non-critical):', e);
     });
     // v7.2 one-tap update: the SW self-skipWaiting on install, so when a NEW
@@ -12038,6 +12038,7 @@ function _pshaClearForRegionSwitch() {
   _pshaResultCache = null;
   _pshaSourceModel = null; // force a reload of the newly-active scope's pack
   _pshaLatestKey = null;   // invalidate any in-flight worker job's landing rights
+  _lossResult = null;      // loss card (v7.2.1 C3): same site/scope, recompute
   if (_pshaComputeTimer) { clearTimeout(_pshaComputeTimer); _pshaComputeTimer = null; }
   _pshaSyncTimedToggle();
 }
@@ -12082,6 +12083,164 @@ function _loadPshaSourceModel() {
     _redrawInfoCharts();
   }).catch(function(){ /* pack optional — charts stay in waiting state */ });
 }
+
+// ------------------------------------------------------------------
+//  Building-loss card (v7.2.1 C3 follow-up 4): ONE building typology under
+//  the current site hazard. Same site, source model and gating as the PSHA
+//  card; the consequence engine is window.LossEstimation (loss-estimation.js,
+//  the frozen capacity-spectrum + nonstructural + building-repair pipeline of
+//  the measurement follow-ups). The hazard recipe mirrors the frozen
+//  California scorecards exactly: a 0.5-60,000 gal grid of 200 levels, the
+//  Sa(0.3 s) curve as the demand anchor, and the 1-second ordinate taken at
+//  EQUAL annual rate by log-log inversion.
+// ------------------------------------------------------------------
+var _lossCsmData = null;    // geojson/hazus-csm.json (null = loading, false = failed)
+var _lossFragData = null;   // geojson/hazus-fragility.json (structural fragilities)
+var _lossResult = null;
+var _lossLatestKey = null;
+var _lossTimer = null;
+
+function _loadLossTables() {
+  if (_lossCsmData !== null && _lossFragData !== null) return;
+  if (_lossCsmData !== false && _lossCsmData === null) {
+    _lossCsmData = false;
+    fetch('geojson/hazus-csm.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.capacity && j.degradationK && j.repairCostRatioPct) _lossCsmData = j;
+      if (window._renderLossCard) _renderLossCard();
+    }).catch(function () { /* stays false: the card reports honest absence */ });
+  }
+  if (_lossFragData !== false && _lossFragData === null) {
+    _lossFragData = false;
+    fetch('geojson/hazus-fragility.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.structural) _lossFragData = j;
+      if (window._renderLossCard) _renderLossCard();
+    }).catch(function () { /* stays false */ });
+  }
+}
+
+function _lossInvertRate(grid, rates, rate) {
+  if (!(rate > 0)) return grid[grid.length - 1];
+  if (rate >= rates[0]) return grid[0];
+  for (var i = 0; i < grid.length - 1; i++) {
+    if (rates[i] >= rate && rate > rates[i + 1]) {
+      var f = (Math.log(rates[i]) - Math.log(rate)) / (Math.log(rates[i]) - Math.log(rates[i + 1]));
+      return grid[i] * Math.pow(grid[i + 1] / grid[i], f);
+    }
+  }
+  return grid[grid.length - 1];
+}
+
+var LOSS_GRID = null;
+function _lossHazardLevels(model, site) {
+  if (!LOSS_GRID) LOSS_GRID = LossEstimation.logGrid(0.5, 60000, 200);
+  var h30 = Physics.hazardCurve(model, site, 'sa:0.30', { years: 50, imLevels: LOSS_GRID }).meanRate;
+  var h1 = Physics.hazardCurve(model, site, 'sa:1.00', { years: 50, imLevels: LOSS_GRID }).meanRate;
+  var levels = { gridGal: LOSS_GRID, sasG: [], sa1G: [], annualRates: h30, h1Rates: h1 };
+  for (var j = 0; j < LOSS_GRID.length; j++) {
+    levels.sasG.push(LOSS_GRID[j] / 980.665);
+    levels.sa1G.push(_lossInvertRate(LOSS_GRID, h1, h30[j]) / 980.665);
+  }
+  return levels;
+}
+
+/** Populate the three selects once (types from the pinned capacity tables). */
+function _lossSyncSelects() {
+  var typeSel = document.getElementById('loss-type-select');
+  if (!typeSel || typeSel.options.length || !_lossCsmData || !_lossCsmData.capacity) return;
+  var types = Object.keys(_lossCsmData.capacity.HC);
+  for (var i = 0; i < types.length; i++) {
+    var o = document.createElement('option');
+    o.value = types[i]; o.textContent = types[i];
+    typeSel.appendChild(o);
+  }
+  var levels = ['SC', 'VC', 'HC', 'MC', 'LC', 'PC'];
+  var levelSel = document.getElementById('loss-level-select');
+  for (var k = 0; k < levels.length; k++) {
+    var o2 = document.createElement('option');
+    o2.value = levels[k]; o2.textContent = levels[k];
+    levelSel.appendChild(o2);
+  }
+  var occs = Object.keys(_lossCsmData.repairCostRatioPct.structural);
+  var occSel = document.getElementById('loss-occ-select');
+  for (var m = 0; m < occs.length; m++) {
+    var o3 = document.createElement('option');
+    o3.value = occs[m]; o3.textContent = occs[m];
+    occSel.appendChild(o3);
+  }
+  typeSel.value = 'W1'; levelSel.value = 'HC'; occSel.value = 'RES1';
+}
+
+function _lossCompute() {
+  var site = _pshaSite();
+  if (_pshaRegionGated()) return null;
+  if (!site || !_pshaSourceModel || !_lossCsmData || !_lossCsmData.capacity || !_lossFragData || !_lossFragData.structural) return null;
+  _lossSyncSelects();
+  var typeSel = document.getElementById('loss-type-select');
+  if (!typeSel || !typeSel.value) return null;
+  var sbt = typeSel.value, level = document.getElementById('loss-level-select').value, occ = document.getElementById('loss-occ-select').value;
+  var key = (_pshaRegionActive() || 'jp') + '|' + site.lat.toFixed(3) + '|' + site.lng.toFixed(3) + '|' + site.vs30 + '|' + sbt + '|' + level + '|' + occ;
+  if (_lossResult && _lossResult.key === key) return _lossResult;
+  var levels = _lossHazardLevels(_pshaSourceModel, site);
+  var kFor = (function (sbt, level) {
+    return function (rp) { return _lossCsmData.degradationK[sbt][level][{ short: 0, moderate: 1, long: 2 }[LossEstimation.durationClass(rp)]]; };
+  })(sbt, level);
+  var res = LossEstimation.analyzeBuilding(
+    LossEstimation.capacityCurve(_lossCsmData.capacity[level][sbt]), levels,
+    { structural: _lossFragData.structural[level][sbt], nonstructuralDrift: _lossCsmData.nonstructuralDrift[level][sbt], nonstructuralAccel: _lossCsmData.nonstructuralAccel[level][sbt] },
+    { structural: _lossCsmData.repairCostRatioPct.structural[occ], acceleration: _lossCsmData.repairCostRatioPct.acceleration[occ], drift: _lossCsmData.repairCostRatioPct.drift[occ] },
+    { kFor: kFor, years: 50 });
+  _lossResult = { key: key, sbt: sbt, level: level, occ: occ, site: site, levels: levels, res: res };
+  return _lossResult;
+}
+
+function _renderLossCard() {
+  _loadPshaSourceModel();
+  _loadLossTables();
+  var body = document.getElementById('loss-body');
+  if (!body) return;
+  if (_pshaRegionGated()) { body.textContent = t('info.loss_region_note'); return; }
+  var res = _lossScheduleCompute();
+  if (!res) { body.textContent = t('info.loss_waiting'); return; }
+  var p8 = function (v) { return v == null ? '—' : (v * 100).toPrecision(3) + ' %'; };
+  // _lossInvertRate returns GRID values (gal); the display takes gal directly.
+  // SA1 at the SAME annual rate as the RP475 SAS anchor (equal-rate inversion).
+  var gal = function (v) { return Math.round(v) + ' gal'; };
+  var at475 = _lossInvertRate(res.levels.gridGal, res.levels.annualRates, 1 / 475);
+  var at475sa1 = _lossInvertRate(res.levels.gridGal, res.levels.h1Rates, 1 / 475);
+  var l = res.res.loss;
+  var html = '';
+  html += '<div>' + t('info.loss_hazard') + ': SAS ' + gal(at475) + ' / SA1 ' + gal(at475sa1) + '</div>';
+  html += '<div><b>' + t('info.loss_eal_hdr') + '</b> — ' + res.sbt + '-' + res.level + ' / ' + res.occ + '</div>';
+  html += '<div>' + t('info.loss_eal_struct') + ' ' + p8(l.ealRatio.structural) + ' · ' + t('info.loss_eal_drift') + ' ' + p8(l.ealRatio.nonstructuralDrift) + ' · ' + t('info.loss_eal_accel') + ' ' + p8(l.ealRatio.nonstructuralAccel) + '</div>';
+  html += '<div><b>' + t('info.loss_eal_building') + '</b> ' + p8(l.buildingEalRatio) + '</div>';
+  html += '<div><b>' + t('info.loss_prob_hdr') + '</b> (50y)</div>';
+  var states = [['slight', 'info.loss_ds_slight'], ['moderate', 'info.loss_ds_moderate'], ['extensive', 'info.loss_ds_extensive'], ['complete', 'info.loss_ds_complete']];
+  for (var k = 0; k < states.length; k++) {
+    html += '<div>' + t(states[k][1]) + ': ' + p8(res.res.structural.probs[k]) + ' / ' + p8(res.res.nonstructuralDrift.probs[k]) + ' / ' + p8(res.res.nonstructuralAccel.probs[k]) + '</div>';
+  }
+  body.innerHTML = html;
+}
+
+function _lossScheduleCompute() {
+  if (_pshaRegionGated()) return null;
+  var site = _pshaSite();
+  if (!site || !_pshaSourceModel || !_lossCsmData || !_lossCsmData.capacity || !_lossFragData || !_lossFragData.structural) return null;
+  _lossSyncSelects();
+  var typeSel = document.getElementById('loss-type-select');
+  if (!typeSel || !typeSel.value) return null;
+  var key = (_pshaRegionActive() || 'jp') + '|' + site.lat.toFixed(3) + '|' + site.lng.toFixed(3) + '|' + site.vs30 + '|' + typeSel.value + '|' + document.getElementById('loss-level-select').value + '|' + document.getElementById('loss-occ-select').value;
+  if (_lossResult && _lossResult.key === key) return _lossResult;
+  if (_lossTimer) clearTimeout(_lossTimer);
+  _lossTimer = setTimeout(function () {
+    _lossTimer = null;
+    _lossLatestKey = key;
+    try { _lossCompute(); } catch (e) { return; }
+    if (_lossLatestKey === key) _renderLossCard();
+  }, 350);
+  return null; // caller shows the waiting state
+}
+
+window._renderLossCard = _renderLossCard;
 
 function _pshaSite() {
   // hazard site = current epicenter when set, else map centre; rock Vs30 600
@@ -12568,6 +12727,15 @@ if (focalDownload) focalDownload.addEventListener('click',function(){
       cfgSet('pshaTimeDependent', pshaTimed.checked ? 1 : 0);
       _pshaResultCache = null;
       _redrawInfoCharts();
+    });
+  }
+  // Building-loss card selects (v7.2.1 C3 follow-up 4): invalidate the loss
+  // cache and re-render (debounced compute inside _renderLossCard)
+  for (var lossSelId of ['loss-type-select', 'loss-level-select', 'loss-occ-select']) {
+    var lossSel = document.getElementById(lossSelId);
+    if (lossSel) lossSel.addEventListener('change', function() {
+      _lossResult = null;
+      _renderLossCard();
     });
   }
 })();

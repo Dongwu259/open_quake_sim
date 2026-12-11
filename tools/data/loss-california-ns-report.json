@@ -1,0 +1,2496 @@
+{
+ "schema": "quake-sim-loss-california-ns-v1",
+ "generatedAt": "2026-12-06",
+ "preregistration": "tools/scorecard-loss-california-ns.js header (frozen 2026-12-06, before the first scoring run)",
+ "method": {
+  "demand": "the frozen CSM performance points (tools/scorecard-loss-california-csm.js): capacity curve, standardized demand spectrum, hysteretic damping, degradation factor by return-period duration class",
+  "nonstructural": "Hazus 6.1 Sections 5.4.2.3 / 5.4.2.4 / 5.6.1.3: drift-sensitive fragility at the peak displacement, acceleration-sensitive fragility at the peak acceleration of the same point; nonstructural Complete damage never below the structural one (floor on the exceedance probability, lighter states follow)",
+  "loss": "building repair EAL = structural + acceleration-sensitive + drift-sensitive (Eqs. 11-1..11-8), each family by its repair-cost ratio table; a fraction of the building replacement cost per year. Contents, inventory and business interruption stay out of scope.",
+  "probabilities": "Poisson, 50-year horizon",
+  "units": {
+   "ealRatio": "fraction of building replacement cost per year",
+   "rates": "per year"
+  }
+ },
+ "provenance": {
+  "hazusCsm": {
+   "title": "Hazus 6.1 Earthquake Model Technical Manual",
+   "url": "https://www.fema.gov/sites/default/files/documents/fema_hazus-earthquake-model-technical-manual-6-1.pdf",
+   "pdfSha256": "59b7e55aac842e0c1b8185ef76f58172496e50f52b615af613c359a10f095754",
+   "dataFileSha256": "19b5d8ab5bcf07965ec5849edcd67ee9872ee1d34f59a8a9874f71b466804087",
+   "validation": {
+    "period": "elastic branch Sd = 9.8 Sa T^2 (Eq. 5-15) reproduces the Table 5-8 period — 216 capacity points, max |dev| 0.0146 s (within operand rounding)",
+    "levelScaling": "Table 5-6 — SC = 2.0 x HC, VC = 1.5 x HC on Dy Ay Du Au (not-permitted types unchanged): 288 ordinates, max |dev| 0.0000",
+    "degradationK": "36 rows x 6 design levels x 3 durations, all in [0, 1]",
+    "driftSensitiveMedian": "median = driftRatio x height x alpha2 (Section 5.4.2.3) — 576 medians, max |dev| 0.0050 in; medians identical across design levels; betas differ per level except 5-25: C3H,C3L,C3M,MH,S5H,S5L,S5M,URML,URMM; 5-26: C3H,C3L,C3M,MH,S5H,S5L,S5M,URML,URMM; 5-27: ",
+    "accelSensitiveMedian": "median = Table 5-28 value of the design level (MH: Moderate-Code x Table 5-6 factor; not-permitted types: Low-Code values) — 864 medians exact within printing",
+    "completeRepairSum": "Tables 11-2 + 11-3 + 11-4 Complete column sums to 100 — max |dev| 0.0",
+    "structuralRepairCost": "Table 11-2 re-read here equals the shipped hazus-fragility.json copy",
+    "rowCounts": {
+     "capacity": {
+      "SC": 36,
+      "VC": 36,
+      "HC": 36,
+      "MC": 36,
+      "LC": 36,
+      "PC": 36
+     },
+     "degradationK": 36,
+     "driftSensitive": {
+      "5-24": 36,
+      "5-25": 36,
+      "5-26": 36,
+      "5-27": 36
+     },
+     "accelSensitive": {
+      "5-29": 36,
+      "5-30": 36,
+      "5-31": 36,
+      "5-32": 36,
+      "5-33": 36,
+      "5-34": 36
+     },
+     "repairCost": {
+      "structural": 28,
+      "acceleration": 28,
+      "drift": 28
+     }
+    }
+   }
+  },
+  "hazusFragility": {
+   "dataFileSha256": "50876b93d55e445c95e1783deb8b9cb9f2d27d6ebb7910918ee66af5c8ca42d7"
+  },
+  "hazard": {
+   "model": "public/geojson/psha-source-model-california.json",
+   "sha256": "c5e4fdfe9e80111baa150cf7f808258d2129f18973b51c944f4c176eff68ada9",
+   "schema": "quake-sim-psha-source-v3",
+   "vs30": 600
+  },
+  "csmReport": {
+   "file": "tools/data/loss-california-csm-report.json",
+   "generatedAt": "2026-12-06"
+  }
+ },
+ "sites": {
+  "losangeles": {
+   "label": "Los Angeles",
+   "lat": 34.0522,
+   "lng": -118.2437,
+   "vs30": 600
+  },
+  "sanfrancisco": {
+   "label": "San Francisco",
+   "lat": 37.7749,
+   "lng": -122.4194,
+   "vs30": 600
+  },
+  "sandiego": {
+   "label": "San Diego",
+   "lat": 32.7157,
+   "lng": -117.1611,
+   "vs30": 600
+  },
+  "sacramento": {
+   "label": "Sacramento",
+   "lat": 38.5816,
+   "lng": -121.4944,
+   "vs30": 600
+  },
+  "fresno": {
+   "label": "Fresno",
+   "lat": 36.7378,
+   "lng": -119.7871,
+   "vs30": 600
+  }
+ },
+ "typologies": [
+  {
+   "id": "W1-HC-RES1",
+   "type": "W1",
+   "level": "HC",
+   "occupancy": "RES1"
+  },
+  {
+   "id": "W1-PC-RES1",
+   "type": "W1",
+   "level": "PC",
+   "occupancy": "RES1"
+  },
+  {
+   "id": "URML-PC-RES1",
+   "type": "URML",
+   "level": "PC",
+   "occupancy": "RES1"
+  },
+  {
+   "id": "C1M-HC-COM4",
+   "type": "C1M",
+   "level": "HC",
+   "occupancy": "COM4"
+  },
+  {
+   "id": "S1M-HC-COM4",
+   "type": "S1M",
+   "level": "HC",
+   "occupancy": "COM4"
+  }
+ ],
+ "results": {
+  "losangeles": {
+   "typologies": {
+    "W1-HC-RES1": {
+     "type": "W1",
+     "designLevel": "HC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.039950496,
+       0.0071156926,
+       0.00097409147,
+       0.00027925922
+      ],
+      "nonstructuralDrift": [
+       0.042337468,
+       0.016046774,
+       0.0022891841,
+       0.00084436395
+      ],
+      "nonstructuralAccel": [
+       0.055346946,
+       0.016655437,
+       0.0029806257,
+       0.000398013
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.86432932,
+       0.2993765,
+       0.047537529,
+       0.013865931
+      ],
+      "nonstructuralDrift": [
+       0.87959249,
+       0.55172065,
+       0.10815168,
+       0.04133942
+      ],
+      "nonstructuralAccel": [
+       0.93717155,
+       0.5651577,
+       0.13845784,
+       0.019703939
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.00045207287,
+      "nonstructuralDrift": 0.0017341734,
+      "nonstructuralAccel": 0.00087515792,
+      "building": 0.0030614042
+     },
+     "nonstructuralShare": 0.852332,
+     "driftShareOfNonstructural": 0.664605,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 0,
+      "drift": 0,
+      "accel": 156,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "W1-PC-RES1": {
+     "type": "W1",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.067826749,
+       0.024319139,
+       0.0058736634,
+       0.0017063148
+      ],
+      "nonstructuralDrift": [
+       0.056546314,
+       0.02623907,
+       0.006167225,
+       0.0026537354
+      ],
+      "nonstructuralAccel": [
+       0.082954042,
+       0.02598271,
+       0.0046466427,
+       0.0017137637
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.96633638,
+       0.70357379,
+       0.25448734,
+       0.081777679
+      ],
+      "nonstructuralDrift": [
+       0.94082853,
+       0.73070652,
+       0.26535012,
+       0.12426064
+      ],
+      "nonstructuralAccel": [
+       0.98419932,
+       0.72723251,
+       0.2073172,
+       0.082119605
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.0015286414,
+      "nonstructuralDrift": 0.0035119048,
+      "nonstructuralAccel": 0.001551422,
+      "building": 0.0065919682
+     },
+     "nonstructuralShare": 0.768105,
+     "driftShareOfNonstructural": 0.693596,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 43,
+      "drift": 43,
+      "accel": 191,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "URML-PC-RES1": {
+     "type": "URML",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.10002491,
+       0.049825143,
+       0.017811054,
+       0.0061685348
+      ],
+      "nonstructuralDrift": [
+       0.062279762,
+       0.02944845,
+       0.0075933259,
+       0.0061685348
+      ],
+      "nonstructuralAccel": [
+       0.080524902,
+       0.022936059,
+       0.0063987767,
+       0.0061685348
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.99327044,
+       0.9171942,
+       0.58957115,
+       0.26539823
+      ],
+      "nonstructuralDrift": [
+       0.95557656,
+       0.77063083,
+       0.31591035,
+       0.26539823
+      ],
+      "nonstructuralAccel": [
+       0.9821588,
+       0.6823493,
+       0.27380655,
+       0.26539823
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.0037929348,
+      "nonstructuralDrift": 0.0048615345,
+      "nonstructuralAccel": 0.0023937004,
+      "building": 0.01104817
+     },
+     "nonstructuralShare": 0.656691,
+     "driftShareOfNonstructural": 0.670073,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 166,
+      "drift": 166,
+      "accel": 200,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "C1M-HC-COM4": {
+     "type": "C1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "damageStateRates": {
+      "structural": [
+       0.022629941,
+       0.0069067758,
+       0.0010008615,
+       0.00022696505
+      ],
+      "nonstructuralDrift": [
+       0.0180024,
+       0.0056683591,
+       0.00078670957,
+       0.00028632972
+      ],
+      "nonstructuralAccel": [
+       0.01605025,
+       0.0031943393,
+       0.00040181214,
+       0.00022704315
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.67744997,
+       0.29201955,
+       0.048811549,
+       0.011284104
+      ],
+      "nonstructuralDrift": [
+       0.59347912,
+       0.24679508,
+       0.038571883,
+       0.014214492
+      ],
+      "nonstructuralAccel": [
+       0.55179856,
+       0.14761499,
+       0.019890136,
+       0.011287965
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.00029297638,
+      "nonstructuralDrift": 0.00042369749,
+      "nonstructuralAccel": 0.0003836649,
+      "building": 0.0011003388
+     },
+     "nonstructuralShare": 0.73374,
+     "driftShareOfNonstructural": 0.524792,
+     "repairRatioPct": {
+      "structural": [
+       0.4,
+       1.9,
+       9.6,
+       19.2
+      ],
+      "acceleration": [
+       0.9,
+       4.8,
+       14.4,
+       47.9
+      ],
+      "drift": [
+       0.7,
+       3.3,
+       16.4,
+       32.9
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 33,
+      "drift": 33,
+      "accel": 195,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "S1M-HC-COM4": {
+     "type": "S1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "damageStateRates": {
+      "structural": [
+       0.02186713,
+       0.0066555355,
+       0.0013099609,
+       0.00025557888
+      ],
+      "nonstructuralDrift": [
+       0.023887131,
+       0.0076859912,
+       0.00098419213,
+       0.00033712107
+      ],
+      "nonstructuralAccel": [
+       0.0079045415,
+       0.0013196095,
+       0.00028700492,
+       0.00025557888
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.66491012,
+       0.28306979,
+       0.063399122,
+       0.01269764
+      ],
+      "nonstructuralDrift": [
+       0.69710121,
+       0.31907258,
+       0.048018433,
+       0.016714785
+      ],
+      "nonstructuralAccel": [
+       0.32647292,
+       0.063850856,
+       0.014247772,
+       0.01269764
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.00031270411,
+      "nonstructuralDrift": 0.00055159983,
+      "nonstructuralAccel": 0.00023577704,
+      "building": 0.001100081
+     },
+     "nonstructuralShare": 0.715744,
+     "driftShareOfNonstructural": 0.700554,
+     "repairRatioPct": {
+      "structural": [
+       0.4,
+       1.9,
+       9.6,
+       19.2
+      ],
+      "acceleration": [
+       0.9,
+       4.8,
+       14.4,
+       47.9
+      ],
+      "drift": [
+       0.7,
+       3.3,
+       16.4,
+       32.9
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 39,
+      "drift": 39,
+      "accel": 200,
+      "of": 200
+     },
+     "responseInversions": 0
+    }
+   },
+   "hazardLevels": 200
+  },
+  "sanfrancisco": {
+   "typologies": {
+    "W1-HC-RES1": {
+     "type": "W1",
+     "designLevel": "HC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.039371748,
+       0.0077968812,
+       0.0011409942,
+       0.00032929959
+      ],
+      "nonstructuralDrift": [
+       0.041333135,
+       0.016618238,
+       0.0026143762,
+       0.00098330317
+      ],
+      "nonstructuralAccel": [
+       0.053025994,
+       0.01702651,
+       0.0032135913,
+       0.0004565356
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.86034601,
+       0.32283754,
+       0.055452883,
+       0.016330172
+      ],
+      "nonstructuralDrift": [
+       0.87339164,
+       0.56434817,
+       0.12253553,
+       0.047976118
+      ],
+      "nonstructuralAccel": [
+       0.92944055,
+       0.57315123,
+       0.1484351,
+       0.02256822
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.0004829841,
+      "nonstructuralDrift": 0.0018467619,
+      "nonstructuralAccel": 0.00089494915,
+      "building": 0.0032246952
+     },
+     "nonstructuralShare": 0.850223,
+     "driftShareOfNonstructural": 0.67358,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 0,
+      "drift": 0,
+      "accel": 155,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "W1-PC-RES1": {
+     "type": "W1",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.063371979,
+       0.024369088,
+       0.0064659056,
+       0.0019799952
+      ],
+      "nonstructuralDrift": [
+       0.053277672,
+       0.025984821,
+       0.0067311731,
+       0.0030024915
+      ],
+      "nonstructuralAccel": [
+       0.076369268,
+       0.025312231,
+       0.0049245747,
+       0.0019865084
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.95793751,
+       0.70431318,
+       0.27623989,
+       0.094257075
+      ],
+      "nonstructuralDrift": [
+       0.9303229,
+       0.7272613,
+       0.28577601,
+       0.13939924
+      ],
+      "nonstructuralAccel": [
+       0.97803848,
+       0.71793325,
+       0.21825661,
+       0.09455199
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.0015949581,
+      "nonstructuralDrift": 0.0036690271,
+      "nonstructuralAccel": 0.0015692084,
+      "building": 0.0068331936
+     },
+     "nonstructuralShare": 0.766587,
+     "driftShareOfNonstructural": 0.700432,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 43,
+      "drift": 43,
+      "accel": 191,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "URML-PC-RES1": {
+     "type": "URML",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.090763989,
+       0.047051203,
+       0.018025306,
+       0.0067079752
+      ],
+      "nonstructuralDrift": [
+       0.057926083,
+       0.028728193,
+       0.0081121343,
+       0.0067079752
+      ],
+      "nonstructuralAccel": [
+       0.074257097,
+       0.022463823,
+       0.0069112127,
+       0.0067079752
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.98930736,
+       0.90487468,
+       0.59394444,
+       0.2849471
+      ],
+      "nonstructuralDrift": [
+       0.94477305,
+       0.76222006,
+       0.33342773,
+       0.2849471
+      ],
+      "nonstructuralAccel": [
+       0.97559226,
+       0.67475975,
+       0.29217659,
+       0.2849471
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.0037799534,
+      "nonstructuralDrift": 0.0050278092,
+      "nonstructuralAccel": 0.0024794672,
+      "building": 0.01128723
+     },
+     "nonstructuralShare": 0.665112,
+     "driftShareOfNonstructural": 0.669725,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 167,
+      "drift": 167,
+      "accel": 200,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "C1M-HC-COM4": {
+     "type": "C1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "damageStateRates": {
+      "structural": [
+       0.023312922,
+       0.0076860097,
+       0.0011929482,
+       0.0002713214
+      ],
+      "nonstructuralDrift": [
+       0.018744158,
+       0.0063203562,
+       0.00093594157,
+       0.00034157992
+      ],
+      "nonstructuralAccel": [
+       0.016401395,
+       0.0034400497,
+       0.00045949755,
+       0.00027139896
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.6882788,
+       0.31907321,
+       0.057903353,
+       0.013474466
+      ],
+      "nonstructuralDrift": [
+       0.60827996,
+       0.27095353,
+       0.045718978,
+       0.016933977
+      ],
+      "nonstructuralAccel": [
+       0.55959905,
+       0.15802292,
+       0.022712965,
+       0.013478291
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.0003264457,
+      "nonstructuralDrift": 0.0004745074,
+      "nonstructuralAccel": 0.0004168049,
+      "building": 0.001217758
+     },
+     "nonstructuralShare": 0.731929,
+     "driftShareOfNonstructural": 0.532369,
+     "repairRatioPct": {
+      "structural": [
+       0.4,
+       1.9,
+       9.6,
+       19.2
+      ],
+      "acceleration": [
+       0.9,
+       4.8,
+       14.4,
+       47.9
+      ],
+      "drift": [
+       0.7,
+       3.3,
+       16.4,
+       32.9
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 32,
+      "drift": 32,
+      "accel": 195,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "S1M-HC-COM4": {
+     "type": "S1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "damageStateRates": {
+      "structural": [
+       0.022668671,
+       0.0074347311,
+       0.0015540091,
+       0.00030585218
+      ],
+      "nonstructuralDrift": [
+       0.024415769,
+       0.0084299923,
+       0.0011682827,
+       0.0004024256
+      ],
+      "nonstructuralAccel": [
+       0.0083200999,
+       0.0014566047,
+       0.00033878537,
+       0.00030585218
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.678074,
+       0.31046413,
+       0.074758462,
+       0.015176271
+      ],
+      "nonstructuralDrift": [
+       0.70500252,
+       0.34393776,
+       0.056740772,
+       0.019920198
+      ],
+      "nonstructuralAccel": [
+       0.34032302,
+       0.070241342,
+       0.016796606,
+       0.015176271
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.00035121616,
+      "nonstructuralDrift": 0.00060953545,
+      "nonstructuralAccel": 0.00026667236,
+      "building": 0.001227424
+     },
+     "nonstructuralShare": 0.713859,
+     "driftShareOfNonstructural": 0.695652,
+     "repairRatioPct": {
+      "structural": [
+       0.4,
+       1.9,
+       9.6,
+       19.2
+      ],
+      "acceleration": [
+       0.9,
+       4.8,
+       14.4,
+       47.9
+      ],
+      "drift": [
+       0.7,
+       3.3,
+       16.4,
+       32.9
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 38,
+      "drift": 38,
+      "accel": 200,
+      "of": 200
+     },
+     "responseInversions": 0
+    }
+   },
+   "hazardLevels": 200
+  },
+  "sandiego": {
+   "typologies": {
+    "W1-HC-RES1": {
+     "type": "W1",
+     "designLevel": "HC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.016336273,
+       0.002745834,
+       0.00044913462,
+       0.0001361882
+      ],
+      "nonstructuralDrift": [
+       0.01784899,
+       0.0062484088,
+       0.00096502005,
+       0.0003844373
+      ],
+      "nonstructuralAccel": [
+       0.023431743,
+       0.0061395967,
+       0.0010850366,
+       0.0001730589
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.55816273,
+       0.12828409,
+       0.022206456,
+       0.0067862786
+      ],
+      "nonstructuralDrift": [
+       0.59034891,
+       0.26832616,
+       0.047105422,
+       0.019038303
+      ],
+      "nonstructuralAccel": [
+       0.69012527,
+       0.26433456,
+       0.052806455,
+       0.0086156161
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.00018925905,
+      "nonstructuralDrift": 0.00071753958,
+      "nonstructuralAccel": 0.00034192574,
+      "building": 0.0012487244
+     },
+     "nonstructuralShare": 0.848438,
+     "driftShareOfNonstructural": 0.677266,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 0,
+      "drift": 0,
+      "accel": 154,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "W1-PC-RES1": {
+     "type": "W1",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.033310967,
+       0.01032177,
+       0.0024085177,
+       0.00076528585
+      ],
+      "nonstructuralDrift": [
+       0.0274585,
+       0.011489098,
+       0.0025338144,
+       0.0011370478
+      ],
+      "nonstructuralAccel": [
+       0.040135586,
+       0.010912059,
+       0.0018842241,
+       0.00076851683
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.81091305,
+       0.40314942,
+       0.11345721,
+       0.037541463
+      ],
+      "nonstructuralDrift": [
+       0.74663522,
+       0.43698833,
+       0.11899389,
+       0.05526649
+      ],
+      "nonstructuralAccel": [
+       0.86557909,
+       0.42050774,
+       0.089909476,
+       0.037696935
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.00066828579,
+      "nonstructuralDrift": 0.0015251738,
+      "nonstructuralAccel": 0.00068355125,
+      "building": 0.0028770108
+     },
+     "nonstructuralShare": 0.767715,
+     "driftShareOfNonstructural": 0.690522,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 42,
+      "drift": 42,
+      "accel": 191,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "URML-PC-RES1": {
+     "type": "URML",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.056292653,
+       0.024753647,
+       0.0077684305,
+       0.0026379456
+      ],
+      "nonstructuralDrift": [
+       0.032501469,
+       0.013645266,
+       0.0032434777,
+       0.0026379456
+      ],
+      "nonstructuralAccel": [
+       0.038376911,
+       0.0095260105,
+       0.0027327476,
+       0.0026379456
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.94007327,
+       0.70994431,
+       0.32187356,
+       0.12356898
+      ],
+      "nonstructuralDrift": [
+       0.80310279,
+       0.49452833,
+       0.14970666,
+       0.12356898
+      ],
+      "nonstructuralAccel": [
+       0.85322369,
+       0.3789232,
+       0.12771352,
+       0.12356898
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.001765901,
+      "nonstructuralDrift": 0.0021790073,
+      "nonstructuralAccel": 0.0010369503,
+      "building": 0.0049818586
+     },
+     "nonstructuralShare": 0.645534,
+     "driftShareOfNonstructural": 0.677561,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 166,
+      "drift": 166,
+      "accel": 200,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "C1M-HC-COM4": {
+     "type": "C1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "damageStateRates": {
+      "structural": [
+       0.010558543,
+       0.003015935,
+       0.00047033385,
+       0.0001118814
+      ],
+      "nonstructuralDrift": [
+       0.0083237362,
+       0.0024969429,
+       0.00037084524,
+       0.00013917865
+      ],
+      "nonstructuralAccel": [
+       0.0075119308,
+       0.0014156617,
+       0.00018451845,
+       0.000111917
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.41017368,
+       0.13997752,
+       0.02324233,
+       0.0055784522
+      ],
+      "nonstructuralDrift": [
+       0.34044295,
+       0.11736819,
+       0.018371412,
+       0.0069347754
+      ],
+      "nonstructuralAccel": [
+       0.3131206,
+       0.068336039,
+       0.0091834943,
+       0.0055802223
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.00013442952,
+      "nonstructuralDrift": 0.00019473188,
+      "nonstructuralAccel": 0.00017802415,
+      "building": 0.00050718554
+     },
+     "nonstructuralShare": 0.73495,
+     "driftShareOfNonstructural": 0.522411,
+     "repairRatioPct": {
+      "structural": [
+       0.4,
+       1.9,
+       9.6,
+       19.2
+      ],
+      "acceleration": [
+       0.9,
+       4.8,
+       14.4,
+       47.9
+      ],
+      "drift": [
+       0.7,
+       3.3,
+       16.4,
+       32.9
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 32,
+      "drift": 32,
+      "accel": 195,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "S1M-HC-COM4": {
+     "type": "S1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "damageStateRates": {
+      "structural": [
+       0.010035576,
+       0.0028849209,
+       0.00060525372,
+       0.00012628482
+      ],
+      "nonstructuralDrift": [
+       0.011320299,
+       0.0033805175,
+       0.00045903133,
+       0.0001634971
+      ],
+      "nonstructuralAccel": [
+       0.0035353898,
+       0.00058046531,
+       0.00013878206,
+       0.00012628482
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.39454728,
+       0.13432527,
+       0.029809355,
+       0.006294348
+      ],
+      "nonstructuralDrift": [
+       0.4322164,
+       0.15551295,
+       0.022690183,
+       0.0081415318
+      ],
+      "nonstructuralAccel": [
+       0.16202708,
+       0.028606136,
+       0.0069150832,
+       0.006294348
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.000142144,
+      "nonstructuralDrift": 0.00025424567,
+      "nonstructuralAccel": 0.00011008515,
+      "building": 0.00050647481
+     },
+     "nonstructuralShare": 0.719346,
+     "driftShareOfNonstructural": 0.697843,
+     "repairRatioPct": {
+      "structural": [
+       0.4,
+       1.9,
+       9.6,
+       19.2
+      ],
+      "acceleration": [
+       0.9,
+       4.8,
+       14.4,
+       47.9
+      ],
+      "drift": [
+       0.7,
+       3.3,
+       16.4,
+       32.9
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 38,
+      "drift": 38,
+      "accel": 200,
+      "of": 200
+     },
+     "responseInversions": 0
+    }
+   },
+   "hazardLevels": 200
+  },
+  "sacramento": {
+   "typologies": {
+    "W1-HC-RES1": {
+     "type": "W1",
+     "designLevel": "HC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.01116199,
+       0.0011898472,
+       0.000082274219,
+       0.000016542396
+      ],
+      "nonstructuralDrift": [
+       0.012459294,
+       0.0036146663,
+       0.00027951184,
+       0.000076132288
+      ],
+      "nonstructuralAccel": [
+       0.017083391,
+       0.0037261295,
+       0.00050453441,
+       0.00003712681
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.42770432,
+       0.05775727,
+       0.0041052612,
+       0.00082677784
+      ],
+      "nonstructuralDrift": [
+       0.46364805,
+       0.16534208,
+       0.013878387,
+       0.0037993784
+      ],
+      "nonstructuralAccel": [
+       0.57436349,
+       0.16998082,
+       0.024911186,
+       0.0018546186
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.000086896438,
+      "nonstructuralDrift": 0.00034411503,
+      "nonstructuralAccel": 0.00020103771,
+      "building": 0.00063204919
+     },
+     "nonstructuralShare": 0.862516,
+     "driftShareOfNonstructural": 0.631227,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 0,
+      "drift": 0,
+      "accel": 159,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "W1-PC-RES1": {
+     "type": "W1",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.024999873,
+       0.0066728824,
+       0.0010681759,
+       0.00020611091
+      ],
+      "nonstructuralDrift": [
+       0.020317877,
+       0.0076567953,
+       0.0011709299,
+       0.0004012622
+      ],
+      "nonstructuralAccel": [
+       0.031149271,
+       0.0076163809,
+       0.00095303015,
+       0.00020894716
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.71349338,
+       0.28369134,
+       0.052007603,
+       0.010252625
+      ],
+      "nonstructuralDrift": [
+       0.63792136,
+       0.31807784,
+       0.056865612,
+       0.019863185
+      ],
+      "nonstructuralAccel": [
+       0.78933025,
+       0.31669848,
+       0.046533995,
+       0.010392974
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.00036963476,
+      "nonstructuralDrift": 0.00084395211,
+      "nonstructuralAccel": 0.0004126815,
+      "building": 0.0016262684
+     },
+     "nonstructuralShare": 0.77271,
+     "driftShareOfNonstructural": 0.671598,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 41,
+      "drift": 41,
+      "accel": 191,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "URML-PC-RES1": {
+     "type": "URML",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.043955662,
+       0.018258678,
+       0.004909735,
+       0.0012649321
+      ],
+      "nonstructuralDrift": [
+       0.024561997,
+       0.0094528336,
+       0.0016841182,
+       0.0012649321
+      ],
+      "nonstructuralAccel": [
+       0.029771177,
+       0.0065086666,
+       0.0013476895,
+       0.0012649321
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.88895093,
+       0.598655,
+       0.21767635,
+       0.061288047
+      ],
+      "nonstructuralDrift": [
+       0.70715149,
+       0.37664661,
+       0.080758046,
+       0.061288047
+      ],
+      "nonstructuralAccel": [
+       0.77430231,
+       0.27778567,
+       0.065164289,
+       0.061288047
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.0011579467,
+      "nonstructuralDrift": 0.00127679,
+      "nonstructuralAccel": 0.00059875147,
+      "building": 0.0030334881
+     },
+     "nonstructuralShare": 0.618279,
+     "driftShareOfNonstructural": 0.680758,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 168,
+      "drift": 168,
+      "accel": 200,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "C1M-HC-COM4": {
+     "type": "C1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "damageStateRates": {
+      "structural": [
+       0.0067788813,
+       0.0013480988,
+       0.000074948584,
+       0.000010080532
+      ],
+      "nonstructuralDrift": [
+       0.0051468424,
+       0.0010877791,
+       0.000058896566,
+       0.000015682064
+      ],
+      "nonstructuralAccel": [
+       0.0048673491,
+       0.00071851434,
+       0.000050215479,
+       0.000010105341
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.2874777,
+       0.065183421,
+       0.0037404164,
+       0.0005038996
+      ],
+      "nonstructuralDrift": [
+       0.22689633,
+       0.052936331,
+       0.0029404966,
+       0.00078379589
+      ],
+      "nonstructuralAccel": [
+       0.21601662,
+       0.035288048,
+       0.0025076246,
+       0.00050513941
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.00005407578,
+      "nonstructuralDrift": 0.000074613144,
+      "nonstructuralAccel": 0.000080034177,
+      "building": 0.0002087231
+     },
+     "nonstructuralShare": 0.740921,
+     "driftShareOfNonstructural": 0.482473,
+     "repairRatioPct": {
+      "structural": [
+       0.4,
+       1.9,
+       9.6,
+       19.2
+      ],
+      "acceleration": [
+       0.9,
+       4.8,
+       14.4,
+       47.9
+      ],
+      "drift": [
+       0.7,
+       3.3,
+       16.4,
+       32.9
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 31,
+      "drift": 31,
+      "accel": 195,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "S1M-HC-COM4": {
+     "type": "S1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "damageStateRates": {
+      "structural": [
+       0.0062812634,
+       0.0012469313,
+       0.00011424891,
+       0.000010325375
+      ],
+      "nonstructuralDrift": [
+       0.0074402224,
+       0.0016275078,
+       0.000079917292,
+       0.000018116264
+      ],
+      "nonstructuralAccel": [
+       0.0020282154,
+       0.00024544882,
+       0.000017820834,
+       0.000010325375
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.26952712,
+       0.060442787,
+       0.0056961605,
+       0.00051613552
+      ],
+      "nonstructuralDrift": [
+       0.31065342,
+       0.078152424,
+       0.0039878917,
+       0.0009054031
+      ],
+      "nonstructuralAccel": [
+       0.096438201,
+       0.012197442,
+       0.00089064486,
+       0.00051613552
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.000053617425,
+      "nonstructuralDrift": 0.00010785511,
+      "nonstructuralAccel": 0.000032996244,
+      "building": 0.00019446878
+     },
+     "nonstructuralShare": 0.724288,
+     "driftShareOfNonstructural": 0.765737,
+     "repairRatioPct": {
+      "structural": [
+       0.4,
+       1.9,
+       9.6,
+       19.2
+      ],
+      "acceleration": [
+       0.9,
+       4.8,
+       14.4,
+       47.9
+      ],
+      "drift": [
+       0.7,
+       3.3,
+       16.4,
+       32.9
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 37,
+      "drift": 37,
+      "accel": 200,
+      "of": 200
+     },
+     "responseInversions": 0
+    }
+   },
+   "hazardLevels": 200
+  },
+  "fresno": {
+   "typologies": {
+    "W1-HC-RES1": {
+     "type": "W1",
+     "designLevel": "HC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.011419181,
+       0.001211271,
+       0.000097117263,
+       0.000020842983
+      ],
+      "nonstructuralDrift": [
+       0.012954329,
+       0.0036503289,
+       0.00030256375,
+       0.000087839712
+      ],
+      "nonstructuralAccel": [
+       0.017572144,
+       0.0036422663,
+       0.00049835282,
+       0.000040425774
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.43501666,
+       0.058766046,
+       0.0048440925,
+       0.0010416063
+      ],
+      "nonstructuralDrift": [
+       0.47676074,
+       0.16682906,
+       0.015014331,
+       0.0043823549
+      ],
+      "nonstructuralAccel": [
+       0.58463897,
+       0.16649311,
+       0.024609759,
+       0.0020192473
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.000090466432,
+      "nonstructuralDrift": 0.00035802912,
+      "nonstructuralAccel": 0.00020192247,
+      "building": 0.00065041802
+     },
+     "nonstructuralShare": 0.86091,
+     "driftShareOfNonstructural": 0.639393,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 0,
+      "drift": 0,
+      "accel": 159,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "W1-PC-RES1": {
+     "type": "W1",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.02808908,
+       0.0070074891,
+       0.0011090518,
+       0.0002296633
+      ],
+      "nonstructuralDrift": [
+       0.022778989,
+       0.0081866567,
+       0.0012155242,
+       0.00042860526
+      ],
+      "nonstructuralAccel": [
+       0.033780019,
+       0.0076882549,
+       0.00095591302,
+       0.0002323091
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.75449894,
+       0.29557574,
+       0.053943124,
+       0.011417485
+      ],
+      "nonstructuralDrift": [
+       0.67984482,
+       0.33590684,
+       0.058966192,
+       0.021202266
+      ],
+      "nonstructuralAccel": [
+       0.81529604,
+       0.31914965,
+       0.046671421,
+       0.011548256
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.00039770168,
+      "nonstructuralDrift": 0.00090551232,
+      "nonstructuralAccel": 0.00043191458,
+      "building": 0.0017351286
+     },
+     "nonstructuralShare": 0.770794,
+     "driftShareOfNonstructural": 0.677056,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 41,
+      "drift": 41,
+      "accel": 191,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "URML-PC-RES1": {
+     "type": "URML",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "damageStateRates": {
+      "structural": [
+       0.0527057,
+       0.020739769,
+       0.0052206641,
+       0.0013234205
+      ],
+      "nonstructuralDrift": [
+       0.028552694,
+       0.010389396,
+       0.0017632246,
+       0.0013234205
+      ],
+      "nonstructuralAccel": [
+       0.031917441,
+       0.0064883647,
+       0.0014006199,
+       0.0013234205
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.92830147,
+       0.64547926,
+       0.22974466,
+       0.064029222
+      ],
+      "nonstructuralDrift": [
+       0.76012438,
+       0.40516417,
+       0.08438676,
+       0.064029222
+      ],
+      "nonstructuralAccel": [
+       0.79726834,
+       0.27705218,
+       0.067635081,
+       0.064029222
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.0012824269,
+      "nonstructuralDrift": 0.0013846028,
+      "nonstructuralAccel": 0.00062272029,
+      "building": 0.0032897501
+     },
+     "nonstructuralShare": 0.610175,
+     "driftShareOfNonstructural": 0.689776,
+     "repairRatioPct": {
+      "structural": [
+       0.5,
+       2.3,
+       11.7,
+       23.4
+      ],
+      "acceleration": [
+       0.5,
+       2.7,
+       8,
+       26.6
+      ],
+      "drift": [
+       1,
+       5,
+       25,
+       50
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 168,
+      "drift": 168,
+      "accel": 200,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "C1M-HC-COM4": {
+     "type": "C1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "damageStateRates": {
+      "structural": [
+       0.0072244743,
+       0.0014625712,
+       0.000093224176,
+       0.000013563509
+      ],
+      "nonstructuralDrift": [
+       0.0054962367,
+       0.001184165,
+       0.000072851605,
+       0.000020278499
+      ],
+      "nonstructuralAccel": [
+       0.0051643736,
+       0.00076720419,
+       0.000056175101,
+       0.000013589275
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.30317691,
+       0.070518673,
+       0.0046503622,
+       0.00067794553
+      ],
+      "nonstructuralDrift": [
+       0.24028494,
+       0.05748953,
+       0.0036359541,
+       0.0010134111
+      ],
+      "nonstructuralAccel": [
+       0.2275737,
+       0.037633775,
+       0.0028048142,
+       0.00067923297
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.000059316824,
+      "nonstructuralDrift": 0.00008215146,
+      "nonstructuralAccel": 0.000086345543,
+      "building": 0.00022781383
+     },
+     "nonstructuralShare": 0.739626,
+     "driftShareOfNonstructural": 0.487554,
+     "repairRatioPct": {
+      "structural": [
+       0.4,
+       1.9,
+       9.6,
+       19.2
+      ],
+      "acceleration": [
+       0.9,
+       4.8,
+       14.4,
+       47.9
+      ],
+      "drift": [
+       0.7,
+       3.3,
+       16.4,
+       32.9
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 31,
+      "drift": 31,
+      "accel": 195,
+      "of": 200
+     },
+     "responseInversions": 0
+    },
+    "S1M-HC-COM4": {
+     "type": "S1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "damageStateRates": {
+      "structural": [
+       0.0066820602,
+       0.0013577886,
+       0.00013846773,
+       0.000014197891
+      ],
+      "nonstructuralDrift": [
+       0.0079621208,
+       0.001757593,
+       0.000097641054,
+       0.000023562523
+      ],
+      "nonstructuralAccel": [
+       0.0021540089,
+       0.00026554923,
+       0.000022052729,
+       0.000014197891
+      ]
+     },
+     "damageStateProbs50y": {
+      "structural": [
+       0.28401997,
+       0.065636219,
+       0.0068994752,
+       0.00070964263
+      ],
+      "nonstructuralDrift": [
+       0.32840919,
+       0.084128903,
+       0.0048701549,
+       0.0011774324
+      ],
+      "nonstructuralAccel": [
+       0.10210348,
+       0.013189705,
+       0.0011020288,
+       0.00070964263
+      ]
+     },
+     "ealRatio": {
+      "structural": 0.000059120082,
+      "nonstructuralDrift": 0.00011811106,
+      "nonstructuralAccel": 0.000036615856,
+      "building": 0.000213847
+     },
+     "nonstructuralShare": 0.72354,
+     "driftShareOfNonstructural": 0.763352,
+     "repairRatioPct": {
+      "structural": [
+       0.4,
+       1.9,
+       9.6,
+       19.2
+      ],
+      "acceleration": [
+       0.9,
+       4.8,
+       14.4,
+       47.9
+      ],
+      "drift": [
+       0.7,
+       3.3,
+       16.4,
+       32.9
+      ]
+     },
+     "floorBindingLevels": {
+      "both": 37,
+      "drift": 37,
+      "accel": 200,
+      "of": 200
+     },
+     "responseInversions": 0
+    }
+   },
+   "hazardLevels": 200
+  }
+ },
+ "structuralConsistencyWithCsmReport": {
+  "losangeles": {
+   "W1-HC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "W1-PC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "URML-PC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "C1M-HC-COM4": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "S1M-HC-COM4": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   }
+  },
+  "sanfrancisco": {
+   "W1-HC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "W1-PC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "URML-PC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "C1M-HC-COM4": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "S1M-HC-COM4": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   }
+  },
+  "sandiego": {
+   "W1-HC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "W1-PC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "URML-PC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "C1M-HC-COM4": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "S1M-HC-COM4": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   }
+  },
+  "sacramento": {
+   "W1-HC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "W1-PC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "URML-PC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "C1M-HC-COM4": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "S1M-HC-COM4": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   }
+  },
+  "fresno": {
+   "W1-HC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "W1-PC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "URML-PC-RES1": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "C1M-HC-COM4": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   },
+   "S1M-HC-COM4": {
+    "ealRatioIdentical": true,
+    "ratesIdentical": true
+   }
+  }
+ },
+ "verdicts": {
+  "partial": false,
+  "H5_floor": {
+   "hypothesis": "every nonstructural exceedance rate >= the structural Complete-damage rate (Section 5.6.1.3)",
+   "evaluated": true,
+   "worstRatio": 1,
+   "worst": {
+    "site": "losangeles",
+    "typology": "URML-PC-RES1",
+    "family": "nonstructuralDrift",
+    "state": 3,
+    "ratio": 1
+   },
+   "pass": true
+  },
+  "H6_nonstructural_dominance": {
+   "hypothesis": "nonstructural damage > 50 % of the building repair EAL for every typology at every site",
+   "rows": [
+    {
+     "site": "losangeles",
+     "typology": "W1-HC-RES1",
+     "nonstructuralShare": 0.852332,
+     "driftShareOfNonstructural": 0.664605,
+     "buildingEalRatio": 0.0030614042
+    },
+    {
+     "site": "losangeles",
+     "typology": "W1-PC-RES1",
+     "nonstructuralShare": 0.768105,
+     "driftShareOfNonstructural": 0.693596,
+     "buildingEalRatio": 0.0065919682
+    },
+    {
+     "site": "losangeles",
+     "typology": "URML-PC-RES1",
+     "nonstructuralShare": 0.656691,
+     "driftShareOfNonstructural": 0.670073,
+     "buildingEalRatio": 0.01104817
+    },
+    {
+     "site": "losangeles",
+     "typology": "C1M-HC-COM4",
+     "nonstructuralShare": 0.73374,
+     "driftShareOfNonstructural": 0.524792,
+     "buildingEalRatio": 0.0011003388
+    },
+    {
+     "site": "losangeles",
+     "typology": "S1M-HC-COM4",
+     "nonstructuralShare": 0.715744,
+     "driftShareOfNonstructural": 0.700554,
+     "buildingEalRatio": 0.001100081
+    },
+    {
+     "site": "sanfrancisco",
+     "typology": "W1-HC-RES1",
+     "nonstructuralShare": 0.850223,
+     "driftShareOfNonstructural": 0.67358,
+     "buildingEalRatio": 0.0032246952
+    },
+    {
+     "site": "sanfrancisco",
+     "typology": "W1-PC-RES1",
+     "nonstructuralShare": 0.766587,
+     "driftShareOfNonstructural": 0.700432,
+     "buildingEalRatio": 0.0068331936
+    },
+    {
+     "site": "sanfrancisco",
+     "typology": "URML-PC-RES1",
+     "nonstructuralShare": 0.665112,
+     "driftShareOfNonstructural": 0.669725,
+     "buildingEalRatio": 0.01128723
+    },
+    {
+     "site": "sanfrancisco",
+     "typology": "C1M-HC-COM4",
+     "nonstructuralShare": 0.731929,
+     "driftShareOfNonstructural": 0.532369,
+     "buildingEalRatio": 0.001217758
+    },
+    {
+     "site": "sanfrancisco",
+     "typology": "S1M-HC-COM4",
+     "nonstructuralShare": 0.713859,
+     "driftShareOfNonstructural": 0.695652,
+     "buildingEalRatio": 0.001227424
+    },
+    {
+     "site": "sandiego",
+     "typology": "W1-HC-RES1",
+     "nonstructuralShare": 0.848438,
+     "driftShareOfNonstructural": 0.677266,
+     "buildingEalRatio": 0.0012487244
+    },
+    {
+     "site": "sandiego",
+     "typology": "W1-PC-RES1",
+     "nonstructuralShare": 0.767715,
+     "driftShareOfNonstructural": 0.690522,
+     "buildingEalRatio": 0.0028770108
+    },
+    {
+     "site": "sandiego",
+     "typology": "URML-PC-RES1",
+     "nonstructuralShare": 0.645534,
+     "driftShareOfNonstructural": 0.677561,
+     "buildingEalRatio": 0.0049818586
+    },
+    {
+     "site": "sandiego",
+     "typology": "C1M-HC-COM4",
+     "nonstructuralShare": 0.73495,
+     "driftShareOfNonstructural": 0.522411,
+     "buildingEalRatio": 0.00050718554
+    },
+    {
+     "site": "sandiego",
+     "typology": "S1M-HC-COM4",
+     "nonstructuralShare": 0.719346,
+     "driftShareOfNonstructural": 0.697843,
+     "buildingEalRatio": 0.00050647481
+    },
+    {
+     "site": "sacramento",
+     "typology": "W1-HC-RES1",
+     "nonstructuralShare": 0.862516,
+     "driftShareOfNonstructural": 0.631227,
+     "buildingEalRatio": 0.00063204919
+    },
+    {
+     "site": "sacramento",
+     "typology": "W1-PC-RES1",
+     "nonstructuralShare": 0.77271,
+     "driftShareOfNonstructural": 0.671598,
+     "buildingEalRatio": 0.0016262684
+    },
+    {
+     "site": "sacramento",
+     "typology": "URML-PC-RES1",
+     "nonstructuralShare": 0.618279,
+     "driftShareOfNonstructural": 0.680758,
+     "buildingEalRatio": 0.0030334881
+    },
+    {
+     "site": "sacramento",
+     "typology": "C1M-HC-COM4",
+     "nonstructuralShare": 0.740921,
+     "driftShareOfNonstructural": 0.482473,
+     "buildingEalRatio": 0.0002087231
+    },
+    {
+     "site": "sacramento",
+     "typology": "S1M-HC-COM4",
+     "nonstructuralShare": 0.724288,
+     "driftShareOfNonstructural": 0.765737,
+     "buildingEalRatio": 0.00019446878
+    },
+    {
+     "site": "fresno",
+     "typology": "W1-HC-RES1",
+     "nonstructuralShare": 0.86091,
+     "driftShareOfNonstructural": 0.639393,
+     "buildingEalRatio": 0.00065041802
+    },
+    {
+     "site": "fresno",
+     "typology": "W1-PC-RES1",
+     "nonstructuralShare": 0.770794,
+     "driftShareOfNonstructural": 0.677056,
+     "buildingEalRatio": 0.0017351286
+    },
+    {
+     "site": "fresno",
+     "typology": "URML-PC-RES1",
+     "nonstructuralShare": 0.610175,
+     "driftShareOfNonstructural": 0.689776,
+     "buildingEalRatio": 0.0032897501
+    },
+    {
+     "site": "fresno",
+     "typology": "C1M-HC-COM4",
+     "nonstructuralShare": 0.739626,
+     "driftShareOfNonstructural": 0.487554,
+     "buildingEalRatio": 0.00022781383
+    },
+    {
+     "site": "fresno",
+     "typology": "S1M-HC-COM4",
+     "nonstructuralShare": 0.72354,
+     "driftShareOfNonstructural": 0.763352,
+     "buildingEalRatio": 0.000213847
+    }
+   ],
+   "minNonstructuralShare": 0.610175,
+   "pass": true,
+   "evaluated": true
+  },
+  "H7_drift_dominance": {
+   "hypothesis": "drift-sensitive > 50 % of the nonstructural EAL for every typology at every site",
+   "minDriftShare": 0.482473,
+   "maxDriftShare": 0.765737,
+   "pass": false,
+   "evaluated": true
+  },
+  "H8_plausibility_band": {
+   "hypothesis": "W1-HC RES1 building repair EAL ratio at Los Angeles in [1e-3, 3e-2] per year (expert band, not a calibration)",
+   "evaluated": true,
+   "site": "losangeles",
+   "typology": "W1-HC-RES1",
+   "buildingEalRatio": 0.0030614042,
+   "band": [
+    0.001,
+    0.03
+   ],
+   "pass": true
+  }
+ }
+}

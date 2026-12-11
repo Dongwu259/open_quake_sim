@@ -1,0 +1,3827 @@
+{
+ "schema": "quake-sim-loss-california-csm-v1",
+ "generatedAt": "2026-12-06",
+ "preregistration": "tools/scorecard-loss-california-csm.js header (frozen 2026-12-06, before the first scoring run)",
+ "method": {
+  "demand": "capacity spectrum (Hazus 6.1 Sections 5.4.1, 5.6.1): capacity curve parabola, standardized demand spectrum anchored at Sa(0.3 s) and Sa(1 s), Newmark-Hall reduction for hysteretic damping (Eqs. 5-7..5-15), Masing loop area, k of Table 5-42 by return-period duration class",
+  "assumptions": {
+   "elasticDampingPct": 5,
+   "tvdSec": 10,
+   "capacityShape": "parabola",
+   "durationBoundariesYears": [
+    316.22776601683796,
+    1224.744871391589
+   ]
+  },
+  "hazardLevels": "the 0.3-s hazard curve on a 0.5-60000 gal grid (200 levels); SA1 = 1-s curve at equal annual rate",
+  "fragility": "Hazus Eq. 5-3 lognormal in peak spectral displacement, published medians/betas, structural only",
+  "loss": "structural repair-cost ratio only (Hazus Table 11-2); no nonstructural/contents/BI",
+  "integration": "annual rate of each damage state by Gauss-Legendre between consecutive hazard levels",
+  "probabilities": "Poisson, 50-year horizon",
+  "units": {
+   "displacement": "inches",
+   "acceleration": "g",
+   "rates": "per year",
+   "ealRatio": "fraction of structural replacement value per year"
+  }
+ },
+ "provenance": {
+  "hazusCsm": {
+   "title": "Hazus 6.1 Earthquake Model Technical Manual",
+   "url": "https://www.fema.gov/sites/default/files/documents/fema_hazus-earthquake-model-technical-manual-6-1.pdf",
+   "pdfSha256": "59b7e55aac842e0c1b8185ef76f58172496e50f52b615af613c359a10f095754",
+   "dataFileSha256": "19b5d8ab5bcf07965ec5849edcd67ee9872ee1d34f59a8a9874f71b466804087",
+   "validation": {
+    "period": "elastic branch Sd = 9.8 Sa T^2 (Eq. 5-15) reproduces the Table 5-8 period — 216 capacity points, max |dev| 0.0146 s (within operand rounding)",
+    "levelScaling": "Table 5-6 — SC = 2.0 x HC, VC = 1.5 x HC on Dy Ay Du Au (not-permitted types unchanged): 288 ordinates, max |dev| 0.0000",
+    "degradationK": "36 rows x 6 design levels x 3 durations, all in [0, 1]",
+    "driftSensitiveMedian": "median = driftRatio x height x alpha2 (Section 5.4.2.3) — 576 medians, max |dev| 0.0050 in; medians identical across design levels; betas differ per level except 5-25: C3H,C3L,C3M,MH,S5H,S5L,S5M,URML,URMM; 5-26: C3H,C3L,C3M,MH,S5H,S5L,S5M,URML,URMM; 5-27: ",
+    "accelSensitiveMedian": "median = Table 5-28 value of the design level (MH: Moderate-Code x Table 5-6 factor; not-permitted types: Low-Code values) — 864 medians exact within printing",
+    "completeRepairSum": "Tables 11-2 + 11-3 + 11-4 Complete column sums to 100 — max |dev| 0.0",
+    "structuralRepairCost": "Table 11-2 re-read here equals the shipped hazus-fragility.json copy",
+    "rowCounts": {
+     "capacity": {
+      "SC": 36,
+      "VC": 36,
+      "HC": 36,
+      "MC": 36,
+      "LC": 36,
+      "PC": 36
+     },
+     "degradationK": 36,
+     "driftSensitive": {
+      "5-24": 36,
+      "5-25": 36,
+      "5-26": 36,
+      "5-27": 36
+     },
+     "accelSensitive": {
+      "5-29": 36,
+      "5-30": 36,
+      "5-31": 36,
+      "5-32": 36,
+      "5-33": 36,
+      "5-34": 36
+     },
+     "repairCost": {
+      "structural": 28,
+      "acceleration": 28,
+      "drift": 28
+     }
+    }
+   }
+  },
+  "hazusFragility": {
+   "dataFileSha256": "50876b93d55e445c95e1783deb8b9cb9f2d27d6ebb7910918ee66af5c8ca42d7"
+  },
+  "hazard": {
+   "model": "public/geojson/psha-source-model-california.json",
+   "sha256": "c5e4fdfe9e80111baa150cf7f808258d2129f18973b51c944f4c176eff68ada9",
+   "schema": "quake-sim-psha-source-v3",
+   "vs30": 600,
+   "gmpeTreeCrustal": [
+    {
+     "model": "bssa14",
+     "weight": 0.25,
+     "variant": "base"
+    },
+    {
+     "model": "cy14",
+     "weight": 0.25
+    },
+    {
+     "model": "cb14",
+     "weight": 0.125,
+     "variant": "HighQ"
+    },
+    {
+     "model": "cb14",
+     "weight": 0.125,
+     "variant": "LowQ"
+    },
+    {
+     "model": "ask14",
+     "weight": 0.25
+    }
+   ]
+  },
+  "screeningBaseline": {
+   "file": "tools/data/loss-california-report.json",
+   "generatedAt": "2026-12-05"
+  }
+ },
+ "sites": {
+  "losangeles": {
+   "label": "Los Angeles",
+   "lat": 34.0522,
+   "lng": -118.2437,
+   "vs30": 600
+  },
+  "sanfrancisco": {
+   "label": "San Francisco",
+   "lat": 37.7749,
+   "lng": -122.4194,
+   "vs30": 600
+  },
+  "sandiego": {
+   "label": "San Diego",
+   "lat": 32.7157,
+   "lng": -117.1611,
+   "vs30": 600
+  },
+  "sacramento": {
+   "label": "Sacramento",
+   "lat": 38.5816,
+   "lng": -121.4944,
+   "vs30": 600
+  },
+  "fresno": {
+   "label": "Fresno",
+   "lat": 36.7378,
+   "lng": -119.7871,
+   "vs30": 600
+  }
+ },
+ "typologies": [
+  {
+   "id": "W1-HC-RES1",
+   "type": "W1",
+   "level": "HC",
+   "occupancy": "RES1"
+  },
+  {
+   "id": "W1-PC-RES1",
+   "type": "W1",
+   "level": "PC",
+   "occupancy": "RES1"
+  },
+  {
+   "id": "URML-PC-RES1",
+   "type": "URML",
+   "level": "PC",
+   "occupancy": "RES1"
+  },
+  {
+   "id": "C1M-HC-COM4",
+   "type": "C1M",
+   "level": "HC",
+   "occupancy": "COM4"
+  },
+  {
+   "id": "S1M-HC-COM4",
+   "type": "S1M",
+   "level": "HC",
+   "occupancy": "COM4"
+  }
+ ],
+ "results": {
+  "losangeles": {
+   "typologies": {
+    "W1-HC-RES1": {
+     "type": "W1",
+     "designLevel": "HC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.48,
+      "ayG": 0.4,
+      "duIn": 11.51,
+      "auG": 1.2
+     },
+     "degradationK": {
+      "short": 1,
+      "moderate": 0.8,
+      "long": 0.5
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.69552502,
+       "sa1G": 0.26160161,
+       "dIn": 0.63109877,
+       "aG": 0.421777,
+       "beffPct": 16.939632,
+       "duration": "short",
+       "elasticStandardIn": 0.83289077,
+       "straightSegmentDIn": 0.63091935,
+       "ratioToElastic": 0.75772,
+       "straightSegmentRelDiff": 0.0002843
+      },
+      "rp250": {
+       "sasG": 1.0795829,
+       "sa1G": 0.41397389,
+       "dIn": 1.013797,
+       "aG": 0.47563102,
+       "beffPct": 28.414511,
+       "duration": "short",
+       "elasticStandardIn": 1.2927998,
+       "straightSegmentDIn": 1.012842,
+       "ratioToElastic": 0.78419,
+       "straightSegmentRelDiff": 0.000942
+      },
+      "rp475": {
+       "sasG": 1.411504,
+       "sa1G": 0.54908357,
+       "dIn": 1.7512148,
+       "aG": 0.57381834,
+       "beffPct": 26.767457,
+       "duration": "moderate",
+       "elasticStandardIn": 1.6902752,
+       "straightSegmentDIn": 1.7510675,
+       "ratioToElastic": 1.0361,
+       "straightSegmentRelDiff": 0.00008411
+      },
+      "rp975": {
+       "sasG": 1.8433578,
+       "sa1G": 0.72957535,
+       "dIn": 2.6444126,
+       "aG": 0.68324146,
+       "beffPct": 26.197584,
+       "duration": "moderate",
+       "elasticStandardIn": 2.2074198,
+       "straightSegmentDIn": 2.6443711,
+       "ratioToElastic": 1.198,
+       "straightSegmentRelDiff": 0.00001569
+      },
+      "rp1500": {
+       "sasG": 2.1326438,
+       "sa1G": 0.85317183,
+       "dIn": 4.0633073,
+       "aG": 0.83535821,
+       "beffPct": 17.428351,
+       "duration": "long",
+       "elasticStandardIn": 2.5538397,
+       "straightSegmentDIn": 4.0634277,
+       "ratioToElastic": 1.5911,
+       "straightSegmentRelDiff": 0.00002963
+      },
+      "rp2475": {
+       "sasG": 2.4971554,
+       "sa1G": 1.0116231,
+       "dIn": 5.1637083,
+       "aG": 0.93505129,
+       "beffPct": 17.14686,
+       "duration": "long",
+       "elasticStandardIn": 2.990342,
+       "straightSegmentDIn": 5.1641911,
+       "ratioToElastic": 1.7268,
+       "straightSegmentRelDiff": 0.0000935
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 2.5996432052591503e-15,
+      "maxLoopAreaRelDiff": 5.189881669801877e-7,
+      "maxLoopAreaAbsDiffPoints": 0.000016447115985585015,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 5,
+      "worstLoopPoint": {
+       "dIn": 1294.1282,
+       "aG": 1.2,
+       "returnPeriodYears": 155256110000,
+       "ductility": 2696.1005
+      },
+      "maxLoopAreaRelDiffDenseReference": 3.4168311817344637e-9,
+      "denseReferencePoints": 1
+     },
+     "damageStateRates": [
+      0.039950496,
+      0.0071156926,
+      0.00097409147,
+      0.00027925922
+     ],
+     "damageStateProbs50y": [
+      0.86432932,
+      0.2993765,
+      0.047537529,
+      0.013865931
+     ],
+     "ealRatio": 0.00045207287
+    },
+    "W1-PC-RES1": {
+     "type": "W1",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.24,
+      "ayG": 0.2,
+      "duIn": 4.316,
+      "auG": 0.6
+     },
+     "degradationK": {
+      "short": 0.5,
+      "moderate": 0.3,
+      "long": 0.1
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.69552502,
+       "sa1G": 0.26160161,
+       "dIn": 0.9876243,
+       "aG": 0.33329892,
+       "beffPct": 16.688638,
+       "duration": "short",
+       "elasticStandardIn": 0.83289077,
+       "straightSegmentDIn": 0.98760061,
+       "ratioToElastic": 1.1858,
+       "straightSegmentRelDiff": 0.00002399
+      },
+      "rp250": {
+       "sasG": 1.0795829,
+       "sa1G": 0.41397389,
+       "dIn": 1.8551308,
+       "aG": 0.45415576,
+       "beffPct": 16.179737,
+       "duration": "short",
+       "elasticStandardIn": 1.2927998,
+       "straightSegmentDIn": 1.8552336,
+       "ratioToElastic": 1.435,
+       "straightSegmentRelDiff": 0.00005541
+      },
+      "rp475": {
+       "sasG": 1.411504,
+       "sa1G": 0.54908357,
+       "dIn": 3.1330417,
+       "aG": 0.56617269,
+       "beffPct": 12.378025,
+       "duration": "moderate",
+       "elasticStandardIn": 1.6902752,
+       "straightSegmentDIn": 3.1330189,
+       "ratioToElastic": 1.8536,
+       "straightSegmentRelDiff": 0.000007277
+      },
+      "rp975": {
+       "sasG": 1.8433578,
+       "sa1G": 0.72957535,
+       "dIn": 4.6114423,
+       "aG": 0.6,
+       "beffPct": 14.925326,
+       "duration": "moderate",
+       "elasticStandardIn": 2.2074198,
+       "straightSegmentDIn": 4.6096342,
+       "ratioToElastic": 2.0891,
+       "straightSegmentRelDiff": 0.0003921
+      },
+      "rp1500": {
+       "sasG": 2.1326438,
+       "sa1G": 0.85317183,
+       "dIn": 8.3122425,
+       "aG": 0.6,
+       "beffPct": 9.6710629,
+       "duration": "long",
+       "elasticStandardIn": 2.5538397,
+       "straightSegmentDIn": 8.31165,
+       "ratioToElastic": 3.2548,
+       "straightSegmentRelDiff": 0.00007128
+      },
+      "rp2475": {
+       "sasG": 2.4971554,
+       "sa1G": 1.0116231,
+       "dIn": 11.369682,
+       "aG": 0.6,
+       "beffPct": 10.125485,
+       "duration": "long",
+       "elasticStandardIn": 2.990342,
+       "straightSegmentDIn": 11.36822,
+       "ratioToElastic": 3.8021,
+       "straightSegmentRelDiff": 0.0001286
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 2.2232327804282776e-15,
+      "maxLoopAreaRelDiff": 0.0000015151209752714055,
+      "maxLoopAreaAbsDiffPoints": 0.00000963510808560386,
+      "loopPoints": 23,
+      "pointsOnDisplacementBranch": 23,
+      "worstLoopPoint": {
+       "dIn": 2040.9941,
+       "aG": 0.6,
+       "returnPeriodYears": 155256110000,
+       "ductility": 8504.1421
+      },
+      "maxLoopAreaRelDiffDenseReference": 1.6323126865445952e-8,
+      "denseReferencePoints": 3
+     },
+     "damageStateRates": [
+      0.067826749,
+      0.024319139,
+      0.0058736634,
+      0.0017063148
+     ],
+     "damageStateProbs50y": [
+      0.96633638,
+      0.70357379,
+      0.25448734,
+      0.081777679
+     ],
+     "ealRatio": 0.0015286414
+    },
+    "URML-PC-RES1": {
+     "type": "URML",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.24,
+      "ayG": 0.2,
+      "duIn": 2.397,
+      "auG": 0.4
+     },
+     "degradationK": {
+      "short": 0.4,
+      "moderate": 0.2,
+      "long": 0
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.69552502,
+       "sa1G": 0.26160161,
+       "dIn": 1.0661545,
+       "aG": 0.32385489,
+       "beffPct": 15.589209,
+       "duration": "short",
+       "elasticStandardIn": 0.83289077,
+       "straightSegmentDIn": 1.0661358,
+       "ratioToElastic": 1.2801,
+       "straightSegmentRelDiff": 0.00001754
+      },
+      "rp250": {
+       "sasG": 1.0795829,
+       "sa1G": 0.41397389,
+       "dIn": 2.0224815,
+       "aG": 0.39373317,
+       "beffPct": 17.513434,
+       "duration": "short",
+       "elasticStandardIn": 1.2927998,
+       "straightSegmentDIn": 2.022523,
+       "ratioToElastic": 1.5644,
+       "straightSegmentRelDiff": 0.00002052
+      },
+      "rp475": {
+       "sasG": 1.411504,
+       "sa1G": 0.54908357,
+       "dIn": 4.0297139,
+       "aG": 0.4,
+       "beffPct": 14.32025,
+       "duration": "moderate",
+       "elasticStandardIn": 1.6902752,
+       "straightSegmentDIn": 4.0292719,
+       "ratioToElastic": 2.3841,
+       "straightSegmentRelDiff": 0.0001097
+      },
+      "rp975": {
+       "sasG": 1.8433578,
+       "sa1G": 0.72957535,
+       "dIn": 6.6883969,
+       "aG": 0.4,
+       "beffPct": 15.674646,
+       "duration": "moderate",
+       "elasticStandardIn": 2.2074198,
+       "straightSegmentDIn": 6.6874309,
+       "ratioToElastic": 3.03,
+       "straightSegmentRelDiff": 0.0001444
+      },
+      "rp1500": {
+       "sasG": 2.1326438,
+       "sa1G": 0.85317183,
+       "dIn": 17.836423,
+       "aG": 0.4,
+       "beffPct": 5,
+       "duration": "long",
+       "elasticStandardIn": 2.5538397,
+       "straightSegmentDIn": 17.836423,
+       "ratioToElastic": 6.9842,
+       "straightSegmentRelDiff": 0
+      },
+      "rp2475": {
+       "sasG": 2.4971554,
+       "sa1G": 1.0116231,
+       "dIn": 25.076807,
+       "aG": 0.4,
+       "beffPct": 5,
+       "duration": "long",
+       "elasticStandardIn": 2.990342,
+       "straightSegmentDIn": 25.076807,
+       "ratioToElastic": 8.3859,
+       "straightSegmentRelDiff": 0
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 2.2177956572141167e-15,
+      "maxLoopAreaRelDiff": 6.469984198467597e-9,
+      "maxLoopAreaAbsDiffPoints": 6.996818591176179e-8,
+      "loopPoints": 23,
+      "pointsOnDisplacementBranch": 33,
+      "worstLoopPoint": {
+       "dIn": 7.162351,
+       "aG": 0.4,
+       "returnPeriodYears": 1077.4178,
+       "ductility": 29.843129
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.10002491,
+      0.049825143,
+      0.017811054,
+      0.0061685348
+     ],
+     "damageStateProbs50y": [
+      0.99327044,
+      0.9171942,
+      0.58957115,
+      0.26539823
+     ],
+     "ealRatio": 0.0037929348
+    },
+    "C1M-HC-COM4": {
+     "type": "C1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "periodSec": 0.7518,
+     "capacity": {
+      "dyIn": 1.152,
+      "ayG": 0.208,
+      "duIn": 18.436,
+      "auG": 0.624
+     },
+     "degradationK": {
+      "short": 0.9,
+      "moderate": 0.6,
+      "long": 0.4
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.69552502,
+       "sa1G": 0.26160161,
+       "dIn": 1.5571405,
+       "aG": 0.22728098,
+       "beffPct": 15.037312,
+       "duration": "short",
+       "elasticStandardIn": 1.9274466,
+       "straightSegmentDIn": 1.5567804,
+       "ratioToElastic": 0.80788,
+       "straightSegmentRelDiff": 0.0002313
+      },
+      "rp250": {
+       "sasG": 1.0795829,
+       "sa1G": 0.41397389,
+       "dIn": 2.4500904,
+       "aG": 0.26816566,
+       "beffPct": 22.578023,
+       "duration": "short",
+       "elasticStandardIn": 3.0501057,
+       "straightSegmentDIn": 2.4494678,
+       "ratioToElastic": 0.80328,
+       "straightSegmentRelDiff": 0.0002541
+      },
+      "rp475": {
+       "sasG": 1.411504,
+       "sa1G": 0.54908357,
+       "dIn": 4.0644929,
+       "aG": 0.33640219,
+       "beffPct": 18.110205,
+       "duration": "moderate",
+       "elasticStandardIn": 4.0455763,
+       "straightSegmentDIn": 4.0643296,
+       "ratioToElastic": 1.0047,
+       "straightSegmentRelDiff": 0.00004018
+      },
+      "rp975": {
+       "sasG": 1.8433578,
+       "sa1G": 0.72957535,
+       "dIn": 5.9659106,
+       "aG": 0.40745875,
+       "beffPct": 17.937665,
+       "duration": "moderate",
+       "elasticStandardIn": 5.3754163,
+       "straightSegmentDIn": 5.966049,
+       "ratioToElastic": 1.1099,
+       "straightSegmentRelDiff": 0.0000232
+      },
+      "rp1500": {
+       "sasG": 2.1326438,
+       "sa1G": 0.85317183,
+       "dIn": 8.360566,
+       "aG": 0.48261408,
+       "beffPct": 13.564462,
+       "duration": "long",
+       "elasticStandardIn": 6.286059,
+       "straightSegmentDIn": 8.3607098,
+       "ratioToElastic": 1.33,
+       "straightSegmentRelDiff": 0.0000172
+      },
+      "rp2475": {
+       "sasG": 2.4971554,
+       "sa1G": 1.0116231,
+       "dIn": 10.472696,
+       "aG": 0.53554649,
+       "beffPct": 13.799456,
+       "duration": "long",
+       "elasticStandardIn": 7.4535074,
+       "straightSegmentDIn": 10.473154,
+       "ratioToElastic": 1.4051,
+       "straightSegmentRelDiff": 0.00004373
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 3.2759751081476265e-15,
+      "maxLoopAreaRelDiff": 1.9455033167300173e-7,
+      "maxLoopAreaAbsDiffPoints": 0.000004920594328439165,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 17,
+      "worstLoopPoint": {
+       "dIn": 1416.1989,
+       "aG": 0.624,
+       "returnPeriodYears": 155256110000,
+       "ductility": 1229.3393
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.022629941,
+      0.0069067758,
+      0.0010008615,
+      0.00022696505
+     ],
+     "damageStateProbs50y": [
+      0.67744997,
+      0.29201955,
+      0.048811549,
+      0.011284104
+     ],
+     "ealRatio": 0.00029297638
+    },
+    "S1M-HC-COM4": {
+     "type": "S1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "periodSec": 1.0775,
+     "capacity": {
+      "dyIn": 1.775,
+      "ayG": 0.156,
+      "duIn": 28.4,
+      "auG": 0.468
+     },
+     "degradationK": {
+      "short": 0.9,
+      "moderate": 0.6,
+      "long": 0.4
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.69552502,
+       "sa1G": 0.26160161,
+       "dIn": 2.2686004,
+       "aG": 0.16746563,
+       "beffPct": 13.531113,
+       "duration": "short",
+       "elasticStandardIn": 2.7626423,
+       "straightSegmentDIn": 2.268069,
+       "ratioToElastic": 0.82117,
+       "straightSegmentRelDiff": 0.0002342
+      },
+      "rp250": {
+       "sasG": 1.0795829,
+       "sa1G": 0.41397389,
+       "dIn": 3.4787601,
+       "aG": 0.19467058,
+       "beffPct": 21.727787,
+       "duration": "short",
+       "elasticStandardIn": 4.371769,
+       "straightSegmentDIn": 3.4778041,
+       "ratioToElastic": 0.79573,
+       "straightSegmentRelDiff": 0.0002748
+      },
+      "rp475": {
+       "sasG": 1.411504,
+       "sa1G": 0.54908357,
+       "dIn": 5.687791,
+       "aG": 0.24097703,
+       "beffPct": 18.050091,
+       "duration": "moderate",
+       "elasticStandardIn": 5.798594,
+       "straightSegmentDIn": 5.6874763,
+       "ratioToElastic": 0.98089,
+       "straightSegmentRelDiff": 0.00005533
+      },
+      "rp975": {
+       "sasG": 1.8433578,
+       "sa1G": 0.72957535,
+       "dIn": 8.3349824,
+       "aG": 0.29081345,
+       "beffPct": 18.008173,
+       "duration": "moderate",
+       "elasticStandardIn": 7.7046765,
+       "straightSegmentDIn": 8.3349992,
+       "ratioToElastic": 1.0818,
+       "straightSegmentRelDiff": 0.000002016
+      },
+      "rp1500": {
+       "sasG": 2.1326438,
+       "sa1G": 0.85317183,
+       "dIn": 11.697679,
+       "aG": 0.34520879,
+       "beffPct": 13.54812,
+       "duration": "long",
+       "elasticStandardIn": 9.0099163,
+       "straightSegmentDIn": 11.69786,
+       "ratioToElastic": 1.2983,
+       "straightSegmentRelDiff": 0.00001547
+      },
+      "rp2475": {
+       "sasG": 2.4971554,
+       "sa1G": 1.0116231,
+       "dIn": 14.668785,
+       "aG": 0.38493613,
+       "beffPct": 13.660016,
+       "duration": "long",
+       "elasticStandardIn": 10.68324,
+       "straightSegmentDIn": 14.669444,
+       "ratioToElastic": 1.3731,
+       "straightSegmentRelDiff": 0.00004493
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 2.8460014133489396e-15,
+      "maxLoopAreaRelDiff": 7.012134941742619e-8,
+      "maxLoopAreaAbsDiffPoints": 0.0000017464728827576437,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 22,
+      "worstLoopPoint": {
+       "dIn": 674.60055,
+       "aG": 0.468,
+       "returnPeriodYears": 523146600,
+       "ductility": 380.05665
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.02186713,
+      0.0066555355,
+      0.0013099609,
+      0.00025557888
+     ],
+     "damageStateProbs50y": [
+      0.66491012,
+      0.28306979,
+      0.063399122,
+      0.01269764
+     ],
+     "ealRatio": 0.00031270411
+    }
+   },
+   "hazard": {
+    "imGridGal": [
+     0.5,
+     60000,
+     200
+    ],
+    "sas475Gal": 1384.2126,
+    "sa1475Gal": 538.46704,
+    "sas2475Gal": 2448.8729,
+    "sa12475Gal": 992.06338,
+    "rateAt": {
+     "sas0.5g": 0.016828617,
+     "sas1g": 0.0041656243,
+     "sas2g": 0.00078063666,
+     "sas5g": 0.000023839159,
+     "sas10g": 6.3882356e-7,
+     "sas20g": 1.0368273e-8,
+     "sas61g": 1.3399967e-12
+    }
+   }
+  },
+  "sanfrancisco": {
+   "typologies": {
+    "W1-HC-RES1": {
+     "type": "W1",
+     "designLevel": "HC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.48,
+      "ayG": 0.4,
+      "duIn": 11.51,
+      "auG": 1.2
+     },
+     "degradationK": {
+      "short": 1,
+      "moderate": 0.8,
+      "long": 0.5
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.76425895,
+       "sa1G": 0.28768713,
+       "dIn": 0.68148243,
+       "aG": 0.42898231,
+       "beffPct": 19.495126,
+       "duration": "short",
+       "elasticStandardIn": 0.91519961,
+       "straightSegmentDIn": 0.6811052,
+       "ratioToElastic": 0.74463,
+       "straightSegmentRelDiff": 0.0005535
+      },
+      "rp250": {
+       "sasG": 1.1636411,
+       "sa1G": 0.45765123,
+       "dIn": 1.1430967,
+       "aG": 0.49340428,
+       "beffPct": 29.920052,
+       "duration": "short",
+       "elasticStandardIn": 1.3934595,
+       "straightSegmentDIn": 1.1416678,
+       "ratioToElastic": 0.82033,
+       "straightSegmentRelDiff": 0.00125
+      },
+      "rp475": {
+       "sasG": 1.4989927,
+       "sa1G": 0.602794,
+       "dIn": 2.0011904,
+       "aG": 0.60548567,
+       "beffPct": 26.751738,
+       "duration": "moderate",
+       "elasticStandardIn": 1.7950428,
+       "straightSegmentDIn": 2.0010827,
+       "ratioToElastic": 1.1148,
+       "straightSegmentRelDiff": 0.00005382
+      },
+      "rp975": {
+       "sasG": 1.9326826,
+       "sa1G": 0.7919876,
+       "dIn": 2.9836179,
+       "aG": 0.72199725,
+       "beffPct": 25.836241,
+       "duration": "moderate",
+       "elasticStandardIn": 2.3143862,
+       "straightSegmentDIn": 2.9836723,
+       "ratioToElastic": 1.2892,
+       "straightSegmentRelDiff": 0.00001823
+      },
+      "rp1500": {
+       "sasG": 2.2236535,
+       "sa1G": 0.91940133,
+       "dIn": 4.5166655,
+       "aG": 0.87836258,
+       "beffPct": 17.272708,
+       "duration": "long",
+       "elasticStandardIn": 2.6628237,
+       "straightSegmentDIn": 4.5170276,
+       "ratioToElastic": 1.6962,
+       "straightSegmentRelDiff": 0.00008017
+      },
+      "rp2475": {
+       "sasG": 2.5931947,
+       "sa1G": 1.0813656,
+       "dIn": 5.6635748,
+       "aG": 0.97512281,
+       "beffPct": 17.122335,
+       "duration": "long",
+       "elasticStandardIn": 3.105349,
+       "straightSegmentDIn": 5.6639341,
+       "ratioToElastic": 1.8238,
+       "straightSegmentRelDiff": 0.00006344
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 2.992362512775913e-15,
+      "maxLoopAreaRelDiff": 4.080764430249113e-7,
+      "maxLoopAreaAbsDiffPoints": 0.000012925444135447606,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 3,
+      "worstLoopPoint": {
+       "dIn": 1156.7393,
+       "aG": 1.2,
+       "returnPeriodYears": 66337952000,
+       "ductility": 2409.8735
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.039371748,
+      0.0077968812,
+      0.0011409942,
+      0.00032929959
+     ],
+     "damageStateProbs50y": [
+      0.86034601,
+      0.32283754,
+      0.055452883,
+      0.016330172
+     ],
+     "ealRatio": 0.0004829841
+    },
+    "W1-PC-RES1": {
+     "type": "W1",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.24,
+      "ayG": 0.2,
+      "duIn": 4.316,
+      "auG": 0.6
+     },
+     "degradationK": {
+      "short": 0.5,
+      "moderate": 0.3,
+      "long": 0.1
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.76425895,
+       "sa1G": 0.28768713,
+       "dIn": 1.125991,
+       "aG": 0.35502173,
+       "beffPct": 16.591075,
+       "duration": "short",
+       "elasticStandardIn": 0.91519961,
+       "straightSegmentDIn": 1.1259848,
+       "ratioToElastic": 1.2303,
+       "straightSegmentRelDiff": 0.000005506
+      },
+      "rp250": {
+       "sasG": 1.1636411,
+       "sa1G": 0.45765123,
+       "dIn": 2.1234273,
+       "aG": 0.48416946,
+       "beffPct": 16.215219,
+       "duration": "short",
+       "elasticStandardIn": 1.3934595,
+       "straightSegmentDIn": 2.1235908,
+       "ratioToElastic": 1.5239,
+       "straightSegmentRelDiff": 0.000077
+      },
+      "rp475": {
+       "sasG": 1.4989927,
+       "sa1G": 0.602794,
+       "dIn": 3.5519376,
+       "aG": 0.58577088,
+       "beffPct": 12.909067,
+       "duration": "moderate",
+       "elasticStandardIn": 1.7950428,
+       "straightSegmentDIn": 3.5518772,
+       "ratioToElastic": 1.9787,
+       "straightSegmentRelDiff": 0.000017
+      },
+      "rp975": {
+       "sasG": 1.9326826,
+       "sa1G": 0.7919876,
+       "dIn": 5.1904202,
+       "aG": 0.6,
+       "beffPct": 15.952356,
+       "duration": "moderate",
+       "elasticStandardIn": 2.3143862,
+       "straightSegmentDIn": 5.189139,
+       "ratioToElastic": 2.2427,
+       "straightSegmentRelDiff": 0.0002468
+      },
+      "rp1500": {
+       "sasG": 2.2236535,
+       "sa1G": 0.91940133,
+       "dIn": 9.527281,
+       "aG": 0.6,
+       "beffPct": 9.8857272,
+       "duration": "long",
+       "elasticStandardIn": 2.6628237,
+       "straightSegmentDIn": 9.5259122,
+       "ratioToElastic": 3.5779,
+       "straightSegmentRelDiff": 0.0001437
+      },
+      "rp2475": {
+       "sasG": 2.5931947,
+       "sa1G": 1.0813656,
+       "dIn": 12.879439,
+       "aG": 0.6,
+       "beffPct": 10.271702,
+       "duration": "long",
+       "elasticStandardIn": 3.105349,
+       "straightSegmentDIn": 12.878509,
+       "ratioToElastic": 4.1475,
+       "straightSegmentRelDiff": 0.00007221
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 2.323497433107545e-15,
+      "maxLoopAreaRelDiff": 0.000001413690497168507,
+      "maxLoopAreaAbsDiffPoints": 0.000008989010552795662,
+      "loopPoints": 23,
+      "pointsOnDisplacementBranch": 22,
+      "worstLoopPoint": {
+       "dIn": 1839.0681,
+       "aG": 0.6,
+       "returnPeriodYears": 66337952000,
+       "ductility": 7662.7837
+      },
+      "maxLoopAreaRelDiffDenseReference": 1.0417924354041202e-8,
+      "denseReferencePoints": 4
+     },
+     "damageStateRates": [
+      0.063371979,
+      0.024369088,
+      0.0064659056,
+      0.0019799952
+     ],
+     "damageStateProbs50y": [
+      0.95793751,
+      0.70431318,
+      0.27623989,
+      0.094257075
+     ],
+     "ealRatio": 0.0015949581
+    },
+    "URML-PC-RES1": {
+     "type": "URML",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.24,
+      "ayG": 0.2,
+      "duIn": 2.397,
+      "auG": 0.4
+     },
+     "degradationK": {
+      "short": 0.4,
+      "moderate": 0.2,
+      "long": 0
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.76425895,
+       "sa1G": 0.28768713,
+       "dIn": 1.2174817,
+       "aG": 0.34014407,
+       "beffPct": 15.776752,
+       "duration": "short",
+       "elasticStandardIn": 0.91519961,
+       "straightSegmentDIn": 1.2174727,
+       "ratioToElastic": 1.3303,
+       "straightSegmentRelDiff": 0.000007392
+      },
+      "rp250": {
+       "sasG": 1.1636411,
+       "sa1G": 0.45765123,
+       "dIn": 2.3239052,
+       "aG": 0.39934804,
+       "beffPct": 18.68985,
+       "duration": "short",
+       "elasticStandardIn": 1.3934595,
+       "straightSegmentDIn": 2.3239668,
+       "ratioToElastic": 1.6677,
+       "straightSegmentRelDiff": 0.00002651
+      },
+      "rp475": {
+       "sasG": 1.4989927,
+       "sa1G": 0.602794,
+       "dIn": 4.7423212,
+       "aG": 0.4,
+       "beffPct": 14.83322,
+       "duration": "moderate",
+       "elasticStandardIn": 1.7950428,
+       "straightSegmentDIn": 4.7419184,
+       "ratioToElastic": 2.6419,
+       "straightSegmentRelDiff": 0.00008494
+      },
+      "rp975": {
+       "sasG": 1.9326826,
+       "sa1G": 0.7919876,
+       "dIn": 7.7817117,
+       "aG": 0.4,
+       "beffPct": 15.964769,
+       "duration": "moderate",
+       "elasticStandardIn": 2.3143862,
+       "straightSegmentDIn": 7.7810482,
+       "ratioToElastic": 3.3623,
+       "straightSegmentRelDiff": 0.00008526
+      },
+      "rp1500": {
+       "sasG": 2.2236535,
+       "sa1G": 0.91940133,
+       "dIn": 20.713096,
+       "aG": 0.4,
+       "beffPct": 5,
+       "duration": "long",
+       "elasticStandardIn": 2.6628237,
+       "straightSegmentDIn": 20.713096,
+       "ratioToElastic": 7.7786,
+       "straightSegmentRelDiff": 0
+      },
+      "rp2475": {
+       "sasG": 2.5931947,
+       "sa1G": 1.0813656,
+       "dIn": 28.653643,
+       "aG": 0.4,
+       "beffPct": 5,
+       "duration": "long",
+       "elasticStandardIn": 3.105349,
+       "straightSegmentDIn": 28.653643,
+       "ratioToElastic": 9.2272,
+       "straightSegmentRelDiff": 0
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 1.9722577541691483e-15,
+      "maxLoopAreaRelDiff": 9.181515739011578e-9,
+      "maxLoopAreaAbsDiffPoints": 1.0028673180784153e-7,
+      "loopPoints": 23,
+      "pointsOnDisplacementBranch": 33,
+      "worstLoopPoint": {
+       "dIn": 7.5913773,
+       "aG": 0.4,
+       "returnPeriodYears": 939.13913,
+       "ductility": 31.630739
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.090763989,
+      0.047051203,
+      0.018025306,
+      0.0067079752
+     ],
+     "damageStateProbs50y": [
+      0.98930736,
+      0.90487468,
+      0.59394444,
+      0.2849471
+     ],
+     "ealRatio": 0.0037799534
+    },
+    "C1M-HC-COM4": {
+     "type": "C1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "periodSec": 0.7518,
+     "capacity": {
+      "dyIn": 1.152,
+      "ayG": 0.208,
+      "duIn": 18.436,
+      "auG": 0.624
+     },
+     "degradationK": {
+      "short": 0.9,
+      "moderate": 0.6,
+      "long": 0.4
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.76425895,
+       "sa1G": 0.28768713,
+       "dIn": 1.6876459,
+       "aG": 0.23340301,
+       "beffPct": 16.934846,
+       "duration": "short",
+       "elasticStandardIn": 2.1196413,
+       "straightSegmentDIn": 1.6869272,
+       "ratioToElastic": 0.79619,
+       "straightSegmentRelDiff": 0.0004259
+      },
+      "rp250": {
+       "sasG": 1.1636411,
+       "sa1G": 0.45765123,
+       "dIn": 2.7595434,
+       "aG": 0.28181917,
+       "beffPct": 23.49883,
+       "duration": "short",
+       "elasticStandardIn": 3.3719147,
+       "straightSegmentDIn": 2.758767,
+       "ratioToElastic": 0.81839,
+       "straightSegmentRelDiff": 0.0002814
+      },
+      "rp475": {
+       "sasG": 1.4989927,
+       "sa1G": 0.602794,
+       "dIn": 4.6078286,
+       "aG": 0.35773432,
+       "beffPct": 18.102742,
+       "duration": "moderate",
+       "elasticStandardIn": 4.4413077,
+       "straightSegmentDIn": 4.6077375,
+       "ratioToElastic": 1.0375,
+       "straightSegmentRelDiff": 0.00001977
+      },
+      "rp975": {
+       "sasG": 1.9326826,
+       "sa1G": 0.7919876,
+       "dIn": 6.6651339,
+       "aG": 0.43104895,
+       "beffPct": 17.865223,
+       "duration": "moderate",
+       "elasticStandardIn": 5.8352616,
+       "straightSegmentDIn": 6.6653418,
+       "ratioToElastic": 1.1422,
+       "straightSegmentRelDiff": 0.00003119
+      },
+      "rp1500": {
+       "sasG": 2.2236535,
+       "sa1G": 0.91940133,
+       "dIn": 9.2321241,
+       "aG": 0.50594731,
+       "beffPct": 13.629116,
+       "duration": "long",
+       "elasticStandardIn": 6.7740293,
+       "straightSegmentDIn": 9.2325148,
+       "ratioToElastic": 1.3629,
+       "straightSegmentRelDiff": 0.00004232
+      },
+      "rp2475": {
+       "sasG": 2.5931947,
+       "sa1G": 1.0813656,
+       "dIn": 11.430073,
+       "aG": 0.55551833,
+       "beffPct": 13.992316,
+       "duration": "long",
+       "elasticStandardIn": 7.9673609,
+       "straightSegmentDIn": 11.430372,
+       "ratioToElastic": 1.4346,
+       "straightSegmentRelDiff": 0.00002616
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 3.117407637705557e-15,
+      "maxLoopAreaRelDiff": 1.2307611889466612e-7,
+      "maxLoopAreaAbsDiffPoints": 0.000003095755022997082,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 16,
+      "worstLoopPoint": {
+       "dIn": 784.64037,
+       "aG": 0.624,
+       "returnPeriodYears": 1559436500,
+       "ductility": 681.11143
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.023312922,
+      0.0076860097,
+      0.0011929482,
+      0.0002713214
+     ],
+     "damageStateProbs50y": [
+      0.6882788,
+      0.31907321,
+      0.057903353,
+      0.013474466
+     ],
+     "ealRatio": 0.0003264457
+    },
+    "S1M-HC-COM4": {
+     "type": "S1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "periodSec": 1.0775,
+     "capacity": {
+      "dyIn": 1.775,
+      "ayG": 0.156,
+      "duIn": 28.4,
+      "auG": 0.468
+     },
+     "degradationK": {
+      "short": 0.9,
+      "moderate": 0.6,
+      "long": 0.4
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.76425895,
+       "sa1G": 0.28768713,
+       "dIn": 2.4446249,
+       "aG": 0.17150796,
+       "beffPct": 15.493151,
+       "duration": "short",
+       "elasticStandardIn": 3.0381183,
+       "straightSegmentDIn": 2.4435614,
+       "ratioToElastic": 0.80465,
+       "straightSegmentRelDiff": 0.000435
+      },
+      "rp250": {
+       "sasG": 1.1636411,
+       "sa1G": 0.45765123,
+       "dIn": 3.9003871,
+       "aG": 0.20384857,
+       "beffPct": 22.859857,
+       "duration": "short",
+       "elasticStandardIn": 4.8330233,
+       "straightSegmentDIn": 3.899169,
+       "ratioToElastic": 0.80703,
+       "straightSegmentRelDiff": 0.0003123
+      },
+      "rp475": {
+       "sasG": 1.4989927,
+       "sa1G": 0.602794,
+       "dIn": 6.4413201,
+       "aG": 0.25578951,
+       "beffPct": 18.114118,
+       "duration": "moderate",
+       "elasticStandardIn": 6.3658027,
+       "straightSegmentDIn": 6.4411131,
+       "ratioToElastic": 1.0119,
+       "straightSegmentRelDiff": 0.00003214
+      },
+      "rp975": {
+       "sasG": 1.9326826,
+       "sa1G": 0.7919876,
+       "dIn": 9.3144225,
+       "aG": 0.30767982,
+       "beffPct": 17.926433,
+       "duration": "moderate",
+       "elasticStandardIn": 8.3637807,
+       "straightSegmentDIn": 9.3146016,
+       "ratioToElastic": 1.1137,
+       "straightSegmentRelDiff": 0.00001923
+      },
+      "rp1500": {
+       "sasG": 2.2236535,
+       "sa1G": 0.91940133,
+       "dIn": 12.923169,
+       "aG": 0.36253036,
+       "beffPct": 13.567272,
+       "duration": "long",
+       "elasticStandardIn": 9.7093326,
+       "straightSegmentDIn": 12.923697,
+       "ratioToElastic": 1.331,
+       "straightSegmentRelDiff": 0.00004086
+      },
+      "rp2475": {
+       "sasG": 2.5931947,
+       "sa1G": 1.0813656,
+       "dIn": 16.016503,
+       "aG": 0.40043261,
+       "beffPct": 13.783513,
+       "duration": "long",
+       "elasticStandardIn": 11.419755,
+       "straightSegmentDIn": 16.016955,
+       "ratioToElastic": 1.4025,
+       "straightSegmentRelDiff": 0.00002822
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 3.0466224483617814e-15,
+      "maxLoopAreaRelDiff": 1.0656233139080739e-7,
+      "maxLoopAreaAbsDiffPoints": 0.000002673539164277372,
+      "loopPoints": 20,
+      "pointsOnDisplacementBranch": 20,
+      "worstLoopPoint": {
+       "dIn": 1002.2513,
+       "aG": 0.468,
+       "returnPeriodYears": 9636742700,
+       "ductility": 564.6486
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.022668671,
+      0.0074347311,
+      0.0015540091,
+      0.00030585218
+     ],
+     "damageStateProbs50y": [
+      0.678074,
+      0.31046413,
+      0.074758462,
+      0.015176271
+     ],
+     "ealRatio": 0.00035121616
+    }
+   },
+   "hazard": {
+    "imGridGal": [
+     0.5,
+     60000,
+     200
+    ],
+    "sas475Gal": 1470.0097,
+    "sa1475Gal": 591.13898,
+    "sas2475Gal": 2543.0553,
+    "sa12475Gal": 1060.4574,
+    "rateAt": {
+     "sas0.5g": 0.019807267,
+     "sas1g": 0.0049754815,
+     "sas2g": 0.00089248347,
+     "sas5g": 0.00002829082,
+     "sas10g": 8.9159905e-7,
+     "sas20g": 1.7840254e-8,
+     "sas61g": 3.301657e-12
+    }
+   }
+  },
+  "sandiego": {
+   "typologies": {
+    "W1-HC-RES1": {
+     "type": "W1",
+     "designLevel": "HC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.48,
+      "ayG": 0.4,
+      "duIn": 11.51,
+      "auG": 1.2
+     },
+     "degradationK": {
+      "short": 1,
+      "moderate": 0.8,
+      "long": 0.5
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.35866199,
+       "sa1G": 0.15155464,
+       "dIn": 0.42949751,
+       "aG": 0.35791459,
+       "beffPct": 5,
+       "duration": "short",
+       "elasticStandardIn": 0.42949751,
+       "straightSegmentDIn": 0.42949751,
+       "ratioToElastic": 1,
+       "straightSegmentRelDiff": 0
+      },
+      "rp250": {
+       "sasG": 0.64101656,
+       "sa1G": 0.25238789,
+       "dIn": 0.59563196,
+       "aG": 0.41669763,
+       "beffPct": 14.780385,
+       "duration": "short",
+       "elasticStandardIn": 0.76761693,
+       "straightSegmentDIn": 0.59536892,
+       "ratioToElastic": 0.77595,
+       "straightSegmentRelDiff": 0.0004416
+      },
+      "rp475": {
+       "sasG": 0.94992335,
+       "sa1G": 0.35559531,
+       "dIn": 0.99304031,
+       "aG": 0.47270888,
+       "beffPct": 23.504896,
+       "duration": "moderate",
+       "elasticStandardIn": 1.1375326,
+       "straightSegmentDIn": 0.99292711,
+       "ratioToElastic": 0.87298,
+       "straightSegmentRelDiff": 0.000114
+      },
+      "rp975": {
+       "sasG": 1.3869413,
+       "sa1G": 0.50912974,
+       "dIn": 1.5755385,
+       "aG": 0.55110317,
+       "beffPct": 26.610856,
+       "duration": "moderate",
+       "elasticStandardIn": 1.6608614,
+       "straightSegmentDIn": 1.5752456,
+       "ratioToElastic": 0.94863,
+       "straightSegmentRelDiff": 0.0001859
+      },
+      "rp1500": {
+       "sasG": 1.6835507,
+       "sa1G": 0.62053569,
+       "dIn": 2.5696428,
+       "aG": 0.67444598,
+       "beffPct": 18.299282,
+       "duration": "long",
+       "elasticStandardIn": 2.0160509,
+       "straightSegmentDIn": 2.5696353,
+       "ratioToElastic": 1.2746,
+       "straightSegmentRelDiff": 0.000002919
+      },
+      "rp2475": {
+       "sasG": 2.0567261,
+       "sa1G": 0.76755522,
+       "dIn": 3.4933385,
+       "aG": 0.77742777,
+       "beffPct": 17.708131,
+       "duration": "long",
+       "elasticStandardIn": 2.4629282,
+       "straightSegmentDIn": 3.493505,
+       "ratioToElastic": 1.4184,
+       "straightSegmentRelDiff": 0.00004766
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 1.6697176344915337e-15,
+      "maxLoopAreaRelDiff": 5.213316168278153e-7,
+      "maxLoopAreaAbsDiffPoints": 0.000016521270755021078,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 5,
+      "worstLoopPoint": {
+       "dIn": 1292.1688,
+       "aG": 1.2,
+       "returnPeriodYears": 115933060000,
+       "ductility": 2692.0184
+      },
+      "maxLoopAreaRelDiffDenseReference": 4.5108872831885255e-9,
+      "denseReferencePoints": 1
+     },
+     "damageStateRates": [
+      0.016336273,
+      0.002745834,
+      0.00044913462,
+      0.0001361882
+     ],
+     "damageStateProbs50y": [
+      0.55816273,
+      0.12828409,
+      0.022206456,
+      0.0067862786
+     ],
+     "ealRatio": 0.00018925905
+    },
+    "W1-PC-RES1": {
+     "type": "W1",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.24,
+      "ayG": 0.2,
+      "duIn": 4.316,
+      "auG": 0.6
+     },
+     "degradationK": {
+      "short": 0.5,
+      "moderate": 0.3,
+      "long": 0.1
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.35866199,
+       "sa1G": 0.15155464,
+       "dIn": 0.43496635,
+       "aG": 0.23739816,
+       "beffPct": 14.251073,
+       "duration": "short",
+       "elasticStandardIn": 0.42949751,
+       "straightSegmentDIn": 0.43456018,
+       "ratioToElastic": 1.0127,
+       "straightSegmentRelDiff": 0.0009338
+      },
+      "rp250": {
+       "sasG": 0.64101656,
+       "sa1G": 0.25238789,
+       "dIn": 0.94010566,
+       "aG": 0.32563186,
+       "beffPct": 16.709142,
+       "duration": "short",
+       "elasticStandardIn": 0.76761693,
+       "straightSegmentDIn": 0.94007548,
+       "ratioToElastic": 1.2247,
+       "straightSegmentRelDiff": 0.0000321
+      },
+      "rp475": {
+       "sasG": 0.94992335,
+       "sa1G": 0.35559531,
+       "dIn": 1.7466742,
+       "aG": 0.44104945,
+       "beffPct": 11.717333,
+       "duration": "moderate",
+       "elasticStandardIn": 1.1375326,
+       "straightSegmentDIn": 1.7466923,
+       "ratioToElastic": 1.5355,
+       "straightSegmentRelDiff": 0.00001036
+      },
+      "rp975": {
+       "sasG": 1.3869413,
+       "sa1G": 0.50912974,
+       "dIn": 2.8312012,
+       "aG": 0.54672667,
+       "beffPct": 12.093832,
+       "duration": "moderate",
+       "elasticStandardIn": 1.6608614,
+       "straightSegmentDIn": 2.8311963,
+       "ratioToElastic": 1.7047,
+       "straightSegmentRelDiff": 0.000001731
+      },
+      "rp1500": {
+       "sasG": 1.6835507,
+       "sa1G": 0.62053569,
+       "dIn": 4.7693615,
+       "aG": 0.6,
+       "beffPct": 8.4116987,
+       "duration": "long",
+       "elasticStandardIn": 2.0160509,
+       "straightSegmentDIn": 4.7687429,
+       "ratioToElastic": 2.3657,
+       "straightSegmentRelDiff": 0.0001297
+      },
+      "rp2475": {
+       "sasG": 2.0567261,
+       "sa1G": 0.76755522,
+       "dIn": 6.8779662,
+       "aG": 0.6,
+       "beffPct": 9.3161324,
+       "duration": "long",
+       "elasticStandardIn": 2.4629282,
+       "straightSegmentDIn": 6.8768487,
+       "ratioToElastic": 2.7926,
+       "straightSegmentRelDiff": 0.0001625
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 1.4802973661668755e-15,
+      "maxLoopAreaRelDiff": 0.0000015186219903575823,
+      "maxLoopAreaAbsDiffPoints": 0.000009657356176973053,
+      "loopPoints": 24,
+      "pointsOnDisplacementBranch": 23,
+      "worstLoopPoint": {
+       "dIn": 2037.8986,
+       "aG": 0.6,
+       "returnPeriodYears": 115933060000,
+       "ductility": 8491.2443
+      },
+      "maxLoopAreaRelDiffDenseReference": 1.6159576162046036e-8,
+      "denseReferencePoints": 2
+     },
+     "damageStateRates": [
+      0.033310967,
+      0.01032177,
+      0.0024085177,
+      0.00076528585
+     ],
+     "damageStateProbs50y": [
+      0.81091305,
+      0.40314942,
+      0.11345721,
+      0.037541463
+     ],
+     "ealRatio": 0.00066828579
+    },
+    "URML-PC-RES1": {
+     "type": "URML",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.24,
+      "ayG": 0.2,
+      "duIn": 2.397,
+      "auG": 0.4
+     },
+     "degradationK": {
+      "short": 0.4,
+      "moderate": 0.2,
+      "long": 0
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.35866199,
+       "sa1G": 0.15155464,
+       "dIn": 0.49115372,
+       "aG": 0.24391285,
+       "beffPct": 13.467204,
+       "duration": "short",
+       "elasticStandardIn": 0.42949751,
+       "straightSegmentDIn": 0.4906797,
+       "ratioToElastic": 1.1436,
+       "straightSegmentRelDiff": 0.0009651
+      },
+      "rp250": {
+       "sasG": 0.64101656,
+       "sa1G": 0.25238789,
+       "dIn": 1.0142047,
+       "aG": 0.31779649,
+       "beffPct": 15.524621,
+       "duration": "short",
+       "elasticStandardIn": 0.76761693,
+       "straightSegmentDIn": 1.0141811,
+       "ratioToElastic": 1.3212,
+       "straightSegmentRelDiff": 0.00002327
+      },
+      "rp475": {
+       "sasG": 0.94992335,
+       "sa1G": 0.35559531,
+       "dIn": 2.0103454,
+       "aG": 0.39346634,
+       "beffPct": 11.232881,
+       "duration": "moderate",
+       "elasticStandardIn": 1.1375326,
+       "straightSegmentDIn": 2.0102296,
+       "ratioToElastic": 1.7673,
+       "straightSegmentRelDiff": 0.0000576
+      },
+      "rp975": {
+       "sasG": 1.3869413,
+       "sa1G": 0.50912974,
+       "dIn": 3.5430299,
+       "aG": 0.4,
+       "beffPct": 13.848883,
+       "duration": "moderate",
+       "elasticStandardIn": 1.6608614,
+       "straightSegmentDIn": 3.5422367,
+       "ratioToElastic": 2.1332,
+       "straightSegmentRelDiff": 0.0002239
+      },
+      "rp1500": {
+       "sasG": 1.6835507,
+       "sa1G": 0.62053569,
+       "dIn": 9.435573,
+       "aG": 0.4,
+       "beffPct": 5,
+       "duration": "long",
+       "elasticStandardIn": 2.0160509,
+       "straightSegmentDIn": 9.435573,
+       "ratioToElastic": 4.6802,
+       "straightSegmentRelDiff": 0
+      },
+      "rp2475": {
+       "sasG": 2.0567261,
+       "sa1G": 0.76755522,
+       "dIn": 14.436237,
+       "aG": 0.4,
+       "beffPct": 5,
+       "duration": "long",
+       "elasticStandardIn": 2.4629282,
+       "straightSegmentDIn": 14.436237,
+       "ratioToElastic": 5.8614,
+       "straightSegmentRelDiff": 0
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 2.331580817588529e-15,
+      "maxLoopAreaRelDiff": 6.747935007316444e-9,
+      "maxLoopAreaAbsDiffPoints": 5.6896938716022305e-8,
+      "loopPoints": 24,
+      "pointsOnDisplacementBranch": 33,
+      "worstLoopPoint": {
+       "dIn": 0.26729855,
+       "aG": 0.20503028,
+       "returnPeriodYears": 48.846738,
+       "ductility": 1.113744
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.056292653,
+      0.024753647,
+      0.0077684305,
+      0.0026379456
+     ],
+     "damageStateProbs50y": [
+      0.94007327,
+      0.70994431,
+      0.32187356,
+      0.12356898
+     ],
+     "ealRatio": 0.001765901
+    },
+    "C1M-HC-COM4": {
+     "type": "C1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "periodSec": 0.7518,
+     "capacity": {
+      "dyIn": 1.152,
+      "ayG": 0.208,
+      "duIn": 18.436,
+      "auG": 0.624
+     },
+     "degradationK": {
+      "short": 0.9,
+      "moderate": 0.6,
+      "long": 0.4
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.35866199,
+       "sa1G": 0.15155464,
+       "dIn": 1.1166349,
+       "aG": 0.20161463,
+       "beffPct": 5,
+       "duration": "short",
+       "elasticStandardIn": 1.1166349,
+       "straightSegmentDIn": 1.1166349,
+       "ratioToElastic": 1,
+       "straightSegmentRelDiff": 0
+      },
+      "rp250": {
+       "sasG": 0.64101656,
+       "sa1G": 0.25238789,
+       "dIn": 1.5137056,
+       "aG": 0.22523721,
+       "beffPct": 14.293439,
+       "duration": "short",
+       "elasticStandardIn": 1.8595612,
+       "straightSegmentDIn": 1.5133066,
+       "ratioToElastic": 0.81401,
+       "straightSegmentRelDiff": 0.0002636
+      },
+      "rp475": {
+       "sasG": 0.94992335,
+       "sa1G": 0.35559531,
+       "dIn": 2.3382089,
+       "aG": 0.26315165,
+       "beffPct": 16.417258,
+       "duration": "moderate",
+       "elasticStandardIn": 2.6199799,
+       "straightSegmentDIn": 2.3380013,
+       "ratioToElastic": 0.89245,
+       "straightSegmentRelDiff": 0.00008879
+      },
+      "rp975": {
+       "sasG": 1.3869413,
+       "sa1G": 0.50912974,
+       "dIn": 3.6758393,
+       "aG": 0.32065121,
+       "beffPct": 18.044955,
+       "duration": "moderate",
+       "elasticStandardIn": 3.7512017,
+       "straightSegmentDIn": 3.6754737,
+       "ratioToElastic": 0.97991,
+       "straightSegmentRelDiff": 0.00009946
+      },
+      "rp1500": {
+       "sasG": 1.6835507,
+       "sa1G": 0.62053569,
+       "dIn": 5.4545085,
+       "aG": 0.38933865,
+       "beffPct": 13.669334,
+       "duration": "long",
+       "elasticStandardIn": 4.5720262,
+       "straightSegmentDIn": 5.4545174,
+       "ratioToElastic": 1.193,
+       "straightSegmentRelDiff": 0.000001632
+      },
+      "rp2475": {
+       "sasG": 2.0567261,
+       "sa1G": 0.76755522,
+       "dIn": 7.2600607,
+       "aG": 0.45004413,
+       "beffPct": 13.554376,
+       "duration": "long",
+       "elasticStandardIn": 5.6552469,
+       "straightSegmentDIn": 7.2602812,
+       "ratioToElastic": 1.2838,
+       "straightSegmentRelDiff": 0.00003037
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 4.1951490313894615e-15,
+      "maxLoopAreaRelDiff": 2.0243425108372596e-7,
+      "maxLoopAreaAbsDiffPoints": 0.0000051199425641357266,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 17,
+      "worstLoopPoint": {
+       "dIn": 1414.0561,
+       "aG": 0.624,
+       "returnPeriodYears": 115933060000,
+       "ductility": 1227.4793
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.010558543,
+      0.003015935,
+      0.00047033385,
+      0.0001118814
+     ],
+     "damageStateProbs50y": [
+      0.41017368,
+      0.13997752,
+      0.02324233,
+      0.0055784522
+     ],
+     "ealRatio": 0.00013442952
+    },
+    "S1M-HC-COM4": {
+     "type": "S1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "periodSec": 1.0775,
+     "capacity": {
+      "dyIn": 1.775,
+      "ayG": 0.156,
+      "duIn": 28.4,
+      "auG": 0.468
+     },
+     "degradationK": {
+      "short": 0.9,
+      "moderate": 0.6,
+      "long": 0.4
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.35866199,
+       "sa1G": 0.15155464,
+       "dIn": 1.600492,
+       "aG": 0.14066295,
+       "beffPct": 5,
+       "duration": "short",
+       "elasticStandardIn": 1.600492,
+       "straightSegmentDIn": 1.600492,
+       "ratioToElastic": 1,
+       "straightSegmentRelDiff": 0
+      },
+      "rp250": {
+       "sasG": 0.64101656,
+       "sa1G": 0.25238789,
+       "dIn": 2.2101842,
+       "aG": 0.16612084,
+       "beffPct": 12.775473,
+       "duration": "short",
+       "elasticStandardIn": 2.665341,
+       "straightSegmentDIn": 2.209595,
+       "ratioToElastic": 0.82923,
+       "straightSegmentRelDiff": 0.0002666
+      },
+      "rp475": {
+       "sasG": 0.94992335,
+       "sa1G": 0.35559531,
+       "dIn": 3.3140616,
+       "aG": 0.19103514,
+       "beffPct": 15.762026,
+       "duration": "moderate",
+       "elasticStandardIn": 3.7552623,
+       "straightSegmentDIn": 3.3137347,
+       "ratioToElastic": 0.88251,
+       "straightSegmentRelDiff": 0.00009864
+      },
+      "rp975": {
+       "sasG": 1.3869413,
+       "sa1G": 0.50912974,
+       "dIn": 5.1505404,
+       "aG": 0.23012056,
+       "beffPct": 17.9075,
+       "duration": "moderate",
+       "elasticStandardIn": 5.3766618,
+       "straightSegmentDIn": 5.1498771,
+       "ratioToElastic": 0.95794,
+       "straightSegmentRelDiff": 0.0001288
+      },
+      "rp1500": {
+       "sasG": 1.6835507,
+       "sa1G": 0.62053569,
+       "dIn": 7.6230123,
+       "aG": 0.27801361,
+       "beffPct": 13.711685,
+       "duration": "long",
+       "elasticStandardIn": 6.5531637,
+       "straightSegmentDIn": 7.6229683,
+       "ratioToElastic": 1.1633,
+       "straightSegmentRelDiff": 0.000005772
+      },
+      "rp2475": {
+       "sasG": 2.0567261,
+       "sa1G": 0.76755522,
+       "dIn": 10.15204,
+       "aG": 0.32143511,
+       "beffPct": 13.580315,
+       "duration": "long",
+       "elasticStandardIn": 8.1057626,
+       "straightSegmentDIn": 10.15229,
+       "ratioToElastic": 1.2524,
+       "straightSegmentRelDiff": 0.00002463
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 3.280809757813796e-15,
+      "maxLoopAreaRelDiff": 9.031213075387255e-8,
+      "maxLoopAreaAbsDiffPoints": 0.0000022601081859363603,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 21,
+      "worstLoopPoint": {
+       "dIn": 857.48485,
+       "aG": 0.468,
+       "returnPeriodYears": 2675370200,
+       "ductility": 483.09006
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.010035576,
+      0.0028849209,
+      0.00060525372,
+      0.00012628482
+     ],
+     "damageStateProbs50y": [
+      0.39454728,
+      0.13432527,
+      0.029809355,
+      0.006294348
+     ],
+     "ealRatio": 0.000142144
+    }
+   },
+   "hazard": {
+    "imGridGal": [
+     0.5,
+     60000,
+     200
+    ],
+    "sas475Gal": 931.55659,
+    "sa1475Gal": 348.71987,
+    "sas2475Gal": 2016.9593,
+    "sa12475Gal": 752.71454,
+    "rateAt": {
+     "sas0.5g": 0.0054856301,
+     "sas1g": 0.0017321986,
+     "sas2g": 0.00042158457,
+     "sas5g": 0.000017100404,
+     "sas10g": 5.5281323e-7,
+     "sas20g": 1.0703702e-8,
+     "sas61g": 1.8841853e-12
+    }
+   }
+  },
+  "sacramento": {
+   "typologies": {
+    "W1-HC-RES1": {
+     "type": "W1",
+     "designLevel": "HC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.48,
+      "ayG": 0.4,
+      "duIn": 11.51,
+      "auG": 1.2
+     },
+     "degradationK": {
+      "short": 1,
+      "moderate": 0.8,
+      "long": 0.5
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.25960021,
+       "sa1G": 0.11374659,
+       "dIn": 0.31087109,
+       "aG": 0.25905924,
+       "beffPct": 5,
+       "duration": "short",
+       "elasticStandardIn": 0.31087109,
+       "straightSegmentDIn": 0.31087109,
+       "ratioToElastic": 1,
+       "straightSegmentRelDiff": 0
+      },
+      "rp250": {
+       "sasG": 0.37768869,
+       "sa1G": 0.16551756,
+       "dIn": 0.45228197,
+       "aG": 0.37690164,
+       "beffPct": 5,
+       "duration": "short",
+       "elasticStandardIn": 0.45228197,
+       "straightSegmentDIn": 0.45228197,
+       "ratioToElastic": 1,
+       "straightSegmentRelDiff": 0
+      },
+      "rp475": {
+       "sasG": 0.47887765,
+       "sa1G": 0.20922052,
+       "dIn": 0.51778019,
+       "aG": 0.40547733,
+       "beffPct": 8.0034154,
+       "duration": "moderate",
+       "elasticStandardIn": 0.57345568,
+       "straightSegmentDIn": 0.51756076,
+       "ratioToElastic": 0.90291,
+       "straightSegmentRelDiff": 0.0004238
+      },
+      "rp975": {
+       "sasG": 0.61377796,
+       "sa1G": 0.26640455,
+       "dIn": 0.6069616,
+       "aG": 0.41832494,
+       "beffPct": 13.399003,
+       "duration": "moderate",
+       "elasticStandardIn": 0.73499872,
+       "straightSegmentDIn": 0.606669,
+       "ratioToElastic": 0.8258,
+       "straightSegmentRelDiff": 0.0004821
+      },
+      "rp1500": {
+       "sasG": 0.7071123,
+       "sa1G": 0.30527178,
+       "dIn": 0.85455452,
+       "aG": 0.45344677,
+       "beffPct": 15.199406,
+       "duration": "long",
+       "elasticStandardIn": 0.84676654,
+       "straightSegmentDIn": 0.85417387,
+       "ratioToElastic": 1.0092,
+       "straightSegmentRelDiff": 0.0004454
+      },
+      "rp2475": {
+       "sasG": 0.82885395,
+       "sa1G": 0.35518427,
+       "dIn": 1.1491084,
+       "aG": 0.49421614,
+       "beffPct": 17.489103,
+       "duration": "long",
+       "elasticStandardIn": 0.99255209,
+       "straightSegmentDIn": 1.148248,
+       "ratioToElastic": 1.1577,
+       "straightSegmentRelDiff": 0.0007488
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 1.8798354924159964e-15,
+      "maxLoopAreaRelDiff": 1.8168482108595956e-7,
+      "maxLoopAreaAbsDiffPoints": 0.0000057519724414589746,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 3,
+      "worstLoopPoint": {
+       "dIn": 1055.774,
+       "aG": 1.2,
+       "returnPeriodYears": 21126389000000,
+       "ductility": 2199.5292
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.01116199,
+      0.0011898472,
+      0.000082274219,
+      0.000016542396
+     ],
+     "damageStateProbs50y": [
+      0.42770432,
+      0.05775727,
+      0.0041052612,
+      0.00082677784
+     ],
+     "ealRatio": 0.000086896438
+    },
+    "W1-PC-RES1": {
+     "type": "W1",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.24,
+      "ayG": 0.2,
+      "duIn": 4.316,
+      "auG": 0.6
+     },
+     "degradationK": {
+      "short": 0.5,
+      "moderate": 0.3,
+      "long": 0.1
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.25960021,
+       "sa1G": 0.11374659,
+       "dIn": 0.29041102,
+       "aG": 0.20983617,
+       "beffPct": 9.0291839,
+       "duration": "short",
+       "elasticStandardIn": 0.31087109,
+       "straightSegmentDIn": 0.29036667,
+       "ratioToElastic": 0.93418,
+       "straightSegmentRelDiff": 0.0001527
+      },
+      "rp250": {
+       "sasG": 0.37768869,
+       "sa1G": 0.16551756,
+       "dIn": 0.47347072,
+       "aG": 0.24456713,
+       "beffPct": 14.904613,
+       "duration": "short",
+       "elasticStandardIn": 0.45228197,
+       "straightSegmentDIn": 0.47304017,
+       "ratioToElastic": 1.0468,
+       "straightSegmentRelDiff": 0.0009093
+      },
+      "rp475": {
+       "sasG": 0.47887765,
+       "sa1G": 0.20922052,
+       "dIn": 0.84588603,
+       "aG": 0.3101121,
+       "beffPct": 12.026791,
+       "duration": "moderate",
+       "elasticStandardIn": 0.57345568,
+       "straightSegmentDIn": 0.8458575,
+       "ratioToElastic": 1.4751,
+       "straightSegmentRelDiff": 0.00003373
+      },
+      "rp975": {
+       "sasG": 0.61377796,
+       "sa1G": 0.26640455,
+       "dIn": 1.1779566,
+       "aG": 0.36292803,
+       "beffPct": 11.929253,
+       "duration": "moderate",
+       "elasticStandardIn": 0.73499872,
+       "straightSegmentDIn": 1.1779666,
+       "ratioToElastic": 1.6027,
+       "straightSegmentRelDiff": 0.000008489
+      },
+      "rp1500": {
+       "sasG": 0.7071123,
+       "sa1G": 0.30527178,
+       "dIn": 1.7202793,
+       "aG": 0.43776879,
+       "beffPct": 7.2405294,
+       "duration": "long",
+       "elasticStandardIn": 0.84676654,
+       "straightSegmentDIn": 1.7202729,
+       "ratioToElastic": 2.0316,
+       "straightSegmentRelDiff": 0.00000372
+      },
+      "rp2475": {
+       "sasG": 0.82885395,
+       "sa1G": 0.35518427,
+       "dIn": 2.1109976,
+       "aG": 0.48289974,
+       "beffPct": 7.2415393,
+       "duration": "long",
+       "elasticStandardIn": 0.99255209,
+       "straightSegmentDIn": 2.1109485,
+       "ratioToElastic": 2.1268,
+       "straightSegmentRelDiff": 0.00002326
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 1.3216473212865885e-15,
+      "maxLoopAreaRelDiff": 0.0000011536420535310564,
+      "maxLoopAreaAbsDiffPoints": 0.000007335067143010576,
+      "loopPoints": 24,
+      "pointsOnDisplacementBranch": 21,
+      "worstLoopPoint": {
+       "dIn": 1756.6385,
+       "aG": 0.6,
+       "returnPeriodYears": 21126389000000,
+       "ductility": 7319.3269
+      },
+      "maxLoopAreaRelDiffDenseReference": 1.2634682032455894e-8,
+      "denseReferencePoints": 4
+     },
+     "damageStateRates": [
+      0.024999873,
+      0.0066728824,
+      0.0010681759,
+      0.00020611091
+     ],
+     "damageStateProbs50y": [
+      0.71349338,
+      0.28369134,
+      0.052007603,
+      0.010252625
+     ],
+     "ealRatio": 0.00036963476
+    },
+    "URML-PC-RES1": {
+     "type": "URML",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.24,
+      "ayG": 0.2,
+      "duIn": 2.397,
+      "auG": 0.4
+     },
+     "degradationK": {
+      "short": 0.4,
+      "moderate": 0.2,
+      "long": 0
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.25960021,
+       "sa1G": 0.11374659,
+       "dIn": 0.30214278,
+       "aG": 0.21136195,
+       "beffPct": 8.8653548,
+       "duration": "short",
+       "elasticStandardIn": 0.31087109,
+       "straightSegmentDIn": 0.30208674,
+       "ratioToElastic": 0.97192,
+       "straightSegmentRelDiff": 0.0001855
+      },
+      "rp250": {
+       "sasG": 0.37768869,
+       "sa1G": 0.16551756,
+       "dIn": 0.54279831,
+       "aG": 0.25226354,
+       "beffPct": 13.987754,
+       "duration": "short",
+       "elasticStandardIn": 0.45228197,
+       "straightSegmentDIn": 0.54232155,
+       "ratioToElastic": 1.2001,
+       "straightSegmentRelDiff": 0.0008783
+      },
+      "rp475": {
+       "sasG": 0.47887765,
+       "sa1G": 0.20922052,
+       "dIn": 0.94018007,
+       "aG": 0.30876645,
+       "beffPct": 10.212075,
+       "duration": "moderate",
+       "elasticStandardIn": 0.57345568,
+       "straightSegmentDIn": 0.94014948,
+       "ratioToElastic": 1.6395,
+       "straightSegmentRelDiff": 0.00003254
+      },
+      "rp975": {
+       "sasG": 0.61377796,
+       "sa1G": 0.26640455,
+       "dIn": 1.3237528,
+       "aG": 0.3504384,
+       "beffPct": 10.459235,
+       "duration": "moderate",
+       "elasticStandardIn": 0.73499872,
+       "straightSegmentDIn": 1.3237112,
+       "ratioToElastic": 1.801,
+       "straightSegmentRelDiff": 0.00003143
+      },
+      "rp1500": {
+       "sasG": 0.7071123,
+       "sa1G": 0.30527178,
+       "dIn": 2.2875809,
+       "aG": 0.39929292,
+       "beffPct": 5,
+       "duration": "long",
+       "elasticStandardIn": 0.84676654,
+       "straightSegmentDIn": 2.2865356,
+       "ratioToElastic": 2.7015,
+       "straightSegmentRelDiff": 0.0004569
+      },
+      "rp2475": {
+       "sasG": 0.82885395,
+       "sa1G": 0.35518427,
+       "dIn": 3.0913074,
+       "aG": 0.4,
+       "beffPct": 5,
+       "duration": "long",
+       "elasticStandardIn": 0.99255209,
+       "straightSegmentDIn": 3.0913074,
+       "ratioToElastic": 3.1145,
+       "straightSegmentRelDiff": 0
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 1.1234705162363352e-15,
+      "maxLoopAreaRelDiff": 6.747934557840366e-9,
+      "maxLoopAreaAbsDiffPoints": 2.1958106444230907e-8,
+      "loopPoints": 24,
+      "pointsOnDisplacementBranch": 31,
+      "worstLoopPoint": {
+       "dIn": 0.26729855,
+       "aG": 0.20503028,
+       "returnPeriodYears": 76.443103,
+       "ductility": 1.113744
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.043955662,
+      0.018258678,
+      0.004909735,
+      0.0012649321
+     ],
+     "damageStateProbs50y": [
+      0.88895093,
+      0.598655,
+      0.21767635,
+      0.061288047
+     ],
+     "ealRatio": 0.0011579467
+    },
+    "C1M-HC-COM4": {
+     "type": "C1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "periodSec": 0.7518,
+     "capacity": {
+      "dyIn": 1.152,
+      "ayG": 0.208,
+      "duIn": 18.436,
+      "auG": 0.624
+     },
+     "degradationK": {
+      "short": 0.9,
+      "moderate": 0.6,
+      "long": 0.4
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.25960021,
+       "sa1G": 0.11374659,
+       "dIn": 0.83807007,
+       "aG": 0.15131821,
+       "beffPct": 5,
+       "duration": "short",
+       "elasticStandardIn": 0.83807007,
+       "straightSegmentDIn": 0.83807007,
+       "ratioToElastic": 1,
+       "straightSegmentRelDiff": 0
+      },
+      "rp250": {
+       "sasG": 0.37768869,
+       "sa1G": 0.16551756,
+       "dIn": 1.1783249,
+       "aG": 0.20926896,
+       "beffPct": 5.9089648,
+       "duration": "short",
+       "elasticStandardIn": 1.2195119,
+       "straightSegmentDIn": 1.1779164,
+       "ratioToElastic": 0.96623,
+       "straightSegmentRelDiff": 0.0003467
+      },
+      "rp475": {
+       "sasG": 0.47887765,
+       "sa1G": 0.20922052,
+       "dIn": 1.3853246,
+       "aG": 0.21916572,
+       "beffPct": 9.4699635,
+       "duration": "moderate",
+       "elasticStandardIn": 1.5415095,
+       "straightSegmentDIn": 1.3848014,
+       "ratioToElastic": 0.89868,
+       "straightSegmentRelDiff": 0.0003777
+      },
+      "rp975": {
+       "sasG": 0.61377796,
+       "sa1G": 0.26640455,
+       "dIn": 1.7111523,
+       "aG": 0.23449477,
+       "beffPct": 13.161436,
+       "duration": "moderate",
+       "elasticStandardIn": 1.9628341,
+       "straightSegmentDIn": 1.710683,
+       "ratioToElastic": 0.87178,
+       "straightSegmentRelDiff": 0.0002743
+      },
+      "rp1500": {
+       "sasG": 0.7071123,
+       "sa1G": 0.30527178,
+       "dIn": 2.1654586,
+       "aG": 0.25536458,
+       "beffPct": 12.214336,
+       "duration": "long",
+       "elasticStandardIn": 2.2492028,
+       "straightSegmentDIn": 2.1652928,
+       "ratioToElastic": 0.96277,
+       "straightSegmentRelDiff": 0.00007657
+      },
+      "rp2475": {
+       "sasG": 0.82885395,
+       "sa1G": 0.35518427,
+       "dIn": 2.6073466,
+       "aG": 0.27512501,
+       "beffPct": 13.048351,
+       "duration": "long",
+       "elasticStandardIn": 2.6169514,
+       "straightSegmentDIn": 2.6070933,
+       "ratioToElastic": 0.99633,
+       "straightSegmentRelDiff": 0.00009715
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 3.4355312534570944e-15,
+      "maxLoopAreaRelDiff": 1.0400495920180308e-7,
+      "maxLoopAreaAbsDiffPoints": 0.000002621784176426445,
+      "loopPoints": 22,
+      "pointsOnDisplacementBranch": 15,
+      "worstLoopPoint": {
+       "dIn": 953.1343,
+       "aG": 0.624,
+       "returnPeriodYears": 2812878700000,
+       "ductility": 827.37353
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.0067788813,
+      0.0013480988,
+      0.000074948584,
+      0.000010080532
+     ],
+     "damageStateProbs50y": [
+      0.2874777,
+      0.065183421,
+      0.0037404164,
+      0.0005038996
+     ],
+     "ealRatio": 0.00005407578
+    },
+    "S1M-HC-COM4": {
+     "type": "S1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "periodSec": 1.0775,
+     "capacity": {
+      "dyIn": 1.775,
+      "ayG": 0.156,
+      "duIn": 28.4,
+      "auG": 0.468
+     },
+     "degradationK": {
+      "short": 0.9,
+      "moderate": 0.6,
+      "long": 0.4
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.25960021,
+       "sa1G": 0.11374659,
+       "dIn": 1.2012202,
+       "aG": 0.10557203,
+       "beffPct": 5,
+       "duration": "short",
+       "elasticStandardIn": 1.2012202,
+       "straightSegmentDIn": 1.2012202,
+       "ratioToElastic": 1,
+       "straightSegmentRelDiff": 0
+      },
+      "rp250": {
+       "sasG": 0.37768869,
+       "sa1G": 0.16551756,
+       "dIn": 1.7395764,
+       "aG": 0.15256487,
+       "beffPct": 5.118393,
+       "duration": "short",
+       "elasticStandardIn": 1.7479473,
+       "straightSegmentDIn": 1.7479473,
+       "ratioToElastic": 0.99521,
+       "straightSegmentRelDiff": 0.004812
+      },
+      "rp475": {
+       "sasG": 0.47887765,
+       "sa1G": 0.20922052,
+       "dIn": 2.0240433,
+       "aG": 0.16181552,
+       "beffPct": 8.3084721,
+       "duration": "moderate",
+       "elasticStandardIn": 2.2094721,
+       "straightSegmentDIn": 2.0232607,
+       "ratioToElastic": 0.91608,
+       "straightSegmentRelDiff": 0.0003867
+      },
+      "rp975": {
+       "sasG": 0.61377796,
+       "sa1G": 0.26640455,
+       "dIn": 2.4621112,
+       "aG": 0.17190493,
+       "beffPct": 12.116869,
+       "duration": "moderate",
+       "elasticStandardIn": 2.8133638,
+       "straightSegmentDIn": 2.4614017,
+       "ratioToElastic": 0.87515,
+       "straightSegmentRelDiff": 0.0002882
+      },
+      "rp1500": {
+       "sasG": 0.7071123,
+       "sa1G": 0.30527178,
+       "dIn": 3.0661191,
+       "aG": 0.18553267,
+       "beffPct": 11.68081,
+       "duration": "long",
+       "elasticStandardIn": 3.223821,
+       "straightSegmentDIn": 3.0658528,
+       "ratioToElastic": 0.95108,
+       "straightSegmentRelDiff": 0.00008685
+      },
+      "rp2475": {
+       "sasG": 0.82885395,
+       "sa1G": 0.35518427,
+       "dIn": 3.6717567,
+       "aG": 0.19888321,
+       "beffPct": 12.694965,
+       "duration": "long",
+       "elasticStandardIn": 3.7509215,
+       "straightSegmentDIn": 3.6713374,
+       "ratioToElastic": 0.97889,
+       "straightSegmentRelDiff": 0.0001142
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 2.8289127963466723e-15,
+      "maxLoopAreaRelDiff": 8.131560106978295e-8,
+      "maxLoopAreaAbsDiffPoints": 0.000002029680160831049,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 19,
+      "worstLoopPoint": {
+       "dIn": 746.96172,
+       "aG": 0.468,
+       "returnPeriodYears": 414222150000,
+       "ductility": 420.8235
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.0062812634,
+      0.0012469313,
+      0.00011424891,
+      0.000010325375
+     ],
+     "damageStateProbs50y": [
+      0.26952712,
+      0.060442787,
+      0.0056961605,
+      0.00051613552
+     ],
+     "ealRatio": 0.000053617425
+    }
+   },
+   "hazard": {
+    "imGridGal": [
+     0.5,
+     60000,
+     200
+    ],
+    "sas475Gal": 469.61855,
+    "sa1475Gal": 205.17524,
+    "sas2475Gal": 812.82806,
+    "sa12475Gal": 348.31678,
+    "rateAt": {
+     "sas0.5g": 0.0016324158,
+     "sas1g": 0.00017949289,
+     "sas2g": 0.000017292821,
+     "sas5g": 2.7806585e-7,
+     "sas10g": 5.7792239e-9,
+     "sas20g": 8.2873301e-11,
+     "sas61g": 9.7564243e-15
+    }
+   }
+  },
+  "fresno": {
+   "typologies": {
+    "W1-HC-RES1": {
+     "type": "W1",
+     "designLevel": "HC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.48,
+      "ayG": 0.4,
+      "duIn": 11.51,
+      "auG": 1.2
+     },
+     "degradationK": {
+      "short": 1,
+      "moderate": 0.8,
+      "long": 0.5
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.25297436,
+       "sa1G": 0.11593991,
+       "dIn": 0.30293664,
+       "aG": 0.2524472,
+       "beffPct": 5,
+       "duration": "short",
+       "elasticStandardIn": 0.30293664,
+       "straightSegmentDIn": 0.30293664,
+       "ratioToElastic": 1,
+       "straightSegmentRelDiff": 0
+      },
+      "rp250": {
+       "sasG": 0.37724205,
+       "sa1G": 0.17063945,
+       "dIn": 0.45174712,
+       "aG": 0.37645593,
+       "beffPct": 5,
+       "duration": "short",
+       "elasticStandardIn": 0.45174712,
+       "straightSegmentDIn": 0.45174712,
+       "ratioToElastic": 1,
+       "straightSegmentRelDiff": 0
+      },
+      "rp475": {
+       "sasG": 0.48848905,
+       "sa1G": 0.21795208,
+       "dIn": 0.52302308,
+       "aG": 0.40623265,
+       "beffPct": 8.3925792,
+       "duration": "moderate",
+       "elasticStandardIn": 0.58496533,
+       "straightSegmentDIn": 0.52288519,
+       "ratioToElastic": 0.89411,
+       "straightSegmentRelDiff": 0.0002636
+      },
+      "rp975": {
+       "sasG": 0.64139903,
+       "sa1G": 0.28095438,
+       "dIn": 0.62931983,
+       "aG": 0.421534,
+       "beffPct": 14.455234,
+       "duration": "moderate",
+       "elasticStandardIn": 0.76807493,
+       "straightSegmentDIn": 0.62893965,
+       "ratioToElastic": 0.81935,
+       "straightSegmentRelDiff": 0.0006041
+      },
+      "rp1500": {
+       "sasG": 0.74940516,
+       "sa1G": 0.32430529,
+       "dIn": 0.94428693,
+       "aG": 0.46597338,
+       "beffPct": 16.151371,
+       "duration": "long",
+       "elasticStandardIn": 0.8974122,
+       "straightSegmentDIn": 0.94389777,
+       "ratioToElastic": 1.0522,
+       "straightSegmentRelDiff": 0.0004121
+      },
+      "rp2475": {
+       "sasG": 0.89208981,
+       "sa1G": 0.38052182,
+       "dIn": 1.2860994,
+       "aG": 0.51267247,
+       "beffPct": 18.009486,
+       "duration": "long",
+       "elasticStandardIn": 1.068277,
+       "straightSegmentDIn": 1.2860558,
+       "ratioToElastic": 1.2039,
+       "straightSegmentRelDiff": 0.0000339
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 1.7657699288963796e-15,
+      "maxLoopAreaRelDiff": 2.178838619638562e-7,
+      "maxLoopAreaAbsDiffPoints": 0.000006874768541109688,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 3,
+      "worstLoopPoint": {
+       "dIn": 651.62965,
+       "aG": 1.2,
+       "returnPeriodYears": 1325659900000,
+       "ductility": 1357.5618
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.011419181,
+      0.001211271,
+      0.000097117263,
+      0.000020842983
+     ],
+     "damageStateProbs50y": [
+      0.43501666,
+      0.058766046,
+      0.0048440925,
+      0.0010416063
+     ],
+     "ealRatio": 0.000090466432
+    },
+    "W1-PC-RES1": {
+     "type": "W1",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.24,
+      "ayG": 0.2,
+      "duIn": 4.316,
+      "auG": 0.6
+     },
+     "degradationK": {
+      "short": 0.5,
+      "moderate": 0.3,
+      "long": 0.1
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.25297436,
+       "sa1G": 0.11593991,
+       "dIn": 0.28376911,
+       "aG": 0.20855616,
+       "beffPct": 8.5825153,
+       "duration": "short",
+       "elasticStandardIn": 0.30293664,
+       "straightSegmentDIn": 0.28357663,
+       "ratioToElastic": 0.93673,
+       "straightSegmentRelDiff": 0.0006783
+      },
+      "rp250": {
+       "sasG": 0.37724205,
+       "sa1G": 0.17063945,
+       "dIn": 0.47251605,
+       "aG": 0.24438972,
+       "beffPct": 14.890871,
+       "duration": "short",
+       "elasticStandardIn": 0.45174712,
+       "straightSegmentDIn": 0.47209169,
+       "ratioToElastic": 1.046,
+       "straightSegmentRelDiff": 0.0008981
+      },
+      "rp475": {
+       "sasG": 0.48848905,
+       "sa1G": 0.21795208,
+       "dIn": 0.89450931,
+       "aG": 0.3181654,
+       "beffPct": 12.031422,
+       "duration": "moderate",
+       "elasticStandardIn": 0.58496533,
+       "straightSegmentDIn": 0.89449568,
+       "ratioToElastic": 1.5292,
+       "straightSegmentRelDiff": 0.00001524
+      },
+      "rp975": {
+       "sasG": 0.64139903,
+       "sa1G": 0.28095438,
+       "dIn": 1.266981,
+       "aG": 0.3761845,
+       "beffPct": 11.884552,
+       "duration": "moderate",
+       "elasticStandardIn": 0.76807493,
+       "straightSegmentDIn": 1.2670003,
+       "ratioToElastic": 1.6496,
+       "straightSegmentRelDiff": 0.00001523
+      },
+      "rp1500": {
+       "sasG": 0.74940516,
+       "sa1G": 0.32430529,
+       "dIn": 1.8665293,
+       "aG": 0.45553064,
+       "beffPct": 7.2352326,
+       "duration": "long",
+       "elasticStandardIn": 0.8974122,
+       "straightSegmentDIn": 1.8665167,
+       "ratioToElastic": 2.0799,
+       "straightSegmentRelDiff": 0.00000675
+      },
+      "rp2475": {
+       "sasG": 0.89208981,
+       "sa1G": 0.38052182,
+       "dIn": 2.3185353,
+       "aG": 0.50391715,
+       "beffPct": 7.2605543,
+       "duration": "long",
+       "elasticStandardIn": 1.068277,
+       "straightSegmentDIn": 2.3185034,
+       "ratioToElastic": 2.1704,
+       "straightSegmentRelDiff": 0.00001376
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 1.5450715655248006e-15,
+      "maxLoopAreaRelDiff": 0.0000011848857416982926,
+      "maxLoopAreaAbsDiffPoints": 0.00000753376179662979,
+      "loopPoints": 24,
+      "pointsOnDisplacementBranch": 21,
+      "worstLoopPoint": {
+       "dIn": 1764.3618,
+       "aG": 0.6,
+       "returnPeriodYears": 9906115000000,
+       "ductility": 7351.5073
+      },
+      "maxLoopAreaRelDiffDenseReference": 1.0055116576872845e-8,
+      "denseReferencePoints": 4
+     },
+     "damageStateRates": [
+      0.02808908,
+      0.0070074891,
+      0.0011090518,
+      0.0002296633
+     ],
+     "damageStateProbs50y": [
+      0.75449894,
+      0.29557574,
+      0.053943124,
+      0.011417485
+     ],
+     "ealRatio": 0.00039770168
+    },
+    "URML-PC-RES1": {
+     "type": "URML",
+     "designLevel": "PC",
+     "occupancy": "RES1",
+     "periodSec": 0.3499,
+     "capacity": {
+      "dyIn": 0.24,
+      "ayG": 0.2,
+      "duIn": 2.397,
+      "auG": 0.4
+     },
+     "degradationK": {
+      "short": 0.4,
+      "moderate": 0.2,
+      "long": 0
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.25297436,
+       "sa1G": 0.11593991,
+       "dIn": 0.29380099,
+       "aG": 0.20986764,
+       "beffPct": 8.445379,
+       "duration": "short",
+       "elasticStandardIn": 0.30293664,
+       "straightSegmentDIn": 0.29355787,
+       "ratioToElastic": 0.96984,
+       "straightSegmentRelDiff": 0.0008275
+      },
+      "rp250": {
+       "sasG": 0.37724205,
+       "sa1G": 0.17063945,
+       "dIn": 0.54151589,
+       "aG": 0.25205837,
+       "beffPct": 13.977006,
+       "duration": "short",
+       "elasticStandardIn": 0.45174712,
+       "straightSegmentDIn": 0.54104591,
+       "ratioToElastic": 1.1987,
+       "straightSegmentRelDiff": 0.0008679
+      },
+      "rp475": {
+       "sasG": 0.48848905,
+       "sa1G": 0.21795208,
+       "dIn": 0.99590506,
+       "aG": 0.31561102,
+       "beffPct": 10.250452,
+       "duration": "moderate",
+       "elasticStandardIn": 0.58496533,
+       "straightSegmentDIn": 0.99588761,
+       "ratioToElastic": 1.7025,
+       "straightSegmentRelDiff": 0.00001752
+      },
+      "rp975": {
+       "sasG": 0.64139903,
+       "sa1G": 0.28095438,
+       "dIn": 1.4282231,
+       "aG": 0.35958384,
+       "beffPct": 10.539011,
+       "duration": "moderate",
+       "elasticStandardIn": 0.76807493,
+       "straightSegmentDIn": 1.4281625,
+       "ratioToElastic": 1.8595,
+       "straightSegmentRelDiff": 0.00004243
+      },
+      "rp1500": {
+       "sasG": 0.74940516,
+       "sa1G": 0.32430529,
+       "dIn": 2.5771685,
+       "aG": 0.4,
+       "beffPct": 5,
+       "duration": "long",
+       "elasticStandardIn": 0.8974122,
+       "straightSegmentDIn": 2.5771685,
+       "ratioToElastic": 2.8718,
+       "straightSegmentRelDiff": 0
+      },
+      "rp2475": {
+       "sasG": 0.89208981,
+       "sa1G": 0.38052182,
+       "dIn": 3.5480839,
+       "aG": 0.4,
+       "beffPct": 5,
+       "duration": "long",
+       "elasticStandardIn": 1.068277,
+       "straightSegmentDIn": 3.5480839,
+       "ratioToElastic": 3.3213,
+       "straightSegmentRelDiff": 0
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 1.1695294434502654e-15,
+      "maxLoopAreaRelDiff": 6.747934557840366e-9,
+      "maxLoopAreaAbsDiffPoints": 2.1958108220587746e-8,
+      "loopPoints": 24,
+      "pointsOnDisplacementBranch": 31,
+      "worstLoopPoint": {
+       "dIn": 0.26729855,
+       "aG": 0.20503028,
+       "returnPeriodYears": 81.516992,
+       "ductility": 1.113744
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.0527057,
+      0.020739769,
+      0.0052206641,
+      0.0013234205
+     ],
+     "damageStateProbs50y": [
+      0.92830147,
+      0.64547926,
+      0.22974466,
+      0.064029222
+     ],
+     "ealRatio": 0.0012824269
+    },
+    "C1M-HC-COM4": {
+     "type": "C1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "periodSec": 0.7518,
+     "capacity": {
+      "dyIn": 1.152,
+      "ayG": 0.208,
+      "duIn": 18.436,
+      "auG": 0.624
+     },
+     "degradationK": {
+      "short": 0.9,
+      "moderate": 0.6,
+      "long": 0.4
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.25297436,
+       "sa1G": 0.11593991,
+       "dIn": 0.85423019,
+       "aG": 0.15423601,
+       "beffPct": 5,
+       "duration": "short",
+       "elasticStandardIn": 0.85423019,
+       "straightSegmentDIn": 0.85423019,
+       "ratioToElastic": 1,
+       "straightSegmentRelDiff": 0
+      },
+      "rp250": {
+       "sasG": 0.37724205,
+       "sa1G": 0.17063945,
+       "dIn": 1.1937165,
+       "aG": 0.21000852,
+       "beffPct": 6.4325075,
+       "duration": "short",
+       "elasticStandardIn": 1.2572493,
+       "straightSegmentDIn": 1.1933349,
+       "ratioToElastic": 0.94947,
+       "straightSegmentRelDiff": 0.0003197
+      },
+      "rp475": {
+       "sasG": 0.48848905,
+       "sa1G": 0.21795208,
+       "dIn": 1.4303842,
+       "aG": 0.22129871,
+       "beffPct": 10.129599,
+       "duration": "moderate",
+       "elasticStandardIn": 1.6058426,
+       "straightSegmentDIn": 1.4300809,
+       "ratioToElastic": 0.89074,
+       "straightSegmentRelDiff": 0.000212
+      },
+      "rp975": {
+       "sasG": 0.64139903,
+       "sa1G": 0.28095438,
+       "dIn": 1.8043397,
+       "aG": 0.23882626,
+       "beffPct": 13.878984,
+       "duration": "moderate",
+       "elasticStandardIn": 2.0700353,
+       "straightSegmentDIn": 1.8038386,
+       "ratioToElastic": 0.87165,
+       "straightSegmentRelDiff": 0.0002777
+      },
+      "rp1500": {
+       "sasG": 0.74940516,
+       "sa1G": 0.32430529,
+       "dIn": 2.3291138,
+       "aG": 0.26274201,
+       "beffPct": 12.593753,
+       "duration": "long",
+       "elasticStandardIn": 2.3894392,
+       "straightSegmentDIn": 2.3289825,
+       "ratioToElastic": 0.97475,
+       "straightSegmentRelDiff": 0.00005637
+      },
+      "rp2475": {
+       "sasG": 0.89208981,
+       "sa1G": 0.38052182,
+       "dIn": 2.8459723,
+       "aG": 0.28555298,
+       "beffPct": 13.311017,
+       "duration": "long",
+       "elasticStandardIn": 2.8036352,
+       "straightSegmentDIn": 2.8459031,
+       "ratioToElastic": 1.0151,
+       "straightSegmentRelDiff": 0.00002432
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 2.63985268108714e-15,
+      "maxLoopAreaRelDiff": 1.3933919077811814e-7,
+      "maxLoopAreaAbsDiffPoints": 0.000003520424858294291,
+      "loopPoints": 22,
+      "pointsOnDisplacementBranch": 15,
+      "worstLoopPoint": {
+       "dIn": 1224.7046,
+       "aG": 0.624,
+       "returnPeriodYears": 9906115000000,
+       "ductility": 1063.1117
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.0072244743,
+      0.0014625712,
+      0.000093224176,
+      0.000013563509
+     ],
+     "damageStateProbs50y": [
+      0.30317691,
+      0.070518673,
+      0.0046503622,
+      0.00067794553
+     ],
+     "ealRatio": 0.000059316824
+    },
+    "S1M-HC-COM4": {
+     "type": "S1M",
+     "designLevel": "HC",
+     "occupancy": "COM4",
+     "periodSec": 1.0775,
+     "capacity": {
+      "dyIn": 1.775,
+      "ayG": 0.156,
+      "duIn": 28.4,
+      "auG": 0.468
+     },
+     "degradationK": {
+      "short": 0.9,
+      "moderate": 0.6,
+      "long": 0.4
+     },
+     "response": {
+      "rp100": {
+       "sasG": 0.25297436,
+       "sa1G": 0.11593991,
+       "dIn": 1.2243828,
+       "aG": 0.10760773,
+       "beffPct": 5,
+       "duration": "short",
+       "elasticStandardIn": 1.2243828,
+       "straightSegmentDIn": 1.2243828,
+       "ratioToElastic": 1,
+       "straightSegmentRelDiff": 0
+      },
+      "rp250": {
+       "sasG": 0.37724205,
+       "sa1G": 0.17063945,
+       "dIn": 1.78026,
+       "aG": 0.155586,
+       "beffPct": 5.3047076,
+       "duration": "short",
+       "elasticStandardIn": 1.802037,
+       "straightSegmentDIn": 1.7850528,
+       "ratioToElastic": 0.98792,
+       "straightSegmentRelDiff": 0.002692
+      },
+      "rp475": {
+       "sasG": 0.48848905,
+       "sa1G": 0.21795208,
+       "dIn": 2.0842084,
+       "aG": 0.16320843,
+       "beffPct": 8.9696023,
+       "duration": "moderate",
+       "elasticStandardIn": 2.3016818,
+       "straightSegmentDIn": 2.0837545,
+       "ratioToElastic": 0.90552,
+       "straightSegmentRelDiff": 0.0002178
+      },
+      "rp975": {
+       "sasG": 0.64139903,
+       "sa1G": 0.28095438,
+       "dIn": 2.5882042,
+       "aG": 0.17477891,
+       "beffPct": 12.890953,
+       "duration": "moderate",
+       "elasticStandardIn": 2.9670172,
+       "straightSegmentDIn": 2.5874426,
+       "ratioToElastic": 0.87233,
+       "straightSegmentRelDiff": 0.0002943
+      },
+      "rp1500": {
+       "sasG": 0.74940516,
+       "sa1G": 0.32430529,
+       "dIn": 3.290028,
+       "aG": 0.19050305,
+       "beffPct": 12.132796,
+       "duration": "long",
+       "elasticStandardIn": 3.4248242,
+       "straightSegmentDIn": 3.2898143,
+       "ratioToElastic": 0.96064,
+       "straightSegmentRelDiff": 0.00006495
+      },
+      "rp2475": {
+       "sasG": 0.89208981,
+       "sa1G": 0.38052182,
+       "dIn": 3.9999506,
+       "aG": 0.20597103,
+       "beffPct": 13.035547,
+       "duration": "long",
+       "elasticStandardIn": 4.0184985,
+       "straightSegmentDIn": 3.999832,
+       "ratioToElastic": 0.99538,
+       "straightSegmentRelDiff": 0.00002965
+      }
+     },
+     "responseInversions": 0,
+     "engineCheck": {
+      "maxCapacityResidual": 0,
+      "maxDemandResidual": 3.50689233781489e-15,
+      "maxLoopAreaRelDiff": 7.280056968061324e-8,
+      "maxLoopAreaAbsDiffPoints": 0.0000018173036195889836,
+      "loopPoints": 21,
+      "pointsOnDisplacementBranch": 20,
+      "worstLoopPoint": {
+       "dIn": 750.29556,
+       "aG": 0.468,
+       "returnPeriodYears": 196357050000,
+       "ductility": 422.70172
+      },
+      "maxLoopAreaRelDiffDenseReference": 0,
+      "denseReferencePoints": 0
+     },
+     "damageStateRates": [
+      0.0066820602,
+      0.0013577886,
+      0.00013846773,
+      0.000014197891
+     ],
+     "damageStateProbs50y": [
+      0.28401997,
+      0.065636219,
+      0.0068994752,
+      0.00070964263
+     ],
+     "ealRatio": 0.000059120082
+    }
+   },
+   "hazard": {
+    "imGridGal": [
+     0.5,
+     60000,
+     200
+    ],
+    "sas475Gal": 479.04411,
+    "sa1475Gal": 213.73798,
+    "sas2475Gal": 874.84125,
+    "sa12475Gal": 373.16443,
+    "rateAt": {
+     "sas0.5g": 0.001757966,
+     "sas1g": 0.0002408981,
+     "sas2g": 0.000028041436,
+     "sas5g": 5.299029e-7,
+     "sas10g": 1.1660534e-8,
+     "sas20g": 1.7228806e-10,
+     "sas61g": 2.0877714e-14
+    }
+   }
+  }
+ },
+ "versusScreening": {
+  "losangeles": {
+   "W1-HC-RES1": {
+    "screeningEalRatio": 0.00039907845,
+    "csmEalRatio": 0.00045207287,
+    "ealRatioCsmOverScreening": 1.1328,
+    "screeningSd475In": 1.5363982,
+    "csmDp475In": 1.7512148,
+    "screeningComplete50y": 0.007321011,
+    "csmComplete50y": 0.013865931
+   },
+   "W1-PC-RES1": {
+    "screeningEalRatio": 0.0011249515,
+    "csmEalRatio": 0.0015286414,
+    "ealRatioCsmOverScreening": 1.3589,
+    "screeningSd475In": 1.5363982,
+    "csmDp475In": 3.1330417,
+    "screeningComplete50y": 0.033210556,
+    "csmComplete50y": 0.081777679
+   },
+   "URML-PC-RES1": {
+    "screeningEalRatio": 0.0030070715,
+    "csmEalRatio": 0.0037929348,
+    "ealRatioCsmOverScreening": 1.2613,
+    "screeningSd475In": 1.5363982,
+    "csmDp475In": 4.0297139,
+    "screeningComplete50y": 0.17076352,
+    "csmComplete50y": 0.26539823
+   },
+   "C1M-HC-COM4": {
+    "screeningEalRatio": 0.00031651568,
+    "csmEalRatio": 0.00029297638,
+    "ealRatioCsmOverScreening": 0.92563,
+    "screeningSd475In": 4.0316586,
+    "csmDp475In": 4.0644929,
+    "screeningComplete50y": 0.0073179861,
+    "csmComplete50y": 0.011284104
+   },
+   "S1M-HC-COM4": {
+    "screeningEalRatio": 0.00032931744,
+    "csmEalRatio": 0.00031270411,
+    "ealRatioCsmOverScreening": 0.94955,
+    "screeningSd475In": 5.7439398,
+    "csmDp475In": 5.687791,
+    "screeningComplete50y": 0.0083151915,
+    "csmComplete50y": 0.01269764
+   }
+  },
+  "sanfrancisco": {
+   "W1-HC-RES1": {
+    "screeningEalRatio": 0.00043158003,
+    "csmEalRatio": 0.0004829841,
+    "ealRatioCsmOverScreening": 1.1191,
+    "screeningSd475In": 1.6366304,
+    "csmDp475In": 2.0011904,
+    "screeningComplete50y": 0.0085579419,
+    "csmComplete50y": 0.016330172
+   },
+   "W1-PC-RES1": {
+    "screeningEalRatio": 0.0011666255,
+    "csmEalRatio": 0.0015949581,
+    "ealRatioCsmOverScreening": 1.3672,
+    "screeningSd475In": 1.6366304,
+    "csmDp475In": 3.5519376,
+    "screeningComplete50y": 0.038132907,
+    "csmComplete50y": 0.094257075
+   },
+   "URML-PC-RES1": {
+    "screeningEalRatio": 0.0030007612,
+    "csmEalRatio": 0.0037799534,
+    "ealRatioCsmOverScreening": 1.2597,
+    "screeningSd475In": 1.6366304,
+    "csmDp475In": 4.7423212,
+    "screeningComplete50y": 0.18400855,
+    "csmComplete50y": 0.2849471
+   },
+   "C1M-HC-COM4": {
+    "screeningEalRatio": 0.00035038829,
+    "csmEalRatio": 0.0003264457,
+    "ealRatioCsmOverScreening": 0.93167,
+    "screeningSd475In": 4.3745904,
+    "csmDp475In": 4.6078286,
+    "screeningComplete50y": 0.0087497019,
+    "csmComplete50y": 0.013474466
+   },
+   "S1M-HC-COM4": {
+    "screeningEalRatio": 0.00037333526,
+    "csmEalRatio": 0.00035121616,
+    "ealRatioCsmOverScreening": 0.94075,
+    "screeningSd475In": 6.3253857,
+    "csmDp475In": 6.4413201,
+    "screeningComplete50y": 0.010257586,
+    "csmComplete50y": 0.015176271
+   }
+  },
+  "sandiego": {
+   "W1-HC-RES1": {
+    "screeningEalRatio": 0.00015902257,
+    "csmEalRatio": 0.00018925905,
+    "ealRatioCsmOverScreening": 1.1901,
+    "screeningSd475In": 1.030806,
+    "csmDp475In": 0.99304031,
+    "screeningComplete50y": 0.0032995419,
+    "csmComplete50y": 0.0067862786
+   },
+   "W1-PC-RES1": {
+    "screeningEalRatio": 0.0004777025,
+    "csmEalRatio": 0.00066828579,
+    "ealRatioCsmOverScreening": 1.399,
+    "screeningSd475In": 1.030806,
+    "csmDp475In": 1.7466742,
+    "screeningComplete50y": 0.013519468,
+    "csmComplete50y": 0.037541463
+   },
+   "URML-PC-RES1": {
+    "screeningEalRatio": 0.0013786303,
+    "csmEalRatio": 0.001765901,
+    "ealRatioCsmOverScreening": 1.2809,
+    "screeningSd475In": 1.030806,
+    "csmDp475In": 2.0103454,
+    "screeningComplete50y": 0.07076784,
+    "csmComplete50y": 0.12356898
+   },
+   "C1M-HC-COM4": {
+    "screeningEalRatio": 0.00013513796,
+    "csmEalRatio": 0.00013442952,
+    "ealRatioCsmOverScreening": 0.99476,
+    "screeningSd475In": 2.6697381,
+    "csmDp475In": 2.3382089,
+    "screeningComplete50y": 0.0034032467,
+    "csmComplete50y": 0.0055784522
+   },
+   "S1M-HC-COM4": {
+    "screeningEalRatio": 0.00013817354,
+    "csmEalRatio": 0.000142144,
+    "ealRatioCsmOverScreening": 1.0287,
+    "screeningSd475In": 3.7031466,
+    "csmDp475In": 3.3140616,
+    "screeningComplete50y": 0.0036388395,
+    "csmComplete50y": 0.006294348
+   }
+  },
+  "sacramento": {
+   "W1-HC-RES1": {
+    "screeningEalRatio": 0.000073909549,
+    "csmEalRatio": 0.000086896438,
+    "ealRatioCsmOverScreening": 1.1757,
+    "screeningSd475In": 0.53176256,
+    "csmDp475In": 0.51778019,
+    "screeningComplete50y": 0.00041621938,
+    "csmComplete50y": 0.00082677784
+   },
+   "W1-PC-RES1": {
+    "screeningEalRatio": 0.00027866948,
+    "csmEalRatio": 0.00036963476,
+    "ealRatioCsmOverScreening": 1.3264,
+    "screeningSd475In": 0.53176256,
+    "csmDp475In": 0.84588603,
+    "screeningComplete50y": 0.0032547936,
+    "csmComplete50y": 0.010252625
+   },
+   "URML-PC-RES1": {
+    "screeningEalRatio": 0.00092273262,
+    "csmEalRatio": 0.0011579467,
+    "ealRatioCsmOverScreening": 1.2549,
+    "screeningSd475In": 0.53176256,
+    "csmDp475In": 0.94018007,
+    "screeningComplete50y": 0.033718775,
+    "csmComplete50y": 0.061288047
+   },
+   "C1M-HC-COM4": {
+    "screeningEalRatio": 0.000056461814,
+    "csmEalRatio": 0.00005407578,
+    "ealRatioCsmOverScreening": 0.95774,
+    "screeningSd475In": 1.5459478,
+    "csmDp475In": 1.3853246,
+    "screeningComplete50y": 0.00037388629,
+    "csmComplete50y": 0.0005038996
+   },
+   "S1M-HC-COM4": {
+    "screeningEalRatio": 0.000054816652,
+    "csmEalRatio": 0.000053617425,
+    "ealRatioCsmOverScreening": 0.97812,
+    "screeningSd475In": 2.2048655,
+    "csmDp475In": 2.0240433,
+    "screeningComplete50y": 0.00037101277,
+    "csmComplete50y": 0.00051613552
+   }
+  },
+  "fresno": {
+   "W1-HC-RES1": {
+    "screeningEalRatio": 0.000076539353,
+    "csmEalRatio": 0.000090466432,
+    "ealRatioCsmOverScreening": 1.182,
+    "screeningSd475In": 0.54231355,
+    "csmDp475In": 0.52302308,
+    "screeningComplete50y": 0.00049750129,
+    "csmComplete50y": 0.0010416063
+   },
+   "W1-PC-RES1": {
+    "screeningEalRatio": 0.00030045163,
+    "csmEalRatio": 0.00039770168,
+    "ealRatioCsmOverScreening": 1.3237,
+    "screeningSd475In": 0.54231355,
+    "csmDp475In": 0.89450931,
+    "screeningComplete50y": 0.003518023,
+    "csmComplete50y": 0.011417485
+   },
+   "URML-PC-RES1": {
+    "screeningEalRatio": 0.0010306451,
+    "csmEalRatio": 0.0012824269,
+    "ealRatioCsmOverScreening": 1.2443,
+    "screeningSd475In": 0.54231355,
+    "csmDp475In": 0.99590506,
+    "screeningComplete50y": 0.035026818,
+    "csmComplete50y": 0.064029222
+   },
+   "C1M-HC-COM4": {
+    "screeningEalRatio": 0.000061486988,
+    "csmEalRatio": 0.000059316824,
+    "ealRatioCsmOverScreening": 0.96471,
+    "screeningSd475In": 1.6077635,
+    "csmDp475In": 1.4303842,
+    "screeningComplete50y": 0.00047823545,
+    "csmComplete50y": 0.00067794553
+   },
+   "S1M-HC-COM4": {
+    "screeningEalRatio": 0.00006060412,
+    "csmEalRatio": 0.000059120082,
+    "ealRatioCsmOverScreening": 0.97551,
+    "screeningSd475In": 2.3020931,
+    "csmDp475In": 2.0842084,
+    "screeningComplete50y": 0.00048935214,
+    "csmComplete50y": 0.00070964263
+   }
+  }
+ },
+ "verdicts": {
+  "partial": false,
+  "H1_engine_fixed_point": {
+   "hypothesis": "on the capacity curve (1e-12), on its own damped demand (1e-9; or on the constant-displacement branch below its top), loop area vs independent dense Masing integration (rel 1e-6 above 0.1 points, abs 1e-3 points)",
+   "evaluated": true,
+   "maxCapacityResidual": 0,
+   "maxDemandResidual": 4.1951490313894615e-15,
+   "maxLoopAreaRelDiff": 0.0000015186219903575823,
+   "maxLoopAreaAbsDiffPoints": 0.000016521270755021078,
+   "loopPoints": 552,
+   "maxLoopAreaRelDiffDenseReference": 1.6323126865445952e-8,
+   "denseReferencePoints": 19,
+   "worstLoopPoints": [
+    {
+     "site": "sandiego",
+     "typology": "W1-PC-RES1",
+     "relDiff": 0.0000015186219903575823,
+     "dIn": 2037.8986,
+     "aG": 0.6,
+     "returnPeriodYears": 115933060000,
+     "ductility": 8491.2443
+    },
+    {
+     "site": "losangeles",
+     "typology": "W1-PC-RES1",
+     "relDiff": 0.0000015151209752714055,
+     "dIn": 2040.9941,
+     "aG": 0.6,
+     "returnPeriodYears": 155256110000,
+     "ductility": 8504.1421
+    },
+    {
+     "site": "sanfrancisco",
+     "typology": "W1-PC-RES1",
+     "relDiff": 0.000001413690497168507,
+     "dIn": 1839.0681,
+     "aG": 0.6,
+     "returnPeriodYears": 66337952000,
+     "ductility": 7662.7837
+    }
+   ],
+   "pass": false,
+   "diagnosis": "Verdict frozen as measured. The relative loop-area criterion fails for W1-PC-RES1@losangeles, W1-PC-RES1@sanfrancisco, W1-PC-RES1@sandiego, W1-PC-RES1@sacramento, W1-PC-RES1@fresno (max 1.519e-6 against 1e-6, absolute 1.652e-5 points). Every exceedance sits at hazard levels with return periods beyond 1e11 years, where the Masing loop is thousands of inches wide and the 20,000-point reference integral cannot resolve the yield-region features. The same comparison with a 200,000-point reference (the density of tests/loss-csm.test.js, which locks the closed form to 1e-9) reads 1.632e-8 on 19 points (maxLoopAreaRelDiffDenseReference); it is a diagnostic added after run #2 and changes no verdict."
+  },
+  "H2_capacity_shape_sign": {
+   "hypothesis": "at RP475 every site: W1-HC, C1M-HC, S1M-HC peak displacement below the unreduced standardized-spectrum Sd(Te); URML-PC at least 2x above it",
+   "rows": [
+    {
+     "site": "losangeles",
+     "ratios": {
+      "W1-HC-RES1": 1.0361,
+      "W1-PC-RES1": 1.8536,
+      "URML-PC-RES1": 2.3841,
+      "C1M-HC-COM4": 1.0047,
+      "S1M-HC-COM4": 0.98089
+     },
+     "ductileBelowElastic": false,
+     "brittleAbove2x": true,
+     "pass": false
+    },
+    {
+     "site": "sanfrancisco",
+     "ratios": {
+      "W1-HC-RES1": 1.1148,
+      "W1-PC-RES1": 1.9787,
+      "URML-PC-RES1": 2.6419,
+      "C1M-HC-COM4": 1.0375,
+      "S1M-HC-COM4": 1.0119
+     },
+     "ductileBelowElastic": false,
+     "brittleAbove2x": true,
+     "pass": false
+    },
+    {
+     "site": "sandiego",
+     "ratios": {
+      "W1-HC-RES1": 0.87298,
+      "W1-PC-RES1": 1.5355,
+      "URML-PC-RES1": 1.7673,
+      "C1M-HC-COM4": 0.89245,
+      "S1M-HC-COM4": 0.88251
+     },
+     "ductileBelowElastic": true,
+     "brittleAbove2x": false,
+     "pass": false
+    },
+    {
+     "site": "sacramento",
+     "ratios": {
+      "W1-HC-RES1": 0.90291,
+      "W1-PC-RES1": 1.4751,
+      "URML-PC-RES1": 1.6395,
+      "C1M-HC-COM4": 0.89868,
+      "S1M-HC-COM4": 0.91608
+     },
+     "ductileBelowElastic": true,
+     "brittleAbove2x": false,
+     "pass": false
+    },
+    {
+     "site": "fresno",
+     "ratios": {
+      "W1-HC-RES1": 0.89411,
+      "W1-PC-RES1": 1.5292,
+      "URML-PC-RES1": 1.7025,
+      "C1M-HC-COM4": 0.89074,
+      "S1M-HC-COM4": 0.90552
+     },
+     "ductileBelowElastic": true,
+     "brittleAbove2x": false,
+     "pass": false
+    }
+   ],
+   "pass": false,
+   "evaluated": true
+  },
+  "H3_monotone_response": {
+   "hypothesis": "zero non-increasing peak-displacement steps between consecutive hazard levels",
+   "rows": [
+    {
+     "site": "losangeles",
+     "typology": "W1-HC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "losangeles",
+     "typology": "W1-PC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "losangeles",
+     "typology": "URML-PC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "losangeles",
+     "typology": "C1M-HC-COM4",
+     "inversions": 0
+    },
+    {
+     "site": "losangeles",
+     "typology": "S1M-HC-COM4",
+     "inversions": 0
+    },
+    {
+     "site": "sanfrancisco",
+     "typology": "W1-HC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "sanfrancisco",
+     "typology": "W1-PC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "sanfrancisco",
+     "typology": "URML-PC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "sanfrancisco",
+     "typology": "C1M-HC-COM4",
+     "inversions": 0
+    },
+    {
+     "site": "sanfrancisco",
+     "typology": "S1M-HC-COM4",
+     "inversions": 0
+    },
+    {
+     "site": "sandiego",
+     "typology": "W1-HC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "sandiego",
+     "typology": "W1-PC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "sandiego",
+     "typology": "URML-PC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "sandiego",
+     "typology": "C1M-HC-COM4",
+     "inversions": 0
+    },
+    {
+     "site": "sandiego",
+     "typology": "S1M-HC-COM4",
+     "inversions": 0
+    },
+    {
+     "site": "sacramento",
+     "typology": "W1-HC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "sacramento",
+     "typology": "W1-PC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "sacramento",
+     "typology": "URML-PC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "sacramento",
+     "typology": "C1M-HC-COM4",
+     "inversions": 0
+    },
+    {
+     "site": "sacramento",
+     "typology": "S1M-HC-COM4",
+     "inversions": 0
+    },
+    {
+     "site": "fresno",
+     "typology": "W1-HC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "fresno",
+     "typology": "W1-PC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "fresno",
+     "typology": "URML-PC-RES1",
+     "inversions": 0
+    },
+    {
+     "site": "fresno",
+     "typology": "C1M-HC-COM4",
+     "inversions": 0
+    },
+    {
+     "site": "fresno",
+     "typology": "S1M-HC-COM4",
+     "inversions": 0
+    }
+   ],
+   "totalInversions": 0,
+   "pass": true,
+   "evaluated": true
+  },
+  "H4_plausibility_band": {
+   "hypothesis": "Los Angeles 50-year Complete-damage probability: URML-PC in [0.10, 0.90], W1-HC in [1e-5, 0.02] (expert band, not a calibration)",
+   "evaluated": true,
+   "site": "losangeles",
+   "urmlPcComplete50y": 0.26539823,
+   "urmlPcBand": [
+    0.1,
+    0.9
+   ],
+   "w1HcComplete50y": 0.013865931,
+   "w1HcBand": [
+    0.00001,
+    0.02
+   ],
+   "pass": true
+  }
+ }
+}

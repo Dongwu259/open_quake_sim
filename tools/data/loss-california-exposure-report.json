@@ -1,0 +1,7289 @@
+{
+ "schema": "quake-sim-loss-california-exposure-v1",
+ "generatedAt": "2026-12-11",
+ "preregistration": "tools/scorecard-loss-california-exposure.js header (frozen 2026-12-07, before the first scoring run)",
+ "method": {
+  "exposure": "server-side conditional-sum statistics: counts, floor area (sqft, truncated to whole square feet per structure) and depreciated structure value (val_struct, US dollars) of county x occupancy class x wall material x geometry, with the year-built split of every material x geometry combination carrying at least 0.002 of the county floor area; no structure record transferred",
+  "mapping": "wood direct by Table 5-1 geometry; other materials by the Hazus GBS scheme row (expected value) with Table 5-1 height variants; RES1 non-wood unmapped",
+  "designLevel": "Hazus Inventory Technical Manual 6.0 Table 5-23 California benchmark years; 2003+ bin by Hazus 6.1 earthquake Tables 5-4 / 5-5 at the site design spectral accelerations (uniform-hazard 2 % in 50 years x 2/3)",
+  "loss": "building repair EAL (structural + drift-sensitive + acceleration-sensitive, the frozen capacity-spectrum performance points), a fraction of the depreciated structure value per year; county under the uniform hazard of its pilot site",
+  "probabilities": "Poisson, 50-year horizon, floor-area weighted (Eq. 5-29)",
+  "units": {
+   "ealRatio": "fraction of structure value per year",
+   "ealUsdPerYear": "US dollars per year (NSI 2022 price level)"
+  }
+ },
+ "provenance": {
+  "exposure": {
+   "file": "public/geojson/exposure-california-nsi.json",
+   "sha256": "0e76b37d8a0fc3b7cd8f061a64ba234455dc5ebab75f3fbec3c25111ad105fd0",
+   "dataset": "National Structure Inventory 2022 USACE",
+   "dataLastEditDate": "2023-11-07T22:55:00.738Z",
+   "retrievedAt": "2026-12-06T16:38:08.783Z"
+  },
+  "hazusInventoryManual": {
+   "title": "FEMA Hazus 6.0 Inventory Technical Manual (2022)",
+   "table": "5-23 California row",
+   "pdfSha256": "c775ed169f0edd76dc628e2f048d15be1c83fd80c3210d684d576fe82d7f9e42",
+   "url": "https://www.fema.gov/sites/default/files/documents/fema_hazus-6-inventory-technical-manual.pdf"
+  },
+  "hazusCsm": {
+   "dataFileSha256": "19b5d8ab5bcf07965ec5849edcd67ee9872ee1d34f59a8a9874f71b466804087"
+  },
+  "hazusFragility": {
+   "dataFileSha256": "50876b93d55e445c95e1783deb8b9cb9f2d27d6ebb7910918ee66af5c8ca42d7"
+  },
+  "hazard": {
+   "model": "public/geojson/psha-source-model-california.json",
+   "sha256": "c5e4fdfe9e80111baa150cf7f808258d2129f18973b51c944f4c176eff68ada9",
+   "schema": "quake-sim-psha-source-v3",
+   "vs30": 600
+  },
+  "nsReport": {
+   "file": "tools/data/loss-california-ns-report.json",
+   "generatedAt": "2026-12-06"
+  }
+ },
+ "limitations": [
+  "the whole county is scored under the hazard of one site (uniform-hazard portfolio); hazard varies across a county",
+  "NSI is a modelled inventory; med_yr_blt is a census-tract median, not the year of the structure",
+  "RES1 non-wood cells are unmapped (reported); records outside the year-split cells take the mean ratio of their finest mapped level (reported as imputed)",
+  "the IBC-era design level uses the uniform-hazard 2 %-in-50-year motion, not the risk-targeted MCE_R, and site soil effects only as far as the Vs30 = 600 pilot hazard carries them"
+ ],
+ "siteCounty": {
+  "fresno": "06019",
+  "sacramento": "06067",
+  "sanfrancisco": "06075",
+  "sandiego": "06073",
+  "losangeles": "06037"
+ },
+ "results": {
+  "fresno": {
+   "site": "fresno",
+   "siteLabel": "Fresno",
+   "county": "06019",
+   "designAccelerations": {
+    "sa02G": 1.0275924,
+    "sa10G": 0.38052638,
+    "sdsG": 0.68506158,
+    "sd1G": 0.25368425
+   },
+   "hazard": {
+    "sas475Gal": 479.04411,
+    "sas2475Gal": 874.84125
+   },
+   "facts": {
+    "label": "Fresno",
+    "count": 299607,
+    "sqft": 827615944.676,
+    "valueUsd": 114621522590,
+    "materials": {
+     "W": 145406,
+     "M": 124089,
+     "C": 13358,
+     "S": 8315,
+     "H": 8439,
+     "unknown": 0
+    },
+    "classCountSum": 299607,
+    "classSqftSum": 827615944.6759825,
+    "classValueSum": 114621522589.99849,
+    "partition": {
+     "countExact": true,
+     "sqftRelDiff": 2.1173789215510043e-14,
+     "valueRelDiff": 1.3179201279597136e-14
+    },
+    "refinementViolations": [],
+    "woodFloorShare": 0.41180955513541523,
+    "residentialValueShare": 0.6169806680791536,
+    "unsplitFloorShare": 0.06907941061764335,
+    "minGeometryCoverage": {
+     "coverage": 1,
+     "at": null
+    },
+    "res1NonWoodShare": 0.5005746655480807
+   },
+   "primary": {
+    "ealRatio": 0.00071893449,
+    "ealUsdPerYear": 82405366,
+    "mappedValueShare": 0.692455,
+    "mappedSqftShare": 0.68818,
+    "imputedValueShare": 0.0517734,
+    "unmappedValueShare": 0.255771
+   },
+   "highCode": {
+    "ealRatio": 0.00070786858,
+    "ealUsdPerYear": 81136975
+   },
+   "ibcEraRatio": 1.01563,
+   "byOccupancy": {
+    "RES1": {
+     "count": 226425,
+     "sqft": 404723960,
+     "valueUsd": 52819990000,
+     "ealRatio": 0.00094020961,
+     "ealUsd": 25114859,
+     "mappedSqftShare": 0.498616,
+     "imputedSqftShare": 0.00771706,
+     "unmappedSqftShare": 0.493667,
+     "probs50y": {
+      "structural": [
+       0.48547705,
+       0.11739569,
+       0.01722647,
+       0.0038990752
+      ],
+      "nonstructuralDrift": [
+       0.52710968,
+       0.20081859,
+       0.026091871,
+       0.010043867
+      ],
+      "nonstructuralAccel": [
+       0.70709035,
+       0.23216428,
+       0.034699882,
+       0.0044282759
+      ]
+     }
+    },
+    "RES2": {
+     "count": 8063,
+     "sqft": 13230028,
+     "valueUsd": 768476220,
+     "ealRatio": 0.0011270673,
+     "ealUsd": 866356.04,
+     "mappedSqftShare": 0.989499,
+     "imputedSqftShare": 0.0105008,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.54377382,
+       0.26348756,
+       0.053954635,
+       0.0084223736
+      ],
+      "nonstructuralDrift": [
+       0.58998239,
+       0.29858413,
+       0.057879061,
+       0.014586864
+      ],
+      "nonstructuralAccel": [
+       0.54376395,
+       0.11711021,
+       0.014703551,
+       0.008476686
+      ]
+     }
+    },
+    "RES3A-F": {
+     "count": 32150,
+     "sqft": 96953544,
+     "valueUsd": 14418773000,
+     "ealRatio": 0.00097445184,
+     "ealUsd": 14060825,
+     "mappedSqftShare": 0.966028,
+     "imputedSqftShare": 0.0339717,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.45988533,
+       0.14029308,
+       0.026722232,
+       0.0056947109
+      ],
+      "nonstructuralDrift": [
+       0.49290367,
+       0.19108128,
+       0.028542761,
+       0.010648454
+      ],
+      "nonstructuralAccel": [
+       0.6828132,
+       0.20674749,
+       0.030113324,
+       0.0061594392
+      ]
+     }
+    },
+    "RES4": {
+     "count": 289,
+     "sqft": 3439482.3,
+     "valueUsd": 709779980,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "RES5": {
+     "count": 138,
+     "sqft": 6673667.4,
+     "valueUsd": 1073585300,
+     "ealRatio": 0.00067652391,
+     "ealUsd": 726308.15,
+     "mappedSqftShare": 0.444606,
+     "imputedSqftShare": 0.555394,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.35648142,
+       0.088316567,
+       0.012067529,
+       0.0023679197
+      ],
+      "nonstructuralDrift": [
+       0.39645275,
+       0.14512774,
+       0.020767326,
+       0.0049712673
+      ],
+      "nonstructuralAccel": [
+       0.63240406,
+       0.15548298,
+       0.020205234,
+       0.0028569491
+      ]
+     }
+    },
+    "RES6": {
+     "count": 329,
+     "sqft": 4401802.2,
+     "valueUsd": 928658810,
+     "ealRatio": 0.00070735853,
+     "ealUsd": 656912.52,
+     "mappedSqftShare": 0.547439,
+     "imputedSqftShare": 0.452561,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.37120937,
+       0.091134684,
+       0.013369643,
+       0.0031351983
+      ],
+      "nonstructuralDrift": [
+       0.40929637,
+       0.14881253,
+       0.022264707,
+       0.0064999724
+      ],
+      "nonstructuralAccel": [
+       0.63666785,
+       0.15370136,
+       0.020222728,
+       0.0036027013
+      ]
+     }
+    },
+    "COM1": {
+     "count": 4187,
+     "sqft": 36235447,
+     "valueUsd": 5312428200,
+     "ealRatio": 0.0010260401,
+     "ealUsd": 5387942.9,
+     "mappedSqftShare": 0.922744,
+     "imputedSqftShare": 0.0772559,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.44289323,
+       0.19586586,
+       0.050088406,
+       0.010210874
+      ],
+      "nonstructuralDrift": [
+       0.48643332,
+       0.19614835,
+       0.033463312,
+       0.012230421
+      ],
+      "nonstructuralAccel": [
+       0.6478373,
+       0.168562,
+       0.024211429,
+       0.010442095
+      ]
+     }
+    },
+    "COM2": {
+     "count": 2815,
+     "sqft": 33413248,
+     "valueUsd": 4892877400,
+     "ealRatio": 0.0011771287,
+     "ealUsd": 5725888.1,
+     "mappedSqftShare": 0.938317,
+     "imputedSqftShare": 0.0616828,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.46696888,
+       0.23668974,
+       0.06388083,
+       0.011579687
+      ],
+      "nonstructuralDrift": [
+       0.50895285,
+       0.21800733,
+       0.038526732,
+       0.012950436
+      ],
+      "nonstructuralAccel": [
+       0.67102217,
+       0.18766662,
+       0.027385313,
+       0.01177086
+      ]
+     }
+    },
+    "COM3": {
+     "count": 3884,
+     "sqft": 20376499,
+     "valueUsd": 3223978900,
+     "ealRatio": 0.0011235541,
+     "ealUsd": 3586134.5,
+     "mappedSqftShare": 0.959029,
+     "imputedSqftShare": 0.0409708,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.47176443,
+       0.22945529,
+       0.061127088,
+       0.012273417
+      ],
+      "nonstructuralDrift": [
+       0.50226882,
+       0.20881722,
+       0.036716939,
+       0.013703643
+      ],
+      "nonstructuralAccel": [
+       0.67206929,
+       0.18385625,
+       0.026714742,
+       0.012478703
+      ]
+     }
+    },
+    "COM4": {
+     "count": 5707,
+     "sqft": 36738214,
+     "valueUsd": 5881316600,
+     "ealRatio": 0.00096648016,
+     "ealUsd": 5666823.7,
+     "mappedSqftShare": 0.956209,
+     "imputedSqftShare": 0.0437906,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.43315415,
+       0.17757999,
+       0.042729656,
+       0.0087434843
+      ],
+      "nonstructuralDrift": [
+       0.47107232,
+       0.1852453,
+       0.030907479,
+       0.011193327
+      ],
+      "nonstructuralAccel": [
+       0.65934987,
+       0.17393684,
+       0.024273915,
+       0.009031879
+      ]
+     }
+    },
+    "COM5": {
+     "count": 658,
+     "sqft": 3107184.2,
+     "valueUsd": 788837940,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM6": {
+     "count": 86,
+     "sqft": 2642770.9,
+     "valueUsd": 481596420,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM7": {
+     "count": 1307,
+     "sqft": 10619680,
+     "valueUsd": 1821926500,
+     "ealRatio": 0.00087265144,
+     "ealUsd": 1577012,
+     "mappedSqftShare": 0.770261,
+     "imputedSqftShare": 0.229739,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.39510687,
+       0.14977286,
+       0.034817678,
+       0.0076863977
+      ],
+      "nonstructuralDrift": [
+       0.46120128,
+       0.17477655,
+       0.028341677,
+       0.010196866
+      ],
+      "nonstructuralAccel": [
+       0.62372281,
+       0.15305809,
+       0.02115632,
+       0.0079703957
+      ]
+     }
+    },
+    "COM8": {
+     "count": 2296,
+     "sqft": 15344708,
+     "valueUsd": 3106039500,
+     "ealRatio": 0.0009605675,
+     "ealUsd": 2980672.9,
+     "mappedSqftShare": 0.923638,
+     "imputedSqftShare": 0.0763624,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.39734694,
+       0.1890728,
+       0.049395679,
+       0.010702084
+      ],
+      "nonstructuralDrift": [
+       0.47808765,
+       0.18718617,
+       0.031694753,
+       0.011957728
+      ],
+      "nonstructuralAccel": [
+       0.61590381,
+       0.15841027,
+       0.022975114,
+       0.010920142
+      ]
+     }
+    },
+    "COM9": {
+     "count": 8,
+     "sqft": 294855.77,
+     "valueUsd": 49453982,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM10": {
+     "count": 107,
+     "sqft": 591285.69,
+     "valueUsd": 76408804,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND1": {
+     "count": 332,
+     "sqft": 6739699.3,
+     "valueUsd": 829399500,
+     "ealRatio": 0.00089208238,
+     "ealUsd": 619485.45,
+     "mappedSqftShare": 0.300451,
+     "imputedSqftShare": 0.536839,
+     "unmappedSqftShare": 0.162709,
+     "probs50y": {
+      "structural": [
+       0.54377382,
+       0.26348756,
+       0.053954635,
+       0.0084223736
+      ],
+      "nonstructuralDrift": [
+       0.58998239,
+       0.29858413,
+       0.057879061,
+       0.014586864
+      ],
+      "nonstructuralAccel": [
+       0.54376395,
+       0.11711021,
+       0.014703551,
+       0.008476686
+      ]
+     }
+    },
+    "IND2": {
+     "count": 2116,
+     "sqft": 33426613,
+     "valueUsd": 3372106600,
+     "ealRatio": 0.0011376186,
+     "ealUsd": 3832841.6,
+     "mappedSqftShare": 0.953958,
+     "imputedSqftShare": 0.0460419,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.47580038,
+       0.25141378,
+       0.07044368,
+       0.013196138
+      ],
+      "nonstructuralDrift": [
+       0.53176614,
+       0.23014736,
+       0.040840188,
+       0.014356392
+      ],
+      "nonstructuralAccel": [
+       0.65732239,
+       0.18069345,
+       0.027268517,
+       0.013334954
+      ]
+     }
+    },
+    "IND3": {
+     "count": 471,
+     "sqft": 12829487,
+     "valueUsd": 1586351900,
+     "ealRatio": 0.00098316194,
+     "ealUsd": 1557509.8,
+     "mappedSqftShare": 0.896197,
+     "imputedSqftShare": 0.103803,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.41028723,
+       0.20205419,
+       0.051923449,
+       0.0097261016
+      ],
+      "nonstructuralDrift": [
+       0.48431177,
+       0.20053935,
+       0.034217525,
+       0.011263332
+      ],
+      "nonstructuralAccel": [
+       0.62884296,
+       0.17106418,
+       0.025235208,
+       0.0099736299
+      ]
+     }
+    },
+    "IND4": {
+     "count": 102,
+     "sqft": 1948440.7,
+     "valueUsd": 224811740,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND5": {
+     "count": 105,
+     "sqft": 884576.23,
+     "valueUsd": 129765720,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND6": {
+     "count": 2222,
+     "sqft": 11103522,
+     "valueUsd": 1507877500,
+     "ealRatio": 0.0010008917,
+     "ealUsd": 1476721.1,
+     "mappedSqftShare": 0.723272,
+     "imputedSqftShare": 0.276728,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.46234348,
+       0.2078168,
+       0.052206058,
+       0.010127072
+      ],
+      "nonstructuralDrift": [
+       0.50778989,
+       0.21272834,
+       0.036061616,
+       0.012534107
+      ],
+      "nonstructuralAccel": [
+       0.64117085,
+       0.1649378,
+       0.02399727,
+       0.010327344
+      ]
+     }
+    },
+    "AGR1": {
+     "count": 3430,
+     "sqft": 27458072,
+     "valueUsd": 3016832700,
+     "ealRatio": 0.00090891877,
+     "ealUsd": 2689110.6,
+     "mappedSqftShare": 0.910009,
+     "imputedSqftShare": 0.0899906,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.41824721,
+       0.17720236,
+       0.042220276,
+       0.007953056
+      ],
+      "nonstructuralDrift": [
+       0.47989448,
+       0.19275612,
+       0.031578578,
+       0.010320627
+      ],
+      "nonstructuralAccel": [
+       0.64003075,
+       0.16449177,
+       0.022993402,
+       0.0082453322
+      ]
+     }
+    },
+    "REL1": {
+     "count": 1507,
+     "sqft": 11691359,
+     "valueUsd": 2237603300,
+     "ealRatio": 0.00096032226,
+     "ealUsd": 2132184.4,
+     "mappedSqftShare": 0.959871,
+     "imputedSqftShare": 0.0401292,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.41138113,
+       0.18154732,
+       0.046740272,
+       0.010191394
+      ],
+      "nonstructuralDrift": [
+       0.46866059,
+       0.18446759,
+       0.031738813,
+       0.01195689
+      ],
+      "nonstructuralAccel": [
+       0.62546312,
+       0.15751322,
+       0.022865725,
+       0.010443575
+      ]
+     }
+    },
+    "GOV1": {
+     "count": 241,
+     "sqft": 3624317,
+     "valueUsd": 541129320,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "GOV2": {
+     "count": 53,
+     "sqft": 647979.19,
+     "valueUsd": 104656790,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "EDU1": {
+     "count": 577,
+     "sqft": 28444146,
+     "valueUsd": 4716859600,
+     "ealRatio": 0.00077938928,
+     "ealUsd": 3747778.6,
+     "mappedSqftShare": 0.849275,
+     "imputedSqftShare": 0.150725,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.41498979,
+       0.18266755,
+       0.045107776,
+       0.010151893
+      ],
+      "nonstructuralDrift": [
+       0.3799653,
+       0.1445977,
+       0.024437081,
+       0.011198915
+      ],
+      "nonstructuralAccel": [
+       0.39181897,
+       0.095000757,
+       0.017000325,
+       0.01026857
+      ]
+     }
+    },
+    "EDU2": {
+     "count": 2,
+     "sqft": 31351.526,
+     "valueUsd": 0,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   },
+   "types": {
+    "W1-PC": {
+     "sqft": 4335962,
+     "valueUsd": 589872130,
+     "ealRatio": 0.001728515
+    },
+    "W1-LC": {
+     "sqft": 83539264,
+     "valueUsd": 11384165000,
+     "ealRatio": 0.0012666082
+    },
+    "W1-MC": {
+     "sqft": 115922360,
+     "valueUsd": 15570034000,
+     "ealRatio": 0.00086376584
+    },
+    "W1-HC": {
+     "sqft": 39767112,
+     "valueUsd": 5274119900,
+     "ealRatio": 0.00065500685
+    },
+    "W2-PC": {
+     "sqft": 741080,
+     "valueUsd": 114375590,
+     "ealRatio": 0.0011102074
+    },
+    "W2-LC": {
+     "sqft": 33647271,
+     "valueUsd": 5027854700,
+     "ealRatio": 0.00083393803
+    },
+    "W2-MC": {
+     "sqft": 37586784,
+     "valueUsd": 5587808600,
+     "ealRatio": 0.00064753193
+    },
+    "W2-HC": {
+     "sqft": 7015765,
+     "valueUsd": 1036032700,
+     "ealRatio": 0.00051980706
+    },
+    "MH-LC": {
+     "sqft": 4016941,
+     "valueUsd": 266533000,
+     "ealRatio": 0.0010714513
+    },
+    "MH-MC": {
+     "sqft": 10325566,
+     "valueUsd": 697019690,
+     "ealRatio": 0.0010648107
+    },
+    "MH-HC": {
+     "sqft": 773545,
+     "valueUsd": 45706147,
+     "ealRatio": 0.0011192989
+    },
+    "RM1L-PC": {
+     "sqft": 162380.24,
+     "valueUsd": 26734231,
+     "ealRatio": 0.0017839194
+    },
+    "URML-PC": {
+     "sqft": 664099.98,
+     "valueUsd": 105837890,
+     "ealRatio": 0.0030304701
+    },
+    "RM1L-LC": {
+     "sqft": 27148411,
+     "valueUsd": 4126268300,
+     "ealRatio": 0.0012511022
+    },
+    "URML-LC": {
+     "sqft": 4814738.6,
+     "valueUsd": 754162230,
+     "ealRatio": 0.0019545552
+    },
+    "RM1L-MC": {
+     "sqft": 23906546,
+     "valueUsd": 3619416300,
+     "ealRatio": 0.00088318066
+    },
+    "RM1L-HC": {
+     "sqft": 3629708.9,
+     "valueUsd": 553923620,
+     "ealRatio": 0.00058136326
+    },
+    "C2L-PC": {
+     "sqft": 1011442.3,
+     "valueUsd": 152603090,
+     "ealRatio": 0.0015211336
+    },
+    "C3L-PC": {
+     "sqft": 154711.5,
+     "valueUsd": 23694733,
+     "ealRatio": 0.0020056171
+    },
+    "C2L-LC": {
+     "sqft": 24546311,
+     "valueUsd": 3668638200,
+     "ealRatio": 0.0010561533
+    },
+    "C3L-LC": {
+     "sqft": 3796471.2,
+     "valueUsd": 544161030,
+     "ealRatio": 0.0013789144
+    },
+    "PC2L-LC": {
+     "sqft": 2603232.8,
+     "valueUsd": 352254660,
+     "ealRatio": 0.0012483976
+    },
+    "C2L-MC": {
+     "sqft": 12861834,
+     "valueUsd": 1948135700,
+     "ealRatio": 0.0007238309
+    },
+    "C3L-MC": {
+     "sqft": 565916.41,
+     "valueUsd": 85554783,
+     "ealRatio": 0.0013817129
+    },
+    "PC2L-MC": {
+     "sqft": 3523917.9,
+     "valueUsd": 502048330,
+     "ealRatio": 0.00080395006
+    },
+    "C2L-HC": {
+     "sqft": 2480956.4,
+     "valueUsd": 377582120,
+     "ealRatio": 0.00052126786
+    },
+    "C3L-HC": {
+     "sqft": 121962.99,
+     "valueUsd": 18542563,
+     "ealRatio": 0.0013847308
+    },
+    "PC2L-HC": {
+     "sqft": 684260.37,
+     "valueUsd": 98798888,
+     "ealRatio": 0.00059349142
+    },
+    "S1L-PC": {
+     "sqft": 115605.72,
+     "valueUsd": 18835782,
+     "ealRatio": 0.0012572233
+    },
+    "S2L-PC": {
+     "sqft": 31229.791,
+     "valueUsd": 4062766,
+     "ealRatio": 0.0013094254
+    },
+    "S3-PC": {
+     "sqft": 169542.96,
+     "valueUsd": 24784362,
+     "ealRatio": 0.0027379379
+    },
+    "S5L-PC": {
+     "sqft": 350127.71,
+     "valueUsd": 54733019,
+     "ealRatio": 0.0016957144
+    },
+    "S1L-LC": {
+     "sqft": 7559871.6,
+     "valueUsd": 1150673500,
+     "ealRatio": 0.00084583778
+    },
+    "S2L-LC": {
+     "sqft": 6258012.6,
+     "valueUsd": 853564200,
+     "ealRatio": 0.00096506802
+    },
+    "S3-LC": {
+     "sqft": 8016738.7,
+     "valueUsd": 1079991700,
+     "ealRatio": 0.0018995409
+    },
+    "S5L-LC": {
+     "sqft": 2470189,
+     "valueUsd": 379021030,
+     "ealRatio": 0.0011825076
+    },
+    "S4L-LC": {
+     "sqft": 3488277.5,
+     "valueUsd": 530793200,
+     "ealRatio": 0.0010391983
+    },
+    "S3-MC": {
+     "sqft": 4767912.7,
+     "valueUsd": 618715520,
+     "ealRatio": 0.0012399562
+    },
+    "S4L-MC": {
+     "sqft": 3768657.8,
+     "valueUsd": 553058620,
+     "ealRatio": 0.00064610263
+    },
+    "S3-HC": {
+     "sqft": 632309.03,
+     "valueUsd": 82733797,
+     "ealRatio": 0.00090573401
+    },
+    "S4L-HC": {
+     "sqft": 538792.49,
+     "valueUsd": 74910770,
+     "ealRatio": 0.00049605233
+    },
+    "S1M-LC": {
+     "sqft": 692308.46,
+     "valueUsd": 111442360,
+     "ealRatio": 0.00078865006
+    },
+    "S2M-LC": {
+     "sqft": 657807.67,
+     "valueUsd": 103505430,
+     "ealRatio": 0.00054779704
+    },
+    "S4M-LC": {
+     "sqft": 523170.05,
+     "valueUsd": 84569225,
+     "ealRatio": 0.00060154172
+    },
+    "S1M-MC": {
+     "sqft": 1464922.5,
+     "valueUsd": 225297970,
+     "ealRatio": 0.00035841922
+    },
+    "S2M-MC": {
+     "sqft": 1819568.5,
+     "valueUsd": 256676230,
+     "ealRatio": 0.00028740861
+    },
+    "S4M-MC": {
+     "sqft": 962602.33,
+     "valueUsd": 143955700,
+     "ealRatio": 0.00029763479
+    },
+    "S1M-HC": {
+     "sqft": 139205.41,
+     "valueUsd": 21096756,
+     "ealRatio": 0.00024517876
+    },
+    "S2M-HC": {
+     "sqft": 187835.73,
+     "valueUsd": 26068477,
+     "ealRatio": 0.00021466159
+    },
+    "S4M-HC": {
+     "sqft": 94106.714,
+     "valueUsd": 13838768,
+     "ealRatio": 0.00022103041
+    },
+    "RM2L-LC": {
+     "sqft": 3004292.7,
+     "valueUsd": 469136700,
+     "ealRatio": 0.0011978472
+    },
+    "RM2L-MC": {
+     "sqft": 2110860.4,
+     "valueUsd": 345282590,
+     "ealRatio": 0.0008253066
+    },
+    "RM2L-HC": {
+     "sqft": 334283.1,
+     "valueUsd": 55990429,
+     "ealRatio": 0.00053612339
+    },
+    "PC1-LC": {
+     "sqft": 21314481,
+     "valueUsd": 2780181500,
+     "ealRatio": 0.001654788
+    },
+    "C1L-LC": {
+     "sqft": 1112232.4,
+     "valueUsd": 167769250,
+     "ealRatio": 0.0011078663
+    },
+    "C1L-MC": {
+     "sqft": 1859577.1,
+     "valueUsd": 287866260,
+     "ealRatio": 0.00068689546
+    },
+    "PC1-MC": {
+     "sqft": 18208817,
+     "valueUsd": 2385728200,
+     "ealRatio": 0.0010855633
+    },
+    "C1L-HC": {
+     "sqft": 411632.87,
+     "valueUsd": 63489614,
+     "ealRatio": 0.00051716095
+    },
+    "PC1-HC": {
+     "sqft": 3097524.3,
+     "valueUsd": 419989080,
+     "ealRatio": 0.00074603665
+    },
+    "S4L-PC": {
+     "sqft": 23364.371,
+     "valueUsd": 3906453,
+     "ealRatio": 0.0014936184
+    },
+    "S1L-MC": {
+     "sqft": 9396568.7,
+     "valueUsd": 1394803500,
+     "ealRatio": 0.00052972936
+    },
+    "S2L-MC": {
+     "sqft": 5009277.5,
+     "valueUsd": 665994180,
+     "ealRatio": 0.00066939257
+    },
+    "S1L-HC": {
+     "sqft": 937600.39,
+     "valueUsd": 140194790,
+     "ealRatio": 0.00046011228
+    },
+    "S2L-HC": {
+     "sqft": 516237.75,
+     "valueUsd": 69297267,
+     "ealRatio": 0.00054685753
+    },
+    "RM2L-PC": {
+     "sqft": 7321.7847,
+     "valueUsd": 1277621.6,
+     "ealRatio": 0.0017168417
+    },
+    "PC1-PC": {
+     "sqft": 52646.154,
+     "valueUsd": 7647029.9,
+     "ealRatio": 0.0024355126
+    },
+    "S1H-PC": {
+     "sqft": 113777.09,
+     "valueUsd": 18868131,
+     "ealRatio": 0.001230511
+    },
+    "S4H-PC": {
+     "sqft": 56888.545,
+     "valueUsd": 9434065.5,
+     "ealRatio": 0.00090263117
+    },
+    "S5H-PC": {
+     "sqft": 398219.82,
+     "valueUsd": 66038459,
+     "ealRatio": 0.001108261
+    },
+    "S1H-LC": {
+     "sqft": 606058.92,
+     "valueUsd": 100505290,
+     "ealRatio": 0.00081207266
+    },
+    "S4H-LC": {
+     "sqft": 503327.23,
+     "valueUsd": 83468860,
+     "ealRatio": 0.00055347148
+    },
+    "S5H-LC": {
+     "sqft": 314986,
+     "valueUsd": 52235446,
+     "ealRatio": 0.00068194797
+    },
+    "S2H-LC": {
+     "sqft": 491151.32,
+     "valueUsd": 81449679,
+     "ealRatio": 0.00050660336
+    },
+    "S1H-MC": {
+     "sqft": 1609262.6,
+     "valueUsd": 266870750,
+     "ealRatio": 0.00041404835
+    },
+    "S2H-MC": {
+     "sqft": 1072841.7,
+     "valueUsd": 177913830,
+     "ealRatio": 0.00027524434
+    },
+    "S4H-MC": {
+     "sqft": 894034.76,
+     "valueUsd": 148261530,
+     "ealRatio": 0.00025142579
+    },
+    "S1H-HC": {
+     "sqft": 465520.71,
+     "valueUsd": 77199248,
+     "ealRatio": 0.00027397074
+    },
+    "S2H-HC": {
+     "sqft": 310347.14,
+     "valueUsd": 51466165,
+     "ealRatio": 0.00019429629
+    },
+    "S4H-HC": {
+     "sqft": 258622.62,
+     "valueUsd": 42888471,
+     "ealRatio": 0.000155892
+    }
+   }
+  },
+  "sacramento": {
+   "site": "sacramento",
+   "siteLabel": "Sacramento",
+   "county": "06067",
+   "designAccelerations": {
+    "sa02G": 0.92682713,
+    "sa10G": 0.35520654,
+    "sdsG": 0.61788475,
+    "sd1G": 0.23680436
+   },
+   "hazard": {
+    "sas475Gal": 469.61855,
+    "sas2475Gal": 812.82806
+   },
+   "facts": {
+    "label": "Sacramento",
+    "count": 480121,
+    "sqft": 1287490621.46,
+    "valueUsd": 189321819084,
+    "materials": {
+     "W": 238931,
+     "M": 207639,
+     "C": 16171,
+     "S": 11209,
+     "H": 6171,
+     "unknown": 0
+    },
+    "classCountSum": 480121,
+    "classSqftSum": 1287453218,
+    "classValueSum": 189321819083.83197,
+    "partition": {
+     "countExact": true,
+     "sqftRelDiff": 0.000029051442687499376,
+     "valueRelDiff": 8.875352348146255e-13
+    },
+    "refinementViolations": [],
+    "woodFloorShare": 0.4261658274277741,
+    "residentialValueShare": 0.6790467903226572,
+    "unsplitFloorShare": 0.07627301307145942,
+    "minGeometryCoverage": {
+     "coverage": 1,
+     "at": null
+    },
+    "res1NonWoodShare": 0.5033882440512086
+   },
+   "primary": {
+    "ealRatio": 0.0006447003,
+    "ealUsdPerYear": 122055830,
+    "mappedValueShare": 0.66087,
+    "mappedSqftShare": 0.657322,
+    "imputedValueShare": 0.0598068,
+    "unmappedValueShare": 0.279323
+   },
+   "highCode": {
+    "ealRatio": 0.00062673012,
+    "ealUsdPerYear": 118653690
+   },
+   "ibcEraRatio": 1.02867,
+   "byOccupancy": {
+    "RES1": {
+     "count": 386837,
+     "sqft": 682364660,
+     "valueUsd": 95024530000,
+     "ealRatio": 0.00094058538,
+     "ealUsd": 44544212,
+     "mappedSqftShare": 0.492514,
+     "imputedSqftShare": 0.00571487,
+     "unmappedSqftShare": 0.501771,
+     "probs50y": {
+      "structural": [
+       0.47963899,
+       0.12256438,
+       0.017451184,
+       0.003618928
+      ],
+      "nonstructuralDrift": [
+       0.51497944,
+       0.20245216,
+       0.026145946,
+       0.0098848503
+      ],
+      "nonstructuralAccel": [
+       0.70289238,
+       0.24349809,
+       0.036436223,
+       0.0041533933
+      ]
+     }
+    },
+    "RES2": {
+     "count": 5365,
+     "sqft": 9549935,
+     "valueUsd": 510652910,
+     "ealRatio": 0.0010576558,
+     "ealUsd": 540095.02,
+     "mappedSqftShare": 0.986932,
+     "imputedSqftShare": 0.0130682,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.51972382,
+       0.25425748,
+       0.051812527,
+       0.0070796886
+      ],
+      "nonstructuralDrift": [
+       0.55881625,
+       0.28469532,
+       0.055606779,
+       0.012805623
+      ],
+      "nonstructuralAccel": [
+       0.52636688,
+       0.11565402,
+       0.013557921,
+       0.0071347874
+      ]
+     }
+    },
+    "RES3A-F": {
+     "count": 50116,
+     "sqft": 193059250,
+     "valueUsd": 29766507000,
+     "ealRatio": 0.00085444084,
+     "ealUsd": 25601697,
+     "mappedSqftShare": 0.979526,
+     "imputedSqftShare": 0.0204742,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.42699831,
+       0.13984189,
+       0.027212314,
+       0.0057693905
+      ],
+      "nonstructuralDrift": [
+       0.43848219,
+       0.17187647,
+       0.025482391,
+       0.00975215
+      ],
+      "nonstructuralAccel": [
+       0.58586934,
+       0.17586081,
+       0.026183199,
+       0.0061636491
+      ]
+     }
+    },
+    "RES4": {
+     "count": 317,
+     "sqft": 6405887,
+     "valueUsd": 1253135200,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "RES5": {
+     "count": 47,
+     "sqft": 986939,
+     "valueUsd": 182142470,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "RES6": {
+     "count": 558,
+     "sqft": 8482788,
+     "valueUsd": 1821406000,
+     "ealRatio": 0.00069259953,
+     "ealUsd": 1261505,
+     "mappedSqftShare": 0.487448,
+     "imputedSqftShare": 0.512552,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.37206645,
+       0.091310854,
+       0.013062522,
+       0.0032363261
+      ],
+      "nonstructuralDrift": [
+       0.40408538,
+       0.14845886,
+       0.021940529,
+       0.0070255416
+      ],
+      "nonstructuralAccel": [
+       0.61573477,
+       0.14857952,
+       0.019449627,
+       0.0036757641
+      ]
+     }
+    },
+    "COM1": {
+     "count": 4898,
+     "sqft": 55498473,
+     "valueUsd": 7953800700,
+     "ealRatio": 0.00090586764,
+     "ealUsd": 7133867.2,
+     "mappedSqftShare": 0.921589,
+     "imputedSqftShare": 0.078411,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.40072796,
+       0.17528544,
+       0.04273053,
+       0.0078043221
+      ],
+      "nonstructuralDrift": [
+       0.44807203,
+       0.181662,
+       0.029366587,
+       0.0096780008
+      ],
+      "nonstructuralAccel": [
+       0.6080736,
+       0.16269256,
+       0.02290823,
+       0.0081045814
+      ]
+     }
+    },
+    "COM2": {
+     "count": 3515,
+     "sqft": 48357966,
+     "valueUsd": 6134310000,
+     "ealRatio": 0.0010208558,
+     "ealUsd": 6213382.5,
+     "mappedSqftShare": 0.942276,
+     "imputedSqftShare": 0.0577238,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.42233786,
+       0.20669743,
+       0.052416815,
+       0.0084482773
+      ],
+      "nonstructuralDrift": [
+       0.46329888,
+       0.19805292,
+       0.033145318,
+       0.010000256
+      ],
+      "nonstructuralAccel": [
+       0.63218797,
+       0.18207296,
+       0.026239888,
+       0.0087297866
+      ]
+     }
+    },
+    "COM3": {
+     "count": 4068,
+     "sqft": 26767362,
+     "valueUsd": 4244711000,
+     "ealRatio": 0.001041666,
+     "ealUsd": 4409284.4,
+     "mappedSqftShare": 0.844183,
+     "imputedSqftShare": 0.155817,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.43723205,
+       0.22349122,
+       0.05894785,
+       0.010040136
+      ],
+      "nonstructuralDrift": [
+       0.47133118,
+       0.20042715,
+       0.034051944,
+       0.011130168
+      ],
+      "nonstructuralAccel": [
+       0.64424305,
+       0.18299528,
+       0.025645808,
+       0.010278485
+      ]
+     }
+    },
+    "COM4": {
+     "count": 7957,
+     "sqft": 61558338,
+     "valueUsd": 10121224000,
+     "ealRatio": 0.00084618262,
+     "ealUsd": 8472458.4,
+     "mappedSqftShare": 0.860336,
+     "imputedSqftShare": 0.139664,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.39040126,
+       0.15683078,
+       0.035902812,
+       0.0066181935
+      ],
+      "nonstructuralDrift": [
+       0.42513264,
+       0.1673636,
+       0.026539413,
+       0.0086616654
+      ],
+      "nonstructuralAccel": [
+       0.61812616,
+       0.16510455,
+       0.022686958,
+       0.0070045681
+      ]
+     }
+    },
+    "COM5": {
+     "count": 971,
+     "sqft": 5260166,
+     "valueUsd": 1361159700,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM6": {
+     "count": 98,
+     "sqft": 3384336,
+     "valueUsd": 602918360,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM7": {
+     "count": 1613,
+     "sqft": 15226537,
+     "valueUsd": 2619662500,
+     "ealRatio": 0.00080331443,
+     "ealUsd": 2079797.5,
+     "mappedSqftShare": 0.738855,
+     "imputedSqftShare": 0.261145,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.36859368,
+       0.13883739,
+       0.032081966,
+       0.0069650365
+      ],
+      "nonstructuralDrift": [
+       0.4344362,
+       0.16479587,
+       0.025860323,
+       0.0093393396
+      ],
+      "nonstructuralAccel": [
+       0.58086379,
+       0.14547002,
+       0.020410444,
+       0.0073398065
+      ]
+     }
+    },
+    "COM8": {
+     "count": 2959,
+     "sqft": 23188542,
+     "valueUsd": 4834405000,
+     "ealRatio": 0.00087064493,
+     "ealUsd": 4186633.9,
+     "mappedSqftShare": 0.893522,
+     "imputedSqftShare": 0.106478,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.36823871,
+       0.17435634,
+       0.043817437,
+       0.0083075136
+      ],
+      "nonstructuralDrift": [
+       0.44229657,
+       0.17419357,
+       0.027986958,
+       0.0095373374
+      ],
+      "nonstructuralAccel": [
+       0.59111078,
+       0.15649226,
+       0.021724334,
+       0.0085733321
+      ]
+     }
+    },
+    "COM9": {
+     "count": 34,
+     "sqft": 690866,
+     "valueUsd": 130120090,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM10": {
+     "count": 182,
+     "sqft": 2001323,
+     "valueUsd": 278205550,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND1": {
+     "count": 378,
+     "sqft": 7409676,
+     "valueUsd": 919881300,
+     "ealRatio": 0.00083929643,
+     "ealUsd": 728221.83,
+     "mappedSqftShare": 0.386181,
+     "imputedSqftShare": 0.557767,
+     "unmappedSqftShare": 0.0560521,
+     "probs50y": {
+      "structural": [
+       0.51972382,
+       0.25425748,
+       0.051812527,
+       0.0070796886
+      ],
+      "nonstructuralDrift": [
+       0.55881625,
+       0.28469532,
+       0.055606779,
+       0.012805623
+      ],
+      "nonstructuralAccel": [
+       0.52636688,
+       0.11565402,
+       0.013557921,
+       0.0071347874
+      ]
+     }
+    },
+    "IND2": {
+     "count": 1781,
+     "sqft": 25505023,
+     "valueUsd": 3232799800,
+     "ealRatio": 0.00099052641,
+     "ealUsd": 3203651.3,
+     "mappedSqftShare": 0.918494,
+     "imputedSqftShare": 0.0815062,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.42626642,
+       0.21757242,
+       0.056371031,
+       0.009605732
+      ],
+      "nonstructuralDrift": [
+       0.4854005,
+       0.20786921,
+       0.034824279,
+       0.010991989
+      ],
+      "nonstructuralAccel": [
+       0.61840436,
+       0.17433531,
+       0.024986013,
+       0.0097704279
+      ]
+     }
+    },
+    "IND3": {
+     "count": 138,
+     "sqft": 3493721,
+     "valueUsd": 433133030,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND4": {
+     "count": 57,
+     "sqft": 1010796,
+     "valueUsd": 127053920,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND5": {
+     "count": 1249,
+     "sqft": 11926290,
+     "valueUsd": 1837021600,
+     "ealRatio": 0.00057659513,
+     "ealUsd": 1010056.7,
+     "mappedSqftShare": 0.529484,
+     "imputedSqftShare": 0.455864,
+     "unmappedSqftShare": 0.0146526,
+     "probs50y": {
+      "structural": [
+       0.46463028,
+       0.20968681,
+       0.041677321,
+       0.0065144208
+      ],
+      "nonstructuralDrift": [
+       0.41334806,
+       0.1860597,
+       0.033937811,
+       0.0096203632
+      ],
+      "nonstructuralAccel": [
+       0.30289167,
+       0.06618849,
+       0.01002611,
+       0.0065442883
+      ]
+     }
+    },
+    "IND6": {
+     "count": 3153,
+     "sqft": 21600871,
+     "valueUsd": 2953233000,
+     "ealRatio": 0.00094196767,
+     "ealUsd": 2751966.1,
+     "mappedSqftShare": 0.811751,
+     "imputedSqftShare": 0.188249,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.43102059,
+       0.19718495,
+       0.048583541,
+       0.0082226177
+      ],
+      "nonstructuralDrift": [
+       0.47167691,
+       0.19756949,
+       0.032278976,
+       0.01026124
+      ],
+      "nonstructuralAccel": [
+       0.62553895,
+       0.1683941,
+       0.023523417,
+       0.0084986323
+      ]
+     }
+    },
+    "AGR1": {
+     "count": 697,
+     "sqft": 3086090,
+     "valueUsd": 491640350,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "REL1": {
+     "count": 1702,
+     "sqft": 14252026,
+     "valueUsd": 2782300300,
+     "ealRatio": 0.00089420245,
+     "ealUsd": 2465986.4,
+     "mappedSqftShare": 0.747174,
+     "imputedSqftShare": 0.252826,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.4081623,
+       0.17047582,
+       0.040768394,
+       0.0072426432
+      ],
+      "nonstructuralDrift": [
+       0.43450129,
+       0.17335754,
+       0.028223536,
+       0.0093285104
+      ],
+      "nonstructuralAccel": [
+       0.64105587,
+       0.17019901,
+       0.022539018,
+       0.0075369705
+      ]
+     }
+    },
+    "GOV1": {
+     "count": 575,
+     "sqft": 15733756,
+     "valueUsd": 2786035600,
+     "ealRatio": 0.00094100413,
+     "ealUsd": 2535892.6,
+     "mappedSqftShare": 0.659014,
+     "imputedSqftShare": 0.340986,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.39592512,
+       0.19127972,
+       0.049341986,
+       0.0094253214
+      ],
+      "nonstructuralDrift": [
+       0.44865274,
+       0.18188241,
+       0.030317046,
+       0.010556728
+      ],
+      "nonstructuralAccel": [
+       0.60853792,
+       0.16347213,
+       0.022932989,
+       0.0096885417
+      ]
+     }
+    },
+    "GOV2": {
+     "count": 54,
+     "sqft": 1707491,
+     "valueUsd": 256541940,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "EDU1": {
+     "count": 796,
+     "sqft": 38882699,
+     "valueUsd": 6656389500,
+     "ealRatio": 0.00070015299,
+     "ealUsd": 4917126.5,
+     "mappedSqftShare": 0.826481,
+     "imputedSqftShare": 0.173519,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.39579012,
+       0.16696639,
+       0.037993028,
+       0.0077284712
+      ],
+      "nonstructuralDrift": [
+       0.36337009,
+       0.13757824,
+       0.021561967,
+       0.0087952099
+      ],
+      "nonstructuralAccel": [
+       0.38099615,
+       0.095175739,
+       0.015019252,
+       0.0078590271
+      ]
+     }
+    },
+    "EDU2": {
+     "count": 6,
+     "sqft": 61415,
+     "valueUsd": 6897854.7,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   },
+   "types": {
+    "W1-PC": {
+     "sqft": 7254824,
+     "valueUsd": 1034099600,
+     "ealRatio": 0.0016233662
+    },
+    "W1-LC": {
+     "sqft": 154866550,
+     "valueUsd": 22181090000,
+     "ealRatio": 0.0012007091
+    },
+    "W1-MC": {
+     "sqft": 197596580,
+     "valueUsd": 28039868000,
+     "ealRatio": 0.00083114556
+    },
+    "W1-HC": {
+     "sqft": 41081998,
+     "valueUsd": 5753152400,
+     "ealRatio": 0.00063397457
+    },
+    "W2-PC": {
+     "sqft": 1519167,
+     "valueUsd": 246044040,
+     "ealRatio": 0.001019809
+    },
+    "W2-LC": {
+     "sqft": 52593970,
+     "valueUsd": 8402427500,
+     "ealRatio": 0.00077510224
+    },
+    "W2-MC": {
+     "sqft": 50589266,
+     "valueUsd": 8010679800,
+     "ealRatio": 0.00063402039
+    },
+    "W2-HC": {
+     "sqft": 12420628,
+     "valueUsd": 1955930900,
+     "ealRatio": 0.00052532864
+    },
+    "MH-LC": {
+     "sqft": 4492899,
+     "valueUsd": 432484280,
+     "ealRatio": 0.00090233024
+    },
+    "MH-MC": {
+     "sqft": 10003035,
+     "valueUsd": 813325590,
+     "ealRatio": 0.00093519066
+    },
+    "MH-HC": {
+     "sqft": 1213741,
+     "valueUsd": 148447800,
+     "ealRatio": 0.00086379816
+    },
+    "RM1L-PC": {
+     "sqft": 274452.69,
+     "valueUsd": 46001759,
+     "ealRatio": 0.001666913
+    },
+    "URML-PC": {
+     "sqft": 873532.45,
+     "valueUsd": 143988680,
+     "ealRatio": 0.0028608582
+    },
+    "RM1L-LC": {
+     "sqft": 32746190,
+     "valueUsd": 5288585600,
+     "ealRatio": 0.0011526133
+    },
+    "URML-LC": {
+     "sqft": 4567631,
+     "valueUsd": 731449910,
+     "ealRatio": 0.0018396505
+    },
+    "RM1L-MC": {
+     "sqft": 32235460,
+     "valueUsd": 5149631200,
+     "ealRatio": 0.00085423059
+    },
+    "RM1L-HC": {
+     "sqft": 7760175.6,
+     "valueUsd": 1219182800,
+     "ealRatio": 0.00057254549
+    },
+    "C2L-PC": {
+     "sqft": 923070.74,
+     "valueUsd": 146710660,
+     "ealRatio": 0.0014063123
+    },
+    "C3L-PC": {
+     "sqft": 165681.55,
+     "valueUsd": 26551390,
+     "ealRatio": 0.0018424589
+    },
+    "C2L-LC": {
+     "sqft": 28935219,
+     "valueUsd": 4523827500,
+     "ealRatio": 0.00097834645
+    },
+    "C3L-LC": {
+     "sqft": 4591383.8,
+     "valueUsd": 729821380,
+     "ealRatio": 0.0012725722
+    },
+    "PC2L-LC": {
+     "sqft": 3226011.2,
+     "valueUsd": 476331840,
+     "ealRatio": 0.0011598698
+    },
+    "C2L-MC": {
+     "sqft": 19901861,
+     "valueUsd": 3147194900,
+     "ealRatio": 0.00069639509
+    },
+    "C3L-MC": {
+     "sqft": 1054590.4,
+     "valueUsd": 164497150,
+     "ealRatio": 0.0012780747
+    },
+    "PC2L-MC": {
+     "sqft": 5013903.7,
+     "valueUsd": 750304060,
+     "ealRatio": 0.00077028759
+    },
+    "C2L-HC": {
+     "sqft": 5117588.4,
+     "valueUsd": 804806640,
+     "ealRatio": 0.00050973004
+    },
+    "C3L-HC": {
+     "sqft": 165260.82,
+     "valueUsd": 25473744,
+     "ealRatio": 0.0012901186
+    },
+    "PC2L-HC": {
+     "sqft": 1242811.4,
+     "valueUsd": 186534990,
+     "ealRatio": 0.00057583273
+    },
+    "S1L-PC": {
+     "sqft": 71463.317,
+     "valueUsd": 12705836,
+     "ealRatio": 0.0011495363
+    },
+    "S2L-PC": {
+     "sqft": 21953.333,
+     "valueUsd": 3383032.1,
+     "ealRatio": 0.0012038648
+    },
+    "S3-PC": {
+     "sqft": 72312.077,
+     "valueUsd": 10930619,
+     "ealRatio": 0.0024216696
+    },
+    "S5L-PC": {
+     "sqft": 255101.76,
+     "valueUsd": 40112873,
+     "ealRatio": 0.0015585525
+    },
+    "S1L-LC": {
+     "sqft": 9176634.9,
+     "valueUsd": 1501563600,
+     "ealRatio": 0.00077849648
+    },
+    "S2L-LC": {
+     "sqft": 5301587.1,
+     "valueUsd": 844109810,
+     "ealRatio": 0.00088938417
+    },
+    "S3-LC": {
+     "sqft": 7182396.6,
+     "valueUsd": 1065586800,
+     "ealRatio": 0.0017244356
+    },
+    "S5L-LC": {
+     "sqft": 2390221.9,
+     "valueUsd": 361997750,
+     "ealRatio": 0.0010847206
+    },
+    "S4L-LC": {
+     "sqft": 4598864.5,
+     "valueUsd": 711695550,
+     "ealRatio": 0.00095441649
+    },
+    "S3-MC": {
+     "sqft": 4895000.5,
+     "valueUsd": 702303050,
+     "ealRatio": 0.0011726734
+    },
+    "S4L-MC": {
+     "sqft": 5134786.6,
+     "valueUsd": 773357470,
+     "ealRatio": 0.0006101526
+    },
+    "S3-HC": {
+     "sqft": 1134995.5,
+     "valueUsd": 166759830,
+     "ealRatio": 0.00089853293
+    },
+    "S4L-HC": {
+     "sqft": 959346.14,
+     "valueUsd": 146215350,
+     "ealRatio": 0.0004860235
+    },
+    "S1M-LC": {
+     "sqft": 1608009,
+     "valueUsd": 248593290,
+     "ealRatio": 0.00069329799
+    },
+    "S2M-LC": {
+     "sqft": 2685605,
+     "valueUsd": 401768850,
+     "ealRatio": 0.00047651336
+    },
+    "S4M-LC": {
+     "sqft": 1329898.3,
+     "valueUsd": 206635820,
+     "ealRatio": 0.00052969392
+    },
+    "S1M-MC": {
+     "sqft": 1457261.8,
+     "valueUsd": 221507470,
+     "ealRatio": 0.00031216334
+    },
+    "S2M-MC": {
+     "sqft": 2844975.4,
+     "valueUsd": 415895470,
+     "ealRatio": 0.00025603253
+    },
+    "S4M-MC": {
+     "sqft": 1140201.8,
+     "valueUsd": 170393320,
+     "ealRatio": 0.00026596992
+    },
+    "S1M-HC": {
+     "sqft": 810998.5,
+     "valueUsd": 132104260,
+     "ealRatio": 0.00022414045
+    },
+    "S2M-HC": {
+     "sqft": 980172.19,
+     "valueUsd": 150993540,
+     "ealRatio": 0.00019615204
+    },
+    "S4M-HC": {
+     "sqft": 528114.7,
+     "valueUsd": 84495498,
+     "ealRatio": 0.00020204391
+    },
+    "S1H-LC": {
+     "sqft": 9665258.5,
+     "valueUsd": 1403760600,
+     "ealRatio": 0.00067827881
+    },
+    "S2H-LC": {
+     "sqft": 2843765.2,
+     "valueUsd": 421896710,
+     "ealRatio": 0.00041871637
+    },
+    "S4H-LC": {
+     "sqft": 1859492.5,
+     "valueUsd": 280580830,
+     "ealRatio": 0.00045874935
+    },
+    "S1H-MC": {
+     "sqft": 7712961.6,
+     "valueUsd": 1184112500,
+     "ealRatio": 0.00033588485
+    },
+    "S2H-MC": {
+     "sqft": 3176527.4,
+     "valueUsd": 509051180,
+     "ealRatio": 0.00022333556
+    },
+    "S4H-MC": {
+     "sqft": 2067376,
+     "valueUsd": 336723100,
+     "ealRatio": 0.00021732905
+    },
+    "S1H-HC": {
+     "sqft": 1785725.5,
+     "valueUsd": 289343640,
+     "ealRatio": 0.00023963694
+    },
+    "S2H-HC": {
+     "sqft": 890501.14,
+     "valueUsd": 149949330,
+     "ealRatio": 0.00017468838
+    },
+    "S4H-HC": {
+     "sqft": 740971.49,
+     "valueUsd": 124789850,
+     "ealRatio": 0.00013950724
+    },
+    "RM2L-LC": {
+     "sqft": 3316597.5,
+     "valueUsd": 543628100,
+     "ealRatio": 0.0011075343
+    },
+    "RM2L-MC": {
+     "sqft": 3479138.1,
+     "valueUsd": 581938900,
+     "ealRatio": 0.0008044979
+    },
+    "RM2L-HC": {
+     "sqft": 903295.41,
+     "valueUsd": 145253980,
+     "ealRatio": 0.00054231125
+    },
+    "PC1-LC": {
+     "sqft": 19619316,
+     "valueUsd": 2707495800,
+     "ealRatio": 0.0015664602
+    },
+    "C1L-LC": {
+     "sqft": 1664563.3,
+     "valueUsd": 251434930,
+     "ealRatio": 0.0010264594
+    },
+    "C1L-MC": {
+     "sqft": 3462926.7,
+     "valueUsd": 531526170,
+     "ealRatio": 0.00064120541
+    },
+    "PC1-MC": {
+     "sqft": 22681321,
+     "valueUsd": 3108608400,
+     "ealRatio": 0.0010554947
+    },
+    "C1L-HC": {
+     "sqft": 1062657.7,
+     "valueUsd": 163525630,
+     "ealRatio": 0.00050432105
+    },
+    "PC1-HC": {
+     "sqft": 6140379.8,
+     "valueUsd": 843789260,
+     "ealRatio": 0.00072062328
+    },
+    "S4L-PC": {
+     "sqft": 21400.513,
+     "valueUsd": 3625147,
+     "ealRatio": 0.0013861949
+    },
+    "S1L-MC": {
+     "sqft": 9403631.5,
+     "valueUsd": 1511054300,
+     "ealRatio": 0.00048915625
+    },
+    "S2L-MC": {
+     "sqft": 3682768.4,
+     "valueUsd": 576718950,
+     "ealRatio": 0.00066606672
+    },
+    "S1L-HC": {
+     "sqft": 2240957.9,
+     "valueUsd": 349480400,
+     "ealRatio": 0.00042735186
+    },
+    "S2L-HC": {
+     "sqft": 757043.94,
+     "valueUsd": 115665480,
+     "ealRatio": 0.00055068171
+    },
+    "RM2L-PC": {
+     "sqft": 4067.8556,
+     "valueUsd": 722415.53,
+     "ealRatio": 0.0015699526
+    },
+    "PC1-PC": {
+     "sqft": 22889.713,
+     "valueUsd": 3374233.4,
+     "ealRatio": 0.0022266405
+    },
+    "S5M-LC": {
+     "sqft": 29419.727,
+     "valueUsd": 5025638.9,
+     "ealRatio": 0.00060996235
+    },
+    "S5H-LC": {
+     "sqft": 29417.818,
+     "valueUsd": 5025312.8,
+     "ealRatio": 0.00061706756
+    }
+   }
+  },
+  "sanfrancisco": {
+   "site": "sanfrancisco",
+   "siteLabel": "San Francisco",
+   "county": "06075",
+   "designAccelerations": {
+    "sa02G": 2.9081081,
+    "sa10G": 1.0814066,
+    "sdsG": 1.9387387,
+    "sd1G": 0.72093773
+   },
+   "hazard": {
+    "sas475Gal": 1470.0097,
+    "sas2475Gal": 2543.0553
+   },
+   "facts": {
+    "label": "San Francisco",
+    "count": 222799,
+    "sqft": 610771444.735,
+    "valueUsd": 118155945508,
+    "materials": {
+     "W": 113972,
+     "M": 86552,
+     "C": 12433,
+     "S": 9589,
+     "H": 253,
+     "unknown": 0
+    },
+    "classCountSum": 222799,
+    "classSqftSum": 610747118,
+    "classValueSum": 118155945507.84724,
+    "partition": {
+     "countExact": true,
+     "sqftRelDiff": 0.00003982952249931908,
+     "valueRelDiff": 1.2928315765061933e-12
+    },
+    "refinementViolations": [],
+    "woodFloorShare": 0.452231122428851,
+    "residentialValueShare": 0.7198108319873122,
+    "unsplitFloorShare": 0.12360632385614503,
+    "minGeometryCoverage": {
+     "coverage": 1,
+     "at": null
+    },
+    "res1NonWoodShare": 0.5053229280281551
+   },
+   "primary": {
+    "ealRatio": 0.0040201087,
+    "ealUsdPerYear": 474999740,
+    "mappedValueShare": 0.695398,
+    "mappedSqftShare": 0.688428,
+    "imputedValueShare": 0.0975304,
+    "unmappedValueShare": 0.207072
+   },
+   "highCode": {
+    "ealRatio": 0.0040358865,
+    "ealUsdPerYear": 476863990
+   },
+   "ibcEraRatio": 0.996091,
+   "byOccupancy": {
+    "RES1": {
+     "count": 150705,
+     "sqft": 229269590,
+     "valueUsd": 42111837000,
+     "ealRatio": 0.0055822705,
+     "ealUsd": 117091720,
+     "mappedSqftShare": 0.491929,
+     "imputedSqftShare": 0.00736634,
+     "unmappedSqftShare": 0.500704,
+     "probs50y": {
+      "structural": [
+       0.90953133,
+       0.58278468,
+       0.20715246,
+       0.070200842
+      ],
+      "nonstructuralDrift": [
+       0.90291729,
+       0.66257833,
+       0.23659603,
+       0.11559008
+      ],
+      "nonstructuralAccel": [
+       0.9580111,
+       0.64788286,
+       0.18922929,
+       0.071814598
+      ]
+     }
+    },
+    "RES2": {
+     "count": 26,
+     "sqft": 46536,
+     "valueUsd": 9218407.5,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "RES3A-F": {
+     "count": 43553,
+     "sqft": 193937820,
+     "valueUsd": 39333958000,
+     "ealRatio": 0.0051466087,
+     "ealUsd": 202190160,
+     "mappedSqftShare": 0.994128,
+     "imputedSqftShare": 0.00587225,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.88567209,
+       0.60652266,
+       0.25668263,
+       0.10245253
+      ],
+      "nonstructuralDrift": [
+       0.8455231,
+       0.59217415,
+       0.21515557,
+       0.12681486
+      ],
+      "nonstructuralAccel": [
+       0.83968128,
+       0.47017999,
+       0.15675765,
+       0.10300423
+      ]
+     }
+    },
+    "RES4": {
+     "count": 613,
+     "sqft": 11598520,
+     "valueUsd": 2648169500,
+     "ealRatio": 0.0044049243,
+     "ealUsd": 11664986,
+     "mappedSqftShare": 0.671842,
+     "imputedSqftShare": 0.328158,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.84662511,
+       0.64510722,
+       0.35214154,
+       0.14529542
+      ],
+      "nonstructuralDrift": [
+       0.70811964,
+       0.43484384,
+       0.15582663,
+       0.14558224
+      ],
+      "nonstructuralAccel": [
+       0.2754091,
+       0.1665884,
+       0.1465505,
+       0.14530348
+      ]
+     }
+    },
+    "RES5": {
+     "count": 60,
+     "sqft": 3122329,
+     "valueUsd": 180857330,
+     "ealRatio": 0.0057220626,
+     "ealUsd": 1034877,
+     "mappedSqftShare": 0.551941,
+     "imputedSqftShare": 0.448059,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.88143558,
+       0.66536202,
+       0.35155169,
+       0.13149341
+      ],
+      "nonstructuralDrift": [
+       0.8593852,
+       0.59552508,
+       0.20976452,
+       0.13615529
+      ],
+      "nonstructuralAccel": [
+       0.90545871,
+       0.46052096,
+       0.16426846,
+       0.13223999
+      ]
+     }
+    },
+    "RES6": {
+     "count": 269,
+     "sqft": 3090459,
+     "valueUsd": 765889840,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM1": {
+     "count": 4311,
+     "sqft": 22594915,
+     "valueUsd": 3988982100,
+     "ealRatio": 0.0050217198,
+     "ealUsd": 19972501,
+     "mappedSqftShare": 0.812184,
+     "imputedSqftShare": 0.187816,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.84026535,
+       0.5979628,
+       0.28261924,
+       0.10911113
+      ],
+      "nonstructuralDrift": [
+       0.8093953,
+       0.53835998,
+       0.18449323,
+       0.11668089
+      ],
+      "nonstructuralAccel": [
+       0.76757499,
+       0.39616922,
+       0.14284701,
+       0.11005875
+      ]
+     }
+    },
+    "COM2": {
+     "count": 2034,
+     "sqft": 14448357,
+     "valueUsd": 2481401700,
+     "ealRatio": 0.0048190775,
+     "ealUsd": 11833189,
+     "mappedSqftShare": 0.672844,
+     "imputedSqftShare": 0.327156,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.83774877,
+       0.60000528,
+       0.26911504,
+       0.09292221
+      ],
+      "nonstructuralDrift": [
+       0.80975822,
+       0.53321489,
+       0.17455188,
+       0.10151915
+      ],
+      "nonstructuralAccel": [
+       0.72624039,
+       0.42682929,
+       0.15084683,
+       0.094588462
+      ]
+     }
+    },
+    "COM3": {
+     "count": 3058,
+     "sqft": 12289250,
+     "valueUsd": 2355111600,
+     "ealRatio": 0.005970237,
+     "ealUsd": 14107911,
+     "mappedSqftShare": 0.565973,
+     "imputedSqftShare": 0.434027,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.87081325,
+       0.67136054,
+       0.34334647,
+       0.12965411
+      ],
+      "nonstructuralDrift": [
+       0.86691585,
+       0.61596748,
+       0.2228439,
+       0.13599869
+      ],
+      "nonstructuralAccel": [
+       0.93231721,
+       0.54030851,
+       0.18074245,
+       0.13095729
+      ]
+     }
+    },
+    "COM4": {
+     "count": 6616,
+     "sqft": 41061161,
+     "valueUsd": 8454864700,
+     "ealRatio": 0.0040242832,
+     "ealUsd": 34239181,
+     "mappedSqftShare": 0.866401,
+     "imputedSqftShare": 0.133599,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.80659598,
+       0.53094199,
+       0.23013471,
+       0.085888496
+      ],
+      "nonstructuralDrift": [
+       0.77350015,
+       0.48847773,
+       0.1559311,
+       0.096466104
+      ],
+      "nonstructuralAccel": [
+       0.67806209,
+       0.35833097,
+       0.129214,
+       0.087579684
+      ]
+     }
+    },
+    "COM5": {
+     "count": 790,
+     "sqft": 3015522,
+     "valueUsd": 876534240,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM6": {
+     "count": 97,
+     "sqft": 2068565,
+     "valueUsd": 433377900,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM7": {
+     "count": 1006,
+     "sqft": 6522335,
+     "valueUsd": 1454556900,
+     "ealRatio": 0.0037354011,
+     "ealUsd": 5433353.5,
+     "mappedSqftShare": 0.260295,
+     "imputedSqftShare": 0.739705,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.83442444,
+       0.47765543,
+       0.16098689,
+       0.071242627
+      ],
+      "nonstructuralDrift": [
+       0.81827204,
+       0.5377076,
+       0.18171805,
+       0.095014913
+      ],
+      "nonstructuralAccel": [
+       0.87589149,
+       0.38533053,
+       0.1040188,
+       0.072373546
+      ]
+     }
+    },
+    "COM8": {
+     "count": 3279,
+     "sqft": 14132433,
+     "valueUsd": 3406415900,
+     "ealRatio": 0.0052340679,
+     "ealUsd": 17552749,
+     "mappedSqftShare": 0.707252,
+     "imputedSqftShare": 0.292748,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.81509017,
+       0.61048314,
+       0.31091383,
+       0.12441691
+      ],
+      "nonstructuralDrift": [
+       0.84709147,
+       0.5814239,
+       0.20570359,
+       0.1307106
+      ],
+      "nonstructuralAccel": [
+       0.87371803,
+       0.45568542,
+       0.16166675,
+       0.1255633
+      ]
+     }
+    },
+    "COM9": {
+     "count": 40,
+     "sqft": 286303,
+     "valueUsd": 69378786,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM10": {
+     "count": 108,
+     "sqft": 805610,
+     "valueUsd": 119576620,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND1": {
+     "count": 237,
+     "sqft": 2463506,
+     "valueUsd": 367393820,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND2": {
+     "count": 1730,
+     "sqft": 16540911,
+     "valueUsd": 2573465000,
+     "ealRatio": 0.0045543198,
+     "ealUsd": 11519874,
+     "mappedSqftShare": 0.783613,
+     "imputedSqftShare": 0.216387,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.81921469,
+       0.58849067,
+       0.26198948,
+       0.091143101
+      ],
+      "nonstructuralDrift": [
+       0.84791709,
+       0.58188168,
+       0.19505352,
+       0.10232476
+      ],
+      "nonstructuralAccel": [
+       0.89649447,
+       0.48717993,
+       0.15604303,
+       0.092999052
+      ]
+     }
+    },
+    "IND3": {
+     "count": 128,
+     "sqft": 1369557,
+     "valueUsd": 206359240,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND4": {
+     "count": 20,
+     "sqft": 257840,
+     "valueUsd": 38532290,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND5": {
+     "count": 134,
+     "sqft": 797269,
+     "valueUsd": 156591880,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND6": {
+     "count": 1610,
+     "sqft": 7508164,
+     "valueUsd": 1181652700,
+     "ealRatio": 0.0050381756,
+     "ealUsd": 5953373.9,
+     "mappedSqftShare": 0.259311,
+     "imputedSqftShare": 0.740689,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.8686082,
+       0.64794016,
+       0.31417553,
+       0.1101113
+      ],
+      "nonstructuralDrift": [
+       0.85802063,
+       0.59817853,
+       0.20650072,
+       0.11788486
+      ],
+      "nonstructuralAccel": [
+       0.92072988,
+       0.49660048,
+       0.16316176,
+       0.1113511
+      ]
+     }
+    },
+    "AGR1": {
+     "count": 162,
+     "sqft": 405454,
+     "valueUsd": 79335255,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "REL1": {
+     "count": 1345,
+     "sqft": 5741072,
+     "valueUsd": 1372761700,
+     "ealRatio": 0.006162484,
+     "ealUsd": 8470871.9,
+     "mappedSqftShare": 0.499777,
+     "imputedSqftShare": 0.500223,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.88294642,
+       0.68874595,
+       0.36300107,
+       0.13883266
+      ],
+      "nonstructuralDrift": [
+       0.86898732,
+       0.61722049,
+       0.22496182,
+       0.142669
+      ],
+      "nonstructuralAccel": [
+       0.93210253,
+       0.52136767,
+       0.17615676,
+       0.13956791
+      ]
+     }
+    },
+    "GOV1": {
+     "count": 256,
+     "sqft": 4816053,
+     "valueUsd": 1086037200,
+     "ealRatio": 0.0031836429,
+     "ealUsd": 3457554.7,
+     "mappedSqftShare": 0.507264,
+     "imputedSqftShare": 0.492736,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.8330856,
+       0.58524649,
+       0.26518721,
+       0.096866544
+      ],
+      "nonstructuralDrift": [
+       0.66996341,
+       0.36859109,
+       0.11066772,
+       0.096931428
+      ],
+      "nonstructuralAccel": [
+       0.17979229,
+       0.10378528,
+       0.096925927,
+       0.096866544
+      ]
+     }
+    },
+    "GOV2": {
+     "count": 37,
+     "sqft": 1046389,
+     "valueUsd": 172976940,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "EDU1": {
+     "count": 539,
+     "sqft": 11032264,
+     "valueUsd": 2144667500,
+     "ealRatio": 0.0048853436,
+     "ealUsd": 10477438,
+     "mappedSqftShare": 0.25735,
+     "imputedSqftShare": 0.74265,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.84702617,
+       0.63256279,
+       0.33612054,
+       0.14811235
+      ],
+      "nonstructuralDrift": [
+       0.65443034,
+       0.42995915,
+       0.1710992,
+       0.14827635
+      ],
+      "nonstructuralAccel": [
+       0.61055247,
+       0.2361519,
+       0.14920943,
+       0.14811241
+      ]
+     }
+    },
+    "EDU2": {
+     "count": 36,
+     "sqft": 478944,
+     "valueUsd": 86042001,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   },
+   "types": {
+    "W1-PC": {
+     "sqft": 84027593,
+     "valueUsd": 16094159000,
+     "ealRatio": 0.006732237
+    },
+    "W1-LC": {
+     "sqft": 62715052,
+     "valueUsd": 11843131000,
+     "ealRatio": 0.0052861097
+    },
+    "W1-MC": {
+     "sqft": 4817943,
+     "valueUsd": 906463390,
+     "ealRatio": 0.0040652233
+    },
+    "W1-HC": {
+     "sqft": 5786578,
+     "valueUsd": 1085942000,
+     "ealRatio": 0.003245348
+    },
+    "W1-SC": {
+     "sqft": 3440019,
+     "valueUsd": 638304190,
+     "ealRatio": 0.0028559453
+    },
+    "W2-PC": {
+     "sqft": 58816337,
+     "valueUsd": 11608549000,
+     "ealRatio": 0.0044658691
+    },
+    "W2-LC": {
+     "sqft": 27657705,
+     "valueUsd": 5474041300,
+     "ealRatio": 0.0035407186
+    },
+    "W2-MC": {
+     "sqft": 3389594,
+     "valueUsd": 683777910,
+     "ealRatio": 0.0026725207
+    },
+    "W2-HC": {
+     "sqft": 2513692,
+     "valueUsd": 506095280,
+     "ealRatio": 0.0023281896
+    },
+    "W2-SC": {
+     "sqft": 2601209,
+     "valueUsd": 526606270,
+     "ealRatio": 0.0019224578
+    },
+    "RM1L-PC": {
+     "sqft": 2535966.1,
+     "valueUsd": 518191640,
+     "ealRatio": 0.0067202188
+    },
+    "URML-PC": {
+     "sqft": 11434846,
+     "valueUsd": 2325464200,
+     "ealRatio": 0.010725356
+    },
+    "RM1L-LC": {
+     "sqft": 5142445.5,
+     "valueUsd": 1051823900,
+     "ealRatio": 0.0049812487
+    },
+    "URML-LC": {
+     "sqft": 3461111.7,
+     "valueUsd": 690153110,
+     "ealRatio": 0.0078233597
+    },
+    "RM1L-MC": {
+     "sqft": 3488393.5,
+     "valueUsd": 691713010,
+     "ealRatio": 0.0038740851
+    },
+    "RM1L-HC": {
+     "sqft": 2849954.7,
+     "valueUsd": 549958660,
+     "ealRatio": 0.0031594724
+    },
+    "RM1L-SC": {
+     "sqft": 2617942,
+     "valueUsd": 532775070,
+     "ealRatio": 0.0023758907
+    },
+    "URMM-PC": {
+     "sqft": 3685770.5,
+     "valueUsd": 742659750,
+     "ealRatio": 0.0061298487
+    },
+    "URMM-LC": {
+     "sqft": 869025.28,
+     "valueUsd": 175103170,
+     "ealRatio": 0.0046291069
+    },
+    "RM1M-PC": {
+     "sqft": 245529.55,
+     "valueUsd": 49472672,
+     "ealRatio": 0.0040395156
+    },
+    "RM1M-LC": {
+     "sqft": 248159.28,
+     "valueUsd": 50002547,
+     "ealRatio": 0.0028941258
+    },
+    "RM2M-LC": {
+     "sqft": 58246.978,
+     "valueUsd": 11736403,
+     "ealRatio": 0.0028653961
+    },
+    "RM1M-MC": {
+     "sqft": 16499.2,
+     "valueUsd": 3324485.8,
+     "ealRatio": 0.00187801
+    },
+    "RM2M-MC": {
+     "sqft": 4124.8,
+     "valueUsd": 831121.46,
+     "ealRatio": 0.001846389
+    },
+    "RM1M-HC": {
+     "sqft": 15745.6,
+     "valueUsd": 3172640.2,
+     "ealRatio": 0.0014908911
+    },
+    "RM2M-HC": {
+     "sqft": 3936.4,
+     "valueUsd": 793160.04,
+     "ealRatio": 0.001450485
+    },
+    "C2L-PC": {
+     "sqft": 14460786,
+     "valueUsd": 2690393500,
+     "ealRatio": 0.0059858608
+    },
+    "C3L-PC": {
+     "sqft": 5359237.9,
+     "valueUsd": 981584150,
+     "ealRatio": 0.0075515063
+    },
+    "C2L-LC": {
+     "sqft": 8861973.7,
+     "valueUsd": 1680239400,
+     "ealRatio": 0.0044821087
+    },
+    "C3L-LC": {
+     "sqft": 2364788.5,
+     "valueUsd": 450206290,
+     "ealRatio": 0.0057647248
+    },
+    "PC2L-LC": {
+     "sqft": 220374.64,
+     "valueUsd": 39795068,
+     "ealRatio": 0.0053125863
+    },
+    "C2L-MC": {
+     "sqft": 2038560.7,
+     "valueUsd": 377256040,
+     "ealRatio": 0.0032742706
+    },
+    "C3L-MC": {
+     "sqft": 47142.446,
+     "valueUsd": 9065550.5,
+     "ealRatio": 0.0059070388
+    },
+    "PC2L-MC": {
+     "sqft": 525779.09,
+     "valueUsd": 95952656,
+     "ealRatio": 0.0037479107
+    },
+    "C2L-HC": {
+     "sqft": 1782615.7,
+     "valueUsd": 331029920,
+     "ealRatio": 0.0027088599
+    },
+    "C3L-HC": {
+     "sqft": 36389.753,
+     "valueUsd": 7050048.9,
+     "ealRatio": 0.0058641784
+    },
+    "PC2L-HC": {
+     "sqft": 453312.41,
+     "valueUsd": 82618217,
+     "ealRatio": 0.0031233963
+    },
+    "C2L-SC": {
+     "sqft": 1184658.7,
+     "valueUsd": 218854320,
+     "ealRatio": 0.0020941656
+    },
+    "C3L-SC": {
+     "sqft": 18725.554,
+     "valueUsd": 3569464.4,
+     "ealRatio": 0.0059580416
+    },
+    "PC2L-SC": {
+     "sqft": 257680.55,
+     "valueUsd": 49399703,
+     "ealRatio": 0.0023499842
+    },
+    "S1L-PC": {
+     "sqft": 1403005.9,
+     "valueUsd": 301754960,
+     "ealRatio": 0.0056370095
+    },
+    "S2L-PC": {
+     "sqft": 704112.96,
+     "valueUsd": 148164590,
+     "ealRatio": 0.0053194182
+    },
+    "S3-PC": {
+     "sqft": 1341410.6,
+     "valueUsd": 261709280,
+     "ealRatio": 0.0090870639
+    },
+    "S5L-PC": {
+     "sqft": 5450681.6,
+     "valueUsd": 1138990600,
+     "ealRatio": 0.006585198
+    },
+    "S1L-LC": {
+     "sqft": 1321525.1,
+     "valueUsd": 276003360,
+     "ealRatio": 0.0040770762
+    },
+    "S2L-LC": {
+     "sqft": 1194995.4,
+     "valueUsd": 248733390,
+     "ealRatio": 0.0041499729
+    },
+    "S3-LC": {
+     "sqft": 1390064.1,
+     "valueUsd": 267349720,
+     "ealRatio": 0.0069923922
+    },
+    "S5L-LC": {
+     "sqft": 1637491,
+     "valueUsd": 329309340,
+     "ealRatio": 0.0050622849
+    },
+    "S4L-LC": {
+     "sqft": 343809.89,
+     "valueUsd": 68482923,
+     "ealRatio": 0.0046058517
+    },
+    "S3-MC": {
+     "sqft": 335183.28,
+     "valueUsd": 60109658,
+     "ealRatio": 0.0046729278
+    },
+    "S4L-MC": {
+     "sqft": 346024.01,
+     "valueUsd": 68827481,
+     "ealRatio": 0.0031227721
+    },
+    "S3-HC": {
+     "sqft": 236153.89,
+     "valueUsd": 41873268,
+     "ealRatio": 0.0037449698
+    },
+    "S4L-HC": {
+     "sqft": 269673.52,
+     "valueUsd": 53206689,
+     "ealRatio": 0.0025659825
+    },
+    "S3-SC": {
+     "sqft": 104722.46,
+     "valueUsd": 18722723,
+     "ealRatio": 0.0029691252
+    },
+    "S4L-SC": {
+     "sqft": 139076.67,
+     "valueUsd": 28015208,
+     "ealRatio": 0.0019423248
+    },
+    "S1M-PC": {
+     "sqft": 8740827.5,
+     "valueUsd": 1841925500,
+     "ealRatio": 0.0053704818
+    },
+    "S2M-PC": {
+     "sqft": 2490895.9,
+     "valueUsd": 511502200,
+     "ealRatio": 0.0040040249
+    },
+    "S4M-PC": {
+     "sqft": 3271250.5,
+     "valueUsd": 687013390,
+     "ealRatio": 0.0043076116
+    },
+    "S1M-LC": {
+     "sqft": 1733625.1,
+     "valueUsd": 369991140,
+     "ealRatio": 0.0039135832
+    },
+    "S2M-LC": {
+     "sqft": 1628699.7,
+     "valueUsd": 345212250,
+     "ealRatio": 0.0029755188
+    },
+    "S4M-LC": {
+     "sqft": 899109.14,
+     "valueUsd": 190689670,
+     "ealRatio": 0.0031604084
+    },
+    "S1M-MC": {
+     "sqft": 724052.6,
+     "valueUsd": 146846010,
+     "ealRatio": 0.0020910518
+    },
+    "S2M-MC": {
+     "sqft": 527597.23,
+     "valueUsd": 110725910,
+     "ealRatio": 0.0017130096
+    },
+    "S4M-MC": {
+     "sqft": 315235.07,
+     "valueUsd": 65289148,
+     "ealRatio": 0.0017824977
+    },
+    "S1M-HC": {
+     "sqft": 2070691.8,
+     "valueUsd": 390496620,
+     "ealRatio": 0.0012570165
+    },
+    "S2M-HC": {
+     "sqft": 1301166,
+     "valueUsd": 265184960,
+     "ealRatio": 0.0012306117
+    },
+    "S4M-HC": {
+     "sqft": 638145.17,
+     "valueUsd": 130527230,
+     "ealRatio": 0.0011871443
+    },
+    "S1H-PC": {
+     "sqft": 13151112,
+     "valueUsd": 2718722600,
+     "ealRatio": 0.0059516259
+    },
+    "S2H-PC": {
+     "sqft": 1398336.7,
+     "valueUsd": 276163140,
+     "ealRatio": 0.0041236189
+    },
+    "S4H-PC": {
+     "sqft": 944867.42,
+     "valueUsd": 192145730,
+     "ealRatio": 0.0041883376
+    },
+    "S1H-LC": {
+     "sqft": 1632018.3,
+     "valueUsd": 351046910,
+     "ealRatio": 0.0039649897
+    },
+    "S2H-LC": {
+     "sqft": 513359.52,
+     "valueUsd": 109284390,
+     "ealRatio": 0.0027816367
+    },
+    "S4H-LC": {
+     "sqft": 234830.19,
+     "valueUsd": 49909537,
+     "ealRatio": 0.0029427414
+    },
+    "S1H-MC": {
+     "sqft": 2962706.6,
+     "valueUsd": 641525000,
+     "ealRatio": 0.0022768492
+    },
+    "S2H-MC": {
+     "sqft": 588050.32,
+     "valueUsd": 125332280,
+     "ealRatio": 0.0016250992
+    },
+    "S4H-MC": {
+     "sqft": 494333.07,
+     "valueUsd": 109310030,
+     "ealRatio": 0.0015715612
+    },
+    "S1H-HC": {
+     "sqft": 7787071.1,
+     "valueUsd": 1589926100,
+     "ealRatio": 0.001353295
+    },
+    "S2H-HC": {
+     "sqft": 1773408.4,
+     "valueUsd": 341003970,
+     "ealRatio": 0.0011297605
+    },
+    "S4H-HC": {
+     "sqft": 1169328.5,
+     "valueUsd": 244918420,
+     "ealRatio": 0.00093145671
+    },
+    "C1L-MC": {
+     "sqft": 373145,
+     "valueUsd": 70138922,
+     "ealRatio": 0.0031192563
+    },
+    "C1L-HC": {
+     "sqft": 304240.41,
+     "valueUsd": 58493544,
+     "ealRatio": 0.002288092
+    },
+    "C1L-SC": {
+     "sqft": 258867.45,
+     "valueUsd": 47855154,
+     "ealRatio": 0.0018708382
+    },
+    "RM2L-LC": {
+     "sqft": 364181.25,
+     "valueUsd": 75539341,
+     "ealRatio": 0.004908484
+    },
+    "RM2L-MC": {
+     "sqft": 365598.52,
+     "valueUsd": 75770736,
+     "ealRatio": 0.0037562498
+    },
+    "RM2L-HC": {
+     "sqft": 267776.32,
+     "valueUsd": 53450788,
+     "ealRatio": 0.0030481313
+    },
+    "RM2L-SC": {
+     "sqft": 268200.98,
+     "valueUsd": 56798834,
+     "ealRatio": 0.0023068936
+    },
+    "PC1-LC": {
+     "sqft": 1995724.2,
+     "valueUsd": 352866470,
+     "ealRatio": 0.0065938581
+    },
+    "C1L-LC": {
+     "sqft": 75467.015,
+     "valueUsd": 15244881,
+     "ealRatio": 0.0048128319
+    },
+    "PC1-MC": {
+     "sqft": 3280615.7,
+     "valueUsd": 564287930,
+     "ealRatio": 0.0050903472
+    },
+    "PC1-HC": {
+     "sqft": 2806809.7,
+     "valueUsd": 474590530,
+     "ealRatio": 0.0041122169
+    },
+    "PC1-SC": {
+     "sqft": 1241702.7,
+     "valueUsd": 223420270,
+     "ealRatio": 0.0029634768
+    },
+    "S4L-PC": {
+     "sqft": 253547.13,
+     "valueUsd": 51125949,
+     "ealRatio": 0.0060200644
+    },
+    "S1L-MC": {
+     "sqft": 998501.38,
+     "valueUsd": 194208680,
+     "ealRatio": 0.0023981224
+    },
+    "S2L-MC": {
+     "sqft": 511998.43,
+     "valueUsd": 95473009,
+     "ealRatio": 0.0028837348
+    },
+    "S1L-HC": {
+     "sqft": 728508.63,
+     "valueUsd": 138215030,
+     "ealRatio": 0.0017945751
+    },
+    "S2L-HC": {
+     "sqft": 372268.01,
+     "valueUsd": 68976676,
+     "ealRatio": 0.0025157052
+    },
+    "S1L-SC": {
+     "sqft": 480193.02,
+     "valueUsd": 96852544,
+     "ealRatio": 0.0015084603
+    },
+    "S2L-SC": {
+     "sqft": 209853.86,
+     "valueUsd": 41664321,
+     "ealRatio": 0.0019442466
+    },
+    "RM2L-PC": {
+     "sqft": 108552.07,
+     "valueUsd": 23252944,
+     "ealRatio": 0.0065858224
+    },
+    "PC1-PC": {
+     "sqft": 438419.95,
+     "valueUsd": 78554460,
+     "ealRatio": 0.0088379952
+    },
+    "S5M-PC": {
+     "sqft": 1156870.9,
+     "valueUsd": 225250430,
+     "ealRatio": 0.0050108834
+    },
+    "S5M-LC": {
+     "sqft": 330498.64,
+     "valueUsd": 64350275,
+     "ealRatio": 0.0035646049
+    }
+   }
+  },
+  "sandiego": {
+   "site": "sandiego",
+   "siteLabel": "San Diego",
+   "county": "06073",
+   "designAccelerations": {
+    "sa02G": 2.3566094,
+    "sa10G": 0.767632,
+    "sdsG": 1.5710729,
+    "sd1G": 0.51175467
+   },
+   "hazard": {
+    "sas475Gal": 931.55659,
+    "sas2475Gal": 2016.9593
+   },
+   "facts": {
+    "label": "San Diego",
+    "count": 995327,
+    "sqft": 2824200548.39,
+    "valueUsd": 398430719249,
+    "materials": {
+     "W": 471252,
+     "M": 417235,
+     "C": 43677,
+     "S": 30828,
+     "H": 32335,
+     "unknown": 0
+    },
+    "classCountSum": 995327,
+    "classSqftSum": 2824118594,
+    "classValueSum": 398430719248.083,
+    "partition": {
+     "countExact": true,
+     "sqftRelDiff": 0.00002901861556771755,
+     "valueRelDiff": 2.301509756146398e-12
+    },
+    "refinementViolations": [],
+    "woodFloorShare": 0.3985209452075274,
+    "residentialValueShare": 0.6580124889504714,
+    "unsplitFloorShare": 0.2296619616371634,
+    "minGeometryCoverage": {
+     "coverage": 1,
+     "at": null
+    },
+    "res1NonWoodShare": 0.5043778552884636
+   },
+   "primary": {
+    "ealRatio": 0.0010808368,
+    "ealUsdPerYear": 430638570,
+    "mappedValueShare": 0.525123,
+    "mappedSqftShare": 0.52464,
+    "imputedValueShare": 0.141514,
+    "unmappedValueShare": 0.333362
+   },
+   "highCode": {
+    "ealRatio": 0.0010902719,
+    "ealUsdPerYear": 434397810
+   },
+   "ibcEraRatio": 0.991346,
+   "byOccupancy": {
+    "RES1": {
+     "count": 763021,
+     "sqft": 1405263400,
+     "valueUsd": 187897510000,
+     "ealRatio": 0.0017213657,
+     "ealUsd": 163631840,
+     "mappedSqftShare": 0.472979,
+     "imputedSqftShare": 0.0332615,
+     "unmappedSqftShare": 0.49376,
+     "probs50y": {
+      "structural": [
+       0.59218045,
+       0.20318764,
+       0.049209204,
+       0.016437483
+      ],
+      "nonstructuralDrift": [
+       0.63152273,
+       0.30606616,
+       0.067946381,
+       0.032215057
+      ],
+      "nonstructuralAccel": [
+       0.77493343,
+       0.32925863,
+       0.068245322,
+       0.017316618
+      ]
+     }
+    },
+    "RES2": {
+     "count": 31154,
+     "sqft": 40006789,
+     "valueUsd": 3322186600,
+     "ealRatio": 0.0020615206,
+     "ealUsd": 6848756.3,
+     "mappedSqftShare": 0.760537,
+     "imputedSqftShare": 0.239463,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.64162054,
+       0.36878432,
+       0.11392748,
+       0.033268582
+      ],
+      "nonstructuralDrift": [
+       0.67668613,
+       0.40015072,
+       0.11779855,
+       0.047356072
+      ],
+      "nonstructuralAccel": [
+       0.62348531,
+       0.17088912,
+       0.041417729,
+       0.033328875
+      ]
+     }
+    },
+    "RES3A-F": {
+     "count": 93171,
+     "sqft": 412903280,
+     "valueUsd": 62033445000,
+     "ealRatio": 0.0015029568,
+     "ealUsd": 96298307,
+     "mappedSqftShare": 0.919214,
+     "imputedSqftShare": 0.0807864,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.53307486,
+       0.22389616,
+       0.066116007,
+       0.022595248
+      ],
+      "nonstructuralDrift": [
+       0.53043297,
+       0.25009231,
+       0.062224579,
+       0.031535925
+      ],
+      "nonstructuralAccel": [
+       0.60858004,
+       0.21780002,
+       0.049130254,
+       0.023192679
+      ]
+     }
+    },
+    "RES4": {
+     "count": 1580,
+     "sqft": 22625596,
+     "valueUsd": 4512436600,
+     "ealRatio": 0.0013893593,
+     "ealUsd": 6250650.2,
+     "mappedSqftShare": 0.405197,
+     "imputedSqftShare": 0.594803,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.47978422,
+       0.18923593,
+       0.052955033,
+       0.017700258
+      ],
+      "nonstructuralDrift": [
+       0.5045056,
+       0.23096507,
+       0.05712672,
+       0.025918441
+      ],
+      "nonstructuralAccel": [
+       0.7018865,
+       0.23146301,
+       0.047211951,
+       0.018789769
+      ]
+     }
+    },
+    "RES5": {
+     "count": 631,
+     "sqft": 25876645,
+     "valueUsd": 897415670,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "RES6": {
+     "count": 1010,
+     "sqft": 17136118,
+     "valueUsd": 3509394500,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM1": {
+     "count": 13754,
+     "sqft": 112990520,
+     "valueUsd": 16575661000,
+     "ealRatio": 0.0016380469,
+     "ealUsd": 26849471,
+     "mappedSqftShare": 0.55074,
+     "imputedSqftShare": 0.44926,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.51181974,
+       0.24706588,
+       0.080907955,
+       0.025750762
+      ],
+      "nonstructuralDrift": [
+       0.55080784,
+       0.27286764,
+       0.070782141,
+       0.032242721
+      ],
+      "nonstructuralAccel": [
+       0.70150955,
+       0.23575684,
+       0.051299852,
+       0.026413912
+      ]
+     }
+    },
+    "COM2": {
+     "count": 6845,
+     "sqft": 75030421,
+     "valueUsd": 10979215000,
+     "ealRatio": 0.0019011722,
+     "ealUsd": 20873377,
+     "mappedSqftShare": 0.452002,
+     "imputedSqftShare": 0.547998,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.54063437,
+       0.30439354,
+       0.10146662,
+       0.029235719
+      ],
+      "nonstructuralDrift": [
+       0.58096023,
+       0.30327001,
+       0.078976043,
+       0.034598357
+      ],
+      "nonstructuralAccel": [
+       0.7227915,
+       0.27306966,
+       0.062317203,
+       0.029803015
+      ]
+     }
+    },
+    "COM3": {
+     "count": 9314,
+     "sqft": 48466408,
+     "valueUsd": 7665818400,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM4": {
+     "count": 18635,
+     "sqft": 110248950,
+     "valueUsd": 17696305000,
+     "ealRatio": 0.001486173,
+     "ealUsd": 25933705,
+     "mappedSqftShare": 0.477922,
+     "imputedSqftShare": 0.522078,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.48880246,
+       0.21377348,
+       0.066513526,
+       0.021957213
+      ],
+      "nonstructuralDrift": [
+       0.52839464,
+       0.2534661,
+       0.06480091,
+       0.029256755
+      ],
+      "nonstructuralAccel": [
+       0.69366981,
+       0.22843202,
+       0.048171917,
+       0.02278216
+      ]
+     }
+    },
+    "COM5": {
+     "count": 2052,
+     "sqft": 8998008,
+     "valueUsd": 2264420800,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM6": {
+     "count": 262,
+     "sqft": 8338073,
+     "valueUsd": 1357063100,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM7": {
+     "count": 3660,
+     "sqft": 37531866,
+     "valueUsd": 6170411600,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM8": {
+     "count": 6979,
+     "sqft": 45121401,
+     "valueUsd": 9042256700,
+     "ealRatio": 0.0017124742,
+     "ealUsd": 15484631,
+     "mappedSqftShare": 0.347945,
+     "imputedSqftShare": 0.652055,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.49933009,
+       0.28571253,
+       0.096853611,
+       0.027313887
+      ],
+      "nonstructuralDrift": [
+       0.53461855,
+       0.25905705,
+       0.066285259,
+       0.030600993
+      ],
+      "nonstructuralAccel": [
+       0.73298856,
+       0.27179635,
+       0.05938334,
+       0.028219064
+      ]
+     }
+    },
+    "COM9": {
+     "count": 53,
+     "sqft": 890931,
+     "valueUsd": 157586710,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM10": {
+     "count": 820,
+     "sqft": 8689531,
+     "valueUsd": 1258049000,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND1": {
+     "count": 1188,
+     "sqft": 23462467,
+     "valueUsd": 2860396800,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND2": {
+     "count": 5468,
+     "sqft": 74289147,
+     "valueUsd": 8729801600,
+     "ealRatio": 0.001744389,
+     "ealUsd": 15219584,
+     "mappedSqftShare": 0.52425,
+     "imputedSqftShare": 0.47575,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.52743664,
+       0.29351101,
+       0.095297052,
+       0.026796365
+      ],
+      "nonstructuralDrift": [
+       0.56648189,
+       0.29109607,
+       0.074088428,
+       0.032380012
+      ],
+      "nonstructuralAccel": [
+       0.71692023,
+       0.27431444,
+       0.062920281,
+       0.027558261
+      ]
+     }
+    },
+    "IND3": {
+     "count": 325,
+     "sqft": 7820847,
+     "valueUsd": 947761300,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND4": {
+     "count": 186,
+     "sqft": 3170085,
+     "valueUsd": 393516070,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND5": {
+     "count": 607,
+     "sqft": 9908746,
+     "valueUsd": 1505602800,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND6": {
+     "count": 6539,
+     "sqft": 36551642,
+     "valueUsd": 4886258700,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "AGR1": {
+     "count": 2203,
+     "sqft": 16216068,
+     "valueUsd": 1944894000,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "REL1": {
+     "count": 3063,
+     "sqft": 20233028,
+     "valueUsd": 3835697400,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "GOV1": {
+     "count": 20802,
+     "sqft": 162712320,
+     "valueUsd": 23490982000,
+     "ealRatio": 0.0014985276,
+     "ealUsd": 35137532,
+     "mappedSqftShare": 0.974191,
+     "imputedSqftShare": 0.0258088,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.45288733,
+       0.23009512,
+       0.077168946,
+       0.023732189
+      ],
+      "nonstructuralDrift": [
+       0.51988857,
+       0.2497587,
+       0.065018248,
+       0.02861482
+      ],
+      "nonstructuralAccel": [
+       0.67601874,
+       0.21978702,
+       0.0465094,
+       0.024312013
+      ]
+     }
+    },
+    "GOV2": {
+     "count": 125,
+     "sqft": 2479791,
+     "valueUsd": 368901030,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "EDU1": {
+     "count": 1857,
+     "sqft": 86890116,
+     "valueUsd": 14105320000,
+     "ealRatio": 0.0012839632,
+     "ealUsd": 18110712,
+     "mappedSqftShare": 0.412622,
+     "imputedSqftShare": 0.587378,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.52804363,
+       0.28442446,
+       0.092382642,
+       0.03096043
+      ],
+      "nonstructuralDrift": [
+       0.41691553,
+       0.19100399,
+       0.047262522,
+       0.031866684
+      ],
+      "nonstructuralAccel": [
+       0.22597506,
+       0.071627833,
+       0.033832134,
+       0.03102101
+      ]
+     }
+    },
+    "EDU2": {
+     "count": 23,
+     "sqft": 266357,
+     "valueUsd": 22411688,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   },
+   "types": {
+    "W1-PC": {
+     "sqft": 7246889,
+     "valueUsd": 1016872300,
+     "ealRatio": 0.0028599949
+    },
+    "W1-LC": {
+     "sqft": 289042740,
+     "valueUsd": 40281056000,
+     "ealRatio": 0.0021801133
+    },
+    "W1-MC": {
+     "sqft": 312870540,
+     "valueUsd": 42692463000,
+     "ealRatio": 0.0015999734
+    },
+    "W1-HC": {
+     "sqft": 78068298,
+     "valueUsd": 10587756000,
+     "ealRatio": 0.0012513256
+    },
+    "W1-VC": {
+     "sqft": 61113219,
+     "valueUsd": 8214446800,
+     "ealRatio": 0.0010990009
+    },
+    "W2-PC": {
+     "sqft": 1181272,
+     "valueUsd": 190241550,
+     "ealRatio": 0.0020280817
+    },
+    "W2-LC": {
+     "sqft": 82501310,
+     "valueUsd": 13267266000,
+     "ealRatio": 0.0016062797
+    },
+    "W2-MC": {
+     "sqft": 92930811,
+     "valueUsd": 14837693000,
+     "ealRatio": 0.0012139085
+    },
+    "W2-HC": {
+     "sqft": 24111466,
+     "valueUsd": 3868039400,
+     "ealRatio": 0.00098484921
+    },
+    "W2-VC": {
+     "sqft": 13558514,
+     "valueUsd": 2150018500,
+     "ealRatio": 0.00080984426
+    },
+    "MH-PC": {
+     "sqft": 4271,
+     "valueUsd": 354678.75,
+     "ealRatio": 0.0032287598
+    },
+    "MH-LC": {
+     "sqft": 5204530,
+     "valueUsd": 432202340,
+     "ealRatio": 0.002064056
+    },
+    "MH-MC": {
+     "sqft": 23532974,
+     "valueUsd": 1954260300,
+     "ealRatio": 0.002064056
+    },
+    "MH-HC": {
+     "sqft": 1449016,
+     "valueUsd": 120331350,
+     "ealRatio": 0.002064056
+    },
+    "MH-VC": {
+     "sqft": 235834,
+     "valueUsd": 19584479,
+     "ealRatio": 0.0017158518
+    },
+    "RM1L-PC": {
+     "sqft": 113188.69,
+     "valueUsd": 19602190,
+     "ealRatio": 0.0029003749
+    },
+    "URML-PC": {
+     "sqft": 567767.49,
+     "valueUsd": 98869951,
+     "ealRatio": 0.0045515718
+    },
+    "RM1L-LC": {
+     "sqft": 24984282,
+     "valueUsd": 4122518300,
+     "ealRatio": 0.0021955189
+    },
+    "URML-LC": {
+     "sqft": 2964500.7,
+     "valueUsd": 493084330,
+     "ealRatio": 0.0032438417
+    },
+    "RM1L-MC": {
+     "sqft": 33149331,
+     "valueUsd": 5244542200,
+     "ealRatio": 0.0015930579
+    },
+    "RM1L-HC": {
+     "sqft": 7689755.4,
+     "valueUsd": 1257883200,
+     "ealRatio": 0.0011775804
+    },
+    "RM1L-VC": {
+     "sqft": 5793934.9,
+     "valueUsd": 919893340,
+     "ealRatio": 0.00092638575
+    },
+    "C2L-PC": {
+     "sqft": 760865.8,
+     "valueUsd": 111935050,
+     "ealRatio": 0.0026807034
+    },
+    "C3L-PC": {
+     "sqft": 191065.63,
+     "valueUsd": 30197179,
+     "ealRatio": 0.0033455556
+    },
+    "C2L-LC": {
+     "sqft": 37432176,
+     "valueUsd": 5606717100,
+     "ealRatio": 0.0019986246
+    },
+    "C3L-LC": {
+     "sqft": 6549484.1,
+     "valueUsd": 994049030,
+     "ealRatio": 0.0025396072
+    },
+    "PC2L-LC": {
+     "sqft": 4190135.8,
+     "valueUsd": 608972890,
+     "ealRatio": 0.0023427734
+    },
+    "C2L-MC": {
+     "sqft": 54577991,
+     "valueUsd": 8003780600,
+     "ealRatio": 0.0013666498
+    },
+    "C3L-MC": {
+     "sqft": 1518233.1,
+     "valueUsd": 238792590,
+     "ealRatio": 0.0025357336
+    },
+    "PC2L-MC": {
+     "sqft": 9938696.1,
+     "valueUsd": 1454277300,
+     "ealRatio": 0.0015545944
+    },
+    "C2L-HC": {
+     "sqft": 11424528,
+     "valueUsd": 1664200300,
+     "ealRatio": 0.0010173152
+    },
+    "C3L-HC": {
+     "sqft": 313907.82,
+     "valueUsd": 48909440,
+     "ealRatio": 0.0025531834
+    },
+    "PC2L-HC": {
+     "sqft": 2501740.6,
+     "valueUsd": 360738380,
+     "ealRatio": 0.0011586674
+    },
+    "C2L-VC": {
+     "sqft": 7361276.4,
+     "valueUsd": 1074853700,
+     "ealRatio": 0.00079968792
+    },
+    "C3L-VC": {
+     "sqft": 182054.33,
+     "valueUsd": 28030323,
+     "ealRatio": 0.0025754392
+    },
+    "PC2L-VC": {
+     "sqft": 1630093.8,
+     "valueUsd": 236090830,
+     "ealRatio": 0.00090860861
+    },
+    "S1L-PC": {
+     "sqft": 143848.9,
+     "valueUsd": 20321416,
+     "ealRatio": 0.0024606596
+    },
+    "S2L-PC": {
+     "sqft": 34861.56,
+     "valueUsd": 4290428,
+     "ealRatio": 0.0023993088
+    },
+    "S3-PC": {
+     "sqft": 69643.891,
+     "valueUsd": 9457264.4,
+     "ealRatio": 0.0042151092
+    },
+    "S5L-PC": {
+     "sqft": 347518.53,
+     "valueUsd": 46717584,
+     "ealRatio": 0.002919534
+    },
+    "S1L-LC": {
+     "sqft": 6516644.9,
+     "valueUsd": 929355770,
+     "ealRatio": 0.0018163494
+    },
+    "S2L-LC": {
+     "sqft": 4094459.7,
+     "valueUsd": 552497500,
+     "ealRatio": 0.0018914641
+    },
+    "S3-LC": {
+     "sqft": 6587433.8,
+     "valueUsd": 904069390,
+     "ealRatio": 0.0033289699
+    },
+    "S5L-LC": {
+     "sqft": 964679.67,
+     "valueUsd": 109768510,
+     "ealRatio": 0.0021907236
+    },
+    "S4L-LC": {
+     "sqft": 4357491.6,
+     "valueUsd": 580297450,
+     "ealRatio": 0.0020366407
+    },
+    "S3-MC": {
+     "sqft": 5887712.1,
+     "valueUsd": 791320250,
+     "ealRatio": 0.0022660015
+    },
+    "S4L-MC": {
+     "sqft": 10527039,
+     "valueUsd": 1419044000,
+     "ealRatio": 0.0013146265
+    },
+    "S3-HC": {
+     "sqft": 970099.92,
+     "valueUsd": 131715340,
+     "ealRatio": 0.0017489005
+    },
+    "S4L-HC": {
+     "sqft": 1687226.8,
+     "valueUsd": 229546960,
+     "ealRatio": 0.0009734338
+    },
+    "S3-VC": {
+     "sqft": 465741.69,
+     "valueUsd": 61872410,
+     "ealRatio": 0.0014663714
+    },
+    "S4L-VC": {
+     "sqft": 1013268.1,
+     "valueUsd": 139761400,
+     "ealRatio": 0.00077009616
+    },
+    "S1M-PC": {
+     "sqft": 14186.875,
+     "valueUsd": 1561895,
+     "ealRatio": 0.0021266879
+    },
+    "S2M-PC": {
+     "sqft": 3783.1667,
+     "valueUsd": 416505.35,
+     "ealRatio": 0.0016805813
+    },
+    "S4M-PC": {
+     "sqft": 4728.9583,
+     "valueUsd": 520631.68,
+     "ealRatio": 0.0018334481
+    },
+    "S1M-LC": {
+     "sqft": 1337796.9,
+     "valueUsd": 147283900,
+     "ealRatio": 0.0016327157
+    },
+    "S2M-LC": {
+     "sqft": 2719154.8,
+     "valueUsd": 299363630,
+     "ealRatio": 0.0012379483
+    },
+    "S4M-LC": {
+     "sqft": 999518.31,
+     "valueUsd": 110041340,
+     "ealRatio": 0.0013316443
+    },
+    "S1M-MC": {
+     "sqft": 2338233.3,
+     "valueUsd": 257426320,
+     "ealRatio": 0.00086459502
+    },
+    "S2M-MC": {
+     "sqft": 5975485.1,
+     "valueUsd": 657867260,
+     "ealRatio": 0.00069609832
+    },
+    "S4M-MC": {
+     "sqft": 2078429.6,
+     "valueUsd": 228823390,
+     "ealRatio": 0.00073017103
+    },
+    "S1M-HC": {
+     "sqft": 605510.32,
+     "valueUsd": 66663277,
+     "ealRatio": 0.00053281584
+    },
+    "S2M-HC": {
+     "sqft": 1547415.3,
+     "valueUsd": 170361710,
+     "ealRatio": 0.00048592041
+    },
+    "S4M-HC": {
+     "sqft": 538231.4,
+     "valueUsd": 59256246,
+     "ealRatio": 0.00048316959
+    },
+    "S1H-PC": {
+     "sqft": 56735.714,
+     "valueUsd": 6246282.6,
+     "ealRatio": 0.0023376039
+    },
+    "S2H-PC": {
+     "sqft": 1454.7619,
+     "valueUsd": 160161.09,
+     "ealRatio": 0.0016589331
+    },
+    "S4H-PC": {
+     "sqft": 2909.5238,
+     "valueUsd": 320322.19,
+     "ealRatio": 0.0017251535
+    },
+    "S1H-LC": {
+     "sqft": 9869371,
+     "valueUsd": 1255255400,
+     "ealRatio": 0.0016986066
+    },
+    "S2H-LC": {
+     "sqft": 5387164.3,
+     "valueUsd": 743971050,
+     "ealRatio": 0.0011873295
+    },
+    "S4H-LC": {
+     "sqft": 3700485.1,
+     "valueUsd": 545935540,
+     "ealRatio": 0.0012802859
+    },
+    "S1H-MC": {
+     "sqft": 38389467,
+     "valueUsd": 4554268000,
+     "ealRatio": 0.00094300611
+    },
+    "S2H-MC": {
+     "sqft": 8649476.6,
+     "valueUsd": 1170794600,
+     "ealRatio": 0.0006659709
+    },
+    "S4H-MC": {
+     "sqft": 7207897.2,
+     "valueUsd": 975662160,
+     "ealRatio": 0.00064769531
+    },
+    "S1H-HC": {
+     "sqft": 12204241,
+     "valueUsd": 1424160000,
+     "ealRatio": 0.00056039525
+    },
+    "S2H-HC": {
+     "sqft": 2503174,
+     "valueUsd": 329279930,
+     "ealRatio": 0.00043661485
+    },
+    "S4H-HC": {
+     "sqft": 2085978.3,
+     "valueUsd": 274399940,
+     "ealRatio": 0.00037475404
+    },
+    "RM2L-LC": {
+     "sqft": 2480464,
+     "valueUsd": 405634800,
+     "ealRatio": 0.0021414109
+    },
+    "RM2L-MC": {
+     "sqft": 10187623,
+     "valueUsd": 1544976300,
+     "ealRatio": 0.0015384923
+    },
+    "RM2L-HC": {
+     "sqft": 1571833.6,
+     "valueUsd": 251813450,
+     "ealRatio": 0.0011409369
+    },
+    "RM2L-VC": {
+     "sqft": 1400156.1,
+     "valueUsd": 223213490,
+     "ealRatio": 0.00089005185
+    },
+    "RM1M-MC": {
+     "sqft": 317371.44,
+     "valueUsd": 68548121,
+     "ealRatio": 0.00084521153
+    },
+    "RM2M-MC": {
+     "sqft": 73239.563,
+     "valueUsd": 15818797,
+     "ealRatio": 0.00082974464
+    },
+    "PC1-LC": {
+     "sqft": 19377706,
+     "valueUsd": 2698636300,
+     "ealRatio": 0.0028894824
+    },
+    "C1L-LC": {
+     "sqft": 2268231.9,
+     "valueUsd": 339733500,
+     "ealRatio": 0.0021576917
+    },
+    "C1L-MC": {
+     "sqft": 6687332.5,
+     "valueUsd": 992467350,
+     "ealRatio": 0.0013769248
+    },
+    "PC1-MC": {
+     "sqft": 29011174,
+     "valueUsd": 4004681600,
+     "ealRatio": 0.0020043351
+    },
+    "C1L-HC": {
+     "sqft": 1781921,
+     "valueUsd": 267325630,
+     "ealRatio": 0.00098154642
+    },
+    "PC1-HC": {
+     "sqft": 13198898,
+     "valueUsd": 1776951200,
+     "ealRatio": 0.0014794196
+    },
+    "C1L-VC": {
+     "sqft": 1268704.6,
+     "valueUsd": 190567340,
+     "ealRatio": 0.00080945673
+    },
+    "PC1-VC": {
+     "sqft": 7763263.9,
+     "valueUsd": 1052190200,
+     "ealRatio": 0.0011447875
+    },
+    "PC1-PC": {
+     "sqft": 18308.566,
+     "valueUsd": 2459648.8,
+     "ealRatio": 0.0040277927
+    },
+    "RM2L-PC": {
+     "sqft": 8924.8148,
+     "valueUsd": 1801765.2,
+     "ealRatio": 0.0027605403
+    },
+    "S4L-PC": {
+     "sqft": 61064.117,
+     "valueUsd": 8965046.2,
+     "ealRatio": 0.002689645
+    },
+    "S1L-MC": {
+     "sqft": 15628390,
+     "valueUsd": 2270752600,
+     "ealRatio": 0.0011365929
+    },
+    "S2L-MC": {
+     "sqft": 4462560,
+     "valueUsd": 653028680,
+     "ealRatio": 0.0013108254
+    },
+    "S1L-HC": {
+     "sqft": 2396056.1,
+     "valueUsd": 353427030,
+     "ealRatio": 0.00086776813
+    },
+    "S2L-HC": {
+     "sqft": 812481.15,
+     "valueUsd": 122186790,
+     "ealRatio": 0.0010240043
+    },
+    "S1L-VC": {
+     "sqft": 1580311.2,
+     "valueUsd": 232188100,
+     "ealRatio": 0.00073193252
+    },
+    "S2L-VC": {
+     "sqft": 513703,
+     "valueUsd": 76775405,
+     "ealRatio": 0.00083299567
+    }
+   }
+  },
+  "losangeles": {
+   "site": "losangeles",
+   "siteLabel": "Los Angeles",
+   "county": "06037",
+   "designAccelerations": {
+    "sa02G": 2.7923016,
+    "sa10G": 1.0118597,
+    "sdsG": 1.8615344,
+    "sd1G": 0.67457312
+   },
+   "hazard": {
+    "sas475Gal": 1384.2126,
+    "sas2475Gal": 2448.8729
+   },
+   "facts": {
+    "label": "Los Angeles",
+    "count": 2551173,
+    "sqft": 7380463886.16,
+    "valueUsd": 1061285248810,
+    "materials": {
+     "W": 1310965,
+     "M": 1011647,
+     "C": 128872,
+     "S": 76081,
+     "H": 23608,
+     "unknown": 0
+    },
+    "classCountSum": 2551173,
+    "classSqftSum": 7380176206,
+    "classValueSum": 1061285248806.6366,
+    "partition": {
+     "countExact": true,
+     "sqftRelDiff": 0.00003897860140462326,
+     "valueRelDiff": 3.169179373861856e-12
+    },
+    "refinementViolations": [],
+    "woodFloorShare": 0.42674375751721155,
+    "residentialValueShare": 0.6321208267854129,
+    "unsplitFloorShare": 0.25566724505466853,
+    "minGeometryCoverage": {
+     "coverage": 1,
+     "at": null
+    },
+    "res1NonWoodShare": 0.5032227733415842
+   },
+   "primary": {
+    "ealRatio": 0.0027295037,
+    "ealUsdPerYear": 2896782000,
+    "mappedValueShare": 0.522326,
+    "mappedSqftShare": 0.524204,
+    "imputedValueShare": 0.0984262,
+    "unmappedValueShare": 0.379247
+   },
+   "highCode": {
+    "ealRatio": 0.0027432901,
+    "ealUsdPerYear": 2911413400
+   },
+   "ibcEraRatio": 0.994974,
+   "byOccupancy": {
+    "RES1": {
+     "count": 1803136,
+     "sqft": 3152967300,
+     "valueUsd": 422126920000,
+     "ealRatio": 0.0046712964,
+     "ealUsd": 981833680,
+     "mappedSqftShare": 0.496777,
+     "imputedSqftShare": 0.000765725,
+     "unmappedSqftShare": 0.502457,
+     "probs50y": {
+      "structural": [
+       0.88701991,
+       0.4936062,
+       0.14550783,
+       0.044083676
+      ],
+      "nonstructuralDrift": [
+       0.90164197,
+       0.62316953,
+       0.18720574,
+       0.087994068
+      ],
+      "nonstructuralAccel": [
+       0.96799564,
+       0.65615234,
+       0.17541323,
+       0.04655538
+      ]
+     }
+    },
+    "RES2": {
+     "count": 18089,
+     "sqft": 27206816,
+     "valueUsd": 1482471300,
+     "ealRatio": 0.0045586225,
+     "ealUsd": 6758026.8,
+     "mappedSqftShare": 0.971718,
+     "imputedSqftShare": 0.0282824,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.89914469,
+       0.66288115,
+       0.24475991,
+       0.064854967
+      ],
+      "nonstructuralDrift": [
+       0.91304627,
+       0.69151088,
+       0.25247028,
+       0.094691302
+      ],
+      "nonstructuralAccel": [
+       0.87822677,
+       0.34955616,
+       0.084825297,
+       0.0649712
+      ]
+     }
+    },
+    "RES3A-F": {
+     "count": 456284,
+     "sqft": 1402117900,
+     "valueUsd": 227113450000,
+     "ealRatio": 0.0043410135,
+     "ealUsd": 961488010,
+     "mappedSqftShare": 0.911447,
+     "imputedSqftShare": 0.0885527,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.84939141,
+       0.49705204,
+       0.1700937,
+       0.058294663
+      ],
+      "nonstructuralDrift": [
+       0.85667282,
+       0.57190674,
+       0.17844528,
+       0.089450487
+      ],
+      "nonstructuralAccel": [
+       0.93175101,
+       0.53229455,
+       0.14127896,
+       0.059718877
+      ]
+     }
+    },
+    "RES4": {
+     "count": 3347,
+     "sqft": 42679350,
+     "valueUsd": 8571036400,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "RES5": {
+     "count": 654,
+     "sqft": 24724547,
+     "valueUsd": 2235930000,
+     "ealRatio": 0.0032176157,
+     "ealUsd": 7200711.3,
+     "mappedSqftShare": 0.77327,
+     "imputedSqftShare": 0.22673,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.73912478,
+       0.40024209,
+       0.14041977,
+       0.050247881
+      ],
+      "nonstructuralDrift": [
+       0.79442013,
+       0.48013176,
+       0.13602613,
+       0.065680671
+      ],
+      "nonstructuralAccel": [
+       0.86553171,
+       0.39002825,
+       0.098002322,
+       0.052247402
+      ]
+     }
+    },
+    "RES6": {
+     "count": 3271,
+     "sqft": 46088478,
+     "valueUsd": 9330705200,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM1": {
+     "count": 38657,
+     "sqft": 341203530,
+     "valueUsd": 46439688000,
+     "ealRatio": 0.0048586912,
+     "ealUsd": 225636110,
+     "mappedSqftShare": 0.340396,
+     "imputedSqftShare": 0.659604,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.8518842,
+       0.61887604,
+       0.27772123,
+       0.087545426
+      ],
+      "nonstructuralDrift": [
+       0.86559718,
+       0.59310586,
+       0.19068037,
+       0.093354759
+      ],
+      "nonstructuralAccel": [
+       0.92667,
+       0.4733514,
+       0.12967199,
+       0.088065595
+      ]
+     }
+    },
+    "COM2": {
+     "count": 23306,
+     "sqft": 318232020,
+     "valueUsd": 45329329000,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM3": {
+     "count": 29659,
+     "sqft": 166762030,
+     "valueUsd": 25151686000,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM4": {
+     "count": 60743,
+     "sqft": 446096540,
+     "valueUsd": 68278095000,
+     "ealRatio": 0.0040498193,
+     "ealUsd": 275449330,
+     "mappedSqftShare": 0.865903,
+     "imputedSqftShare": 0.134097,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.8102695,
+       0.51765598,
+       0.20633758,
+       0.070085971
+      ],
+      "nonstructuralDrift": [
+       0.8341814,
+       0.53936747,
+       0.16534761,
+       0.083667784
+      ],
+      "nonstructuralAccel": [
+       0.91217451,
+       0.45293857,
+       0.11848977,
+       0.071187439
+      ]
+     }
+    },
+    "COM5": {
+     "count": 5096,
+     "sqft": 30475822,
+     "valueUsd": 7242254000,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM6": {
+     "count": 1183,
+     "sqft": 34970860,
+     "valueUsd": 6019401500,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM7": {
+     "count": 10248,
+     "sqft": 90100263,
+     "valueUsd": 14934411000,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM8": {
+     "count": 20226,
+     "sqft": 145669590,
+     "valueUsd": 28284443000,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM9": {
+     "count": 529,
+     "sqft": 5489884,
+     "valueUsd": 987833790,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "COM10": {
+     "count": 1220,
+     "sqft": 14818468,
+     "valueUsd": 1945467100,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND1": {
+     "count": 6466,
+     "sqft": 148207060,
+     "valueUsd": 17205524000,
+     "ealRatio": 0.0032022735,
+     "ealUsd": 40061644,
+     "mappedSqftShare": 0.441651,
+     "imputedSqftShare": 0.28653,
+     "unmappedSqftShare": 0.271818,
+     "probs50y": {
+      "structural": [
+       0.75757347,
+       0.51831157,
+       0.19473781,
+       0.065684885
+      ],
+      "nonstructuralDrift": [
+       0.86040668,
+       0.59150186,
+       0.19524117,
+       0.083636161
+      ],
+      "nonstructuralAccel": [
+       0.81718192,
+       0.32271112,
+       0.087770302,
+       0.066203809
+      ]
+     }
+    },
+    "IND2": {
+     "count": 23468,
+     "sqft": 337828330,
+     "valueUsd": 36687870000,
+     "ealRatio": 0.0044505619,
+     "ealUsd": 162855480,
+     "mappedSqftShare": 0.80944,
+     "imputedSqftShare": 0.19056,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.82975468,
+       0.61751443,
+       0.28554526,
+       0.091808501
+      ],
+      "nonstructuralDrift": [
+       0.8706342,
+       0.60310465,
+       0.20042209,
+       0.098037042
+      ],
+      "nonstructuralAccel": [
+       0.90026768,
+       0.45031379,
+       0.13217056,
+       0.092362228
+      ]
+     }
+    },
+    "IND3": {
+     "count": 1221,
+     "sqft": 32185682,
+     "valueUsd": 3795022000,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND4": {
+     "count": 1864,
+     "sqft": 39342156,
+     "valueUsd": 4954087800,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND5": {
+     "count": 4591,
+     "sqft": 41084930,
+     "valueUsd": 6098553000,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "IND6": {
+     "count": 15516,
+     "sqft": 92074633,
+     "valueUsd": 11933774000,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "AGR1": {
+     "count": 2085,
+     "sqft": 8092802,
+     "valueUsd": 1208503200,
+     "ealRatio": 0.004134719,
+     "ealUsd": 4803518.8,
+     "mappedSqftShare": 0.565211,
+     "imputedSqftShare": 0.434789,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.79767376,
+       0.52152867,
+       0.2202665,
+       0.073534255
+      ],
+      "nonstructuralDrift": [
+       0.83998348,
+       0.55831584,
+       0.18098135,
+       0.086091452
+      ],
+      "nonstructuralAccel": [
+       0.89079025,
+       0.4153933,
+       0.11376702,
+       0.074308715
+      ]
+     }
+    },
+    "REL1": {
+     "count": 10650,
+     "sqft": 76260174,
+     "valueUsd": 14032714000,
+     "ealRatio": 0.0051916341,
+     "ealUsd": 72852716,
+     "mappedSqftShare": 0.25664,
+     "imputedSqftShare": 0.74336,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.86030847,
+       0.66817027,
+       0.31246296,
+       0.096480814
+      ],
+      "nonstructuralDrift": [
+       0.86972787,
+       0.5890089,
+       0.18738832,
+       0.098759521
+      ],
+      "nonstructuralAccel": [
+       0.95649265,
+       0.54056473,
+       0.14153276,
+       0.097160443
+      ]
+     }
+    },
+    "GOV1": {
+     "count": 2610,
+     "sqft": 38400996,
+     "valueUsd": 6104816900,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "GOV2": {
+     "count": 430,
+     "sqft": 6859860,
+     "valueUsd": 1032053400,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "EDU1": {
+     "count": 5260,
+     "sqft": 244860500,
+     "valueUsd": 38761790000,
+     "ealRatio": 0.0039951419,
+     "ealUsd": 157842770,
+     "mappedSqftShare": 0.463155,
+     "imputedSqftShare": 0.536845,
+     "unmappedSqftShare": 0,
+     "probs50y": {
+      "structural": [
+       0.79510975,
+       0.57521745,
+       0.26040993,
+       0.096565789
+      ],
+      "nonstructuralDrift": [
+       0.72632046,
+       0.45969871,
+       0.15178947,
+       0.09829511
+      ],
+      "nonstructuralAccel": [
+       0.57653854,
+       0.23132203,
+       0.10405681,
+       0.096626119
+      ]
+     }
+    },
+    "EDU2": {
+     "count": 1364,
+     "sqft": 25375717,
+     "valueUsd": 3997422800,
+     "ealRatio": null,
+     "ealUsd": 0,
+     "mappedSqftShare": 0,
+     "imputedSqftShare": 0,
+     "unmappedSqftShare": 1,
+     "probs50y": {
+      "structural": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralDrift": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "nonstructuralAccel": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   },
+   "types": {
+    "W1-PC": {
+     "sqft": 141976720,
+     "valueUsd": 21003670000,
+     "ealRatio": 0.0065046542
+    },
+    "W1-LC": {
+     "sqft": 1493341800,
+     "valueUsd": 212849190000,
+     "ealRatio": 0.0050597288
+    },
+    "W1-MC": {
+     "sqft": 304131520,
+     "valueUsd": 42350163000,
+     "ealRatio": 0.0038398525
+    },
+    "W1-HC": {
+     "sqft": 48731480,
+     "valueUsd": 6622293200,
+     "ealRatio": 0.0030701183
+    },
+    "W1-SC": {
+     "sqft": 44964391,
+     "valueUsd": 6062300200,
+     "ealRatio": 0.0026769254
+    },
+    "W2-PC": {
+     "sqft": 38626121,
+     "valueUsd": 5922489900,
+     "ealRatio": 0.0041200066
+    },
+    "W2-LC": {
+     "sqft": 495636450,
+     "valueUsd": 77567902000,
+     "ealRatio": 0.0032677988
+    },
+    "W2-MC": {
+     "sqft": 129632840,
+     "valueUsd": 20136638000,
+     "ealRatio": 0.0025408587
+    },
+    "W2-HC": {
+     "sqft": 16611823,
+     "valueUsd": 2583692400,
+     "ealRatio": 0.0022311597
+    },
+    "W2-SC": {
+     "sqft": 19441711,
+     "valueUsd": 2843680200,
+     "ealRatio": 0.0017828223
+    },
+    "MH-PC": {
+     "sqft": 28104,
+     "valueUsd": 1531220.4,
+     "ealRatio": 0.0066168991
+    },
+    "MH-LC": {
+     "sqft": 16226084,
+     "valueUsd": 1177323100,
+     "ealRatio": 0.0041334845
+    },
+    "MH-MC": {
+     "sqft": 26629978,
+     "valueUsd": 2207610300,
+     "ealRatio": 0.0039738399
+    },
+    "MH-HC": {
+     "sqft": 1193192,
+     "valueUsd": 110133770,
+     "ealRatio": 0.0038597472
+    },
+    "MH-SC": {
+     "sqft": 10660392,
+     "valueUsd": 1238328400,
+     "ealRatio": 0.0026380298
+    },
+    "RM1L-PC": {
+     "sqft": 2943280.2,
+     "valueUsd": 472949130,
+     "ealRatio": 0.0063602182
+    },
+    "URML-PC": {
+     "sqft": 15030451,
+     "valueUsd": 2415538800,
+     "ealRatio": 0.010444967
+    },
+    "RM1L-LC": {
+     "sqft": 118684690,
+     "valueUsd": 19085183000,
+     "ealRatio": 0.0047214632
+    },
+    "URML-LC": {
+     "sqft": 41854717,
+     "valueUsd": 6756175500,
+     "ealRatio": 0.0074875982
+    },
+    "RM1L-MC": {
+     "sqft": 35259791,
+     "valueUsd": 5605101200,
+     "ealRatio": 0.0036793728
+    },
+    "RM1L-HC": {
+     "sqft": 4655155.1,
+     "valueUsd": 734813010,
+     "ealRatio": 0.0029505433
+    },
+    "RM1L-SC": {
+     "sqft": 7677007.1,
+     "valueUsd": 1186994800,
+     "ealRatio": 0.0021649304
+    },
+    "URMM-PC": {
+     "sqft": 866763,
+     "valueUsd": 141672690,
+     "ealRatio": 0.0055910815
+    },
+    "URMM-LC": {
+     "sqft": 2025268.5,
+     "valueUsd": 331030780,
+     "ealRatio": 0.0042087814
+    },
+    "C2L-PC": {
+     "sqft": 31814127,
+     "valueUsd": 4334256700,
+     "ealRatio": 0.0056080444
+    },
+    "C3L-PC": {
+     "sqft": 6130941.4,
+     "valueUsd": 928475790,
+     "ealRatio": 0.0070903082
+    },
+    "C2L-LC": {
+     "sqft": 194601900,
+     "valueUsd": 27842970000,
+     "ealRatio": 0.0041918053
+    },
+    "C3L-LC": {
+     "sqft": 56138694,
+     "valueUsd": 8068599400,
+     "ealRatio": 0.0053915852
+    },
+    "PC2L-LC": {
+     "sqft": 13095504,
+     "valueUsd": 1647898200,
+     "ealRatio": 0.0048604166
+    },
+    "C2L-MC": {
+     "sqft": 35128255,
+     "valueUsd": 5041127000,
+     "ealRatio": 0.0031083901
+    },
+    "C3L-MC": {
+     "sqft": 2394946.6,
+     "valueUsd": 375814630,
+     "ealRatio": 0.0054154189
+    },
+    "PC2L-MC": {
+     "sqft": 8603070.9,
+     "valueUsd": 1208555100,
+     "ealRatio": 0.003562153
+    },
+    "C2L-HC": {
+     "sqft": 4068678.8,
+     "valueUsd": 578606980,
+     "ealRatio": 0.002530402
+    },
+    "C3L-HC": {
+     "sqft": 245913.55,
+     "valueUsd": 38218957,
+     "ealRatio": 0.0054581648
+    },
+    "PC2L-HC": {
+     "sqft": 939780.64,
+     "valueUsd": 134453630,
+     "ealRatio": 0.0029132545
+    },
+    "C2L-SC": {
+     "sqft": 11504240,
+     "valueUsd": 1536334500,
+     "ealRatio": 0.0019051004
+    },
+    "C3L-SC": {
+     "sqft": 315739.53,
+     "valueUsd": 46849150,
+     "ealRatio": 0.005551772
+    },
+    "PC2L-SC": {
+     "sqft": 2768292.2,
+     "valueUsd": 375294600,
+     "ealRatio": 0.0021324046
+    },
+    "S1M-PC": {
+     "sqft": 2936339.1,
+     "valueUsd": 446860180,
+     "ealRatio": 0.0048084374
+    },
+    "S2M-PC": {
+     "sqft": 661135.67,
+     "valueUsd": 100062370,
+     "ealRatio": 0.0035291455
+    },
+    "S4M-PC": {
+     "sqft": 1054959.8,
+     "valueUsd": 160891110,
+     "ealRatio": 0.0038454483
+    },
+    "S1M-LC": {
+     "sqft": 10007074,
+     "valueUsd": 1540185400,
+     "ealRatio": 0.0035853012
+    },
+    "S2M-LC": {
+     "sqft": 10971470,
+     "valueUsd": 1686299500,
+     "ealRatio": 0.0026957436
+    },
+    "S4M-LC": {
+     "sqft": 7734683.3,
+     "valueUsd": 1197039800,
+     "ealRatio": 0.0028740206
+    },
+    "S1M-MC": {
+     "sqft": 4371183.1,
+     "valueUsd": 675822750,
+     "ealRatio": 0.0019261984
+    },
+    "S2M-MC": {
+     "sqft": 6144949.5,
+     "valueUsd": 939531710,
+     "ealRatio": 0.0015340108
+    },
+    "S4M-MC": {
+     "sqft": 2998581.1,
+     "valueUsd": 461748240,
+     "ealRatio": 0.0015832265
+    },
+    "S1M-HC": {
+     "sqft": 1362420.9,
+     "valueUsd": 210479450,
+     "ealRatio": 0.0012248874
+    },
+    "S2M-HC": {
+     "sqft": 1972635.3,
+     "valueUsd": 301408880,
+     "ealRatio": 0.0011181228
+    },
+    "S4M-HC": {
+     "sqft": 944727.8,
+     "valueUsd": 145360540,
+     "ealRatio": 0.001056553
+    },
+    "C1L-LC": {
+     "sqft": 3065699.5,
+     "valueUsd": 442067360,
+     "ealRatio": 0.00443073
+    },
+    "C1L-MC": {
+     "sqft": 6509590.4,
+     "valueUsd": 928638920,
+     "ealRatio": 0.0028740748
+    },
+    "C1L-HC": {
+     "sqft": 915909.72,
+     "valueUsd": 128923980,
+     "ealRatio": 0.002151589
+    },
+    "C1L-SC": {
+     "sqft": 2639905.9,
+     "valueUsd": 369672740,
+     "ealRatio": 0.0017438468
+    },
+    "S1L-PC": {
+     "sqft": 3030227,
+     "valueUsd": 361571930,
+     "ealRatio": 0.0049148874
+    },
+    "S2L-PC": {
+     "sqft": 1267293.8,
+     "valueUsd": 144563720,
+     "ealRatio": 0.004677678
+    },
+    "S4L-PC": {
+     "sqft": 435818.96,
+     "valueUsd": 57722518,
+     "ealRatio": 0.0056522596
+    },
+    "S1L-LC": {
+     "sqft": 31789976,
+     "valueUsd": 4021251100,
+     "ealRatio": 0.0035229345
+    },
+    "S2L-LC": {
+     "sqft": 41765984,
+     "valueUsd": 5120488300,
+     "ealRatio": 0.0036922621
+    },
+    "S4L-LC": {
+     "sqft": 15058767,
+     "valueUsd": 2066689400,
+     "ealRatio": 0.0042599279
+    },
+    "S5L-LC": {
+     "sqft": 11941044,
+     "valueUsd": 1685865300,
+     "ealRatio": 0.0047024664
+    },
+    "S1L-MC": {
+     "sqft": 13849791,
+     "valueUsd": 1695113300,
+     "ealRatio": 0.002118462
+    },
+    "S2L-MC": {
+     "sqft": 11357237,
+     "valueUsd": 1376612100,
+     "ealRatio": 0.0027110979
+    },
+    "S4L-MC": {
+     "sqft": 5350557.5,
+     "valueUsd": 708311250,
+     "ealRatio": 0.0029458806
+    },
+    "S1L-HC": {
+     "sqft": 1209655.1,
+     "valueUsd": 151885480,
+     "ealRatio": 0.0016530094
+    },
+    "S2L-HC": {
+     "sqft": 968521.89,
+     "valueUsd": 119464110,
+     "ealRatio": 0.002382053
+    },
+    "S4L-HC": {
+     "sqft": 670178.37,
+     "valueUsd": 87574911,
+     "ealRatio": 0.0024137168
+    },
+    "S1L-SC": {
+     "sqft": 6607965.6,
+     "valueUsd": 780139080,
+     "ealRatio": 0.0012049536
+    },
+    "S2L-SC": {
+     "sqft": 6283316.5,
+     "valueUsd": 735228300,
+     "ealRatio": 0.0017100905
+    },
+    "S4L-SC": {
+     "sqft": 2504904.9,
+     "valueUsd": 306080450,
+     "ealRatio": 0.0017690955
+    },
+    "PC1-LC": {
+     "sqft": 90280820,
+     "valueUsd": 10884503000,
+     "ealRatio": 0.0061220919
+    },
+    "PC1-MC": {
+     "sqft": 39469836,
+     "valueUsd": 4775378300,
+     "ealRatio": 0.0048013245
+    },
+    "PC1-HC": {
+     "sqft": 3580016.3,
+     "valueUsd": 454031780,
+     "ealRatio": 0.0038546318
+    },
+    "PC1-SC": {
+     "sqft": 16074722,
+     "valueUsd": 1928435400,
+     "ealRatio": 0.0026336857
+    },
+    "RM2L-LC": {
+     "sqft": 8285449.8,
+     "valueUsd": 1296947000,
+     "ealRatio": 0.0046334965
+    },
+    "RM2L-MC": {
+     "sqft": 1726538.7,
+     "valueUsd": 271041770,
+     "ealRatio": 0.0035682015
+    },
+    "RM2L-HC": {
+     "sqft": 254165.9,
+     "valueUsd": 39593535,
+     "ealRatio": 0.0028812485
+    },
+    "RM2L-SC": {
+     "sqft": 608369.89,
+     "valueUsd": 94177669,
+     "ealRatio": 0.0020823208
+    },
+    "S3-PC": {
+     "sqft": 3145416.4,
+     "valueUsd": 386705710,
+     "ealRatio": 0.0081728721
+    },
+    "S5L-PC": {
+     "sqft": 5800129,
+     "valueUsd": 810555640,
+     "ealRatio": 0.0061929306
+    },
+    "S3-LC": {
+     "sqft": 48985201,
+     "valueUsd": 6437907000,
+     "ealRatio": 0.0065520638
+    },
+    "S3-MC": {
+     "sqft": 5585732.6,
+     "valueUsd": 689857010,
+     "ealRatio": 0.0044048303
+    },
+    "S3-HC": {
+     "sqft": 636470.35,
+     "valueUsd": 86517874,
+     "ealRatio": 0.0037557325
+    },
+    "S3-SC": {
+     "sqft": 2136817,
+     "valueUsd": 252419060,
+     "ealRatio": 0.0025357587
+    },
+    "PC1-PC": {
+     "sqft": 563414.39,
+     "valueUsd": 60860875,
+     "ealRatio": 0.0078040975
+    },
+    "S5M-PC": {
+     "sqft": 1599781.3,
+     "valueUsd": 250692060,
+     "ealRatio": 0.0045057379
+    },
+    "S5M-LC": {
+     "sqft": 1831208.3,
+     "valueUsd": 286957590,
+     "ealRatio": 0.0031722249
+    },
+    "S1H-PC": {
+     "sqft": 128857.82,
+     "valueUsd": 20192531,
+     "ealRatio": 0.0055876621
+    },
+    "S4H-PC": {
+     "sqft": 64428.909,
+     "valueUsd": 10096265,
+     "ealRatio": 0.0038845924
+    },
+    "S5H-PC": {
+     "sqft": 451002.36,
+     "valueUsd": 70673857,
+     "ealRatio": 0.0045684119
+    },
+    "S1H-LC": {
+     "sqft": 7441863.2,
+     "valueUsd": 1166169400,
+     "ealRatio": 0.003776209
+    },
+    "S4H-LC": {
+     "sqft": 8020175.3,
+     "valueUsd": 1256793300,
+     "ealRatio": 0.0027645709
+    },
+    "S5H-LC": {
+     "sqft": 1789301.8,
+     "valueUsd": 280390680,
+     "ealRatio": 0.0032255226
+    },
+    "S2H-LC": {
+     "sqft": 7975458.6,
+     "valueUsd": 1249786000,
+     "ealRatio": 0.0026318259
+    },
+    "S1H-MC": {
+     "sqft": 3018862.7,
+     "valueUsd": 473067750,
+     "ealRatio": 0.0021855797
+    },
+    "S2H-MC": {
+     "sqft": 2012575.1,
+     "valueUsd": 315378500,
+     "ealRatio": 0.0015490738
+    },
+    "S4H-MC": {
+     "sqft": 1677146,
+     "valueUsd": 262815420,
+     "ealRatio": 0.0014729306
+    },
+    "S1H-HC": {
+     "sqft": 1175055.9,
+     "valueUsd": 184135910,
+     "ealRatio": 0.0013740693
+    },
+    "S2H-HC": {
+     "sqft": 783370.57,
+     "valueUsd": 122757270,
+     "ealRatio": 0.0010715859
+    },
+    "S4H-HC": {
+     "sqft": 652808.81,
+     "valueUsd": 102297730,
+     "ealRatio": 0.00089243443
+    }
+   }
+  }
+ },
+ "consistencyWithNonstructuralReport": {
+  "informational": true,
+  "note": "portfolio type-level mixes occupancy classes; compare against the frozen single-typology figures only qualitatively",
+  "rows": {
+   "fresno": {
+    "W1-HC-RES1": {
+     "exposureRun": 0.00065500685,
+     "frozenSingleTypology": 0.00065041802,
+     "ratio": 1.00706
+    },
+    "W1-PC-RES1": {
+     "exposureRun": 0.001728515,
+     "frozenSingleTypology": 0.0017351286,
+     "ratio": 0.996188
+    },
+    "URML-PC-RES1": {
+     "exposureRun": 0.0030304701,
+     "frozenSingleTypology": 0.0032897501,
+     "ratio": 0.921186
+    },
+    "C1M-HC-COM4": null,
+    "S1M-HC-COM4": {
+     "exposureRun": 0.00024517876,
+     "frozenSingleTypology": 0.000213847,
+     "ratio": 1.14651
+    }
+   },
+   "sacramento": {
+    "W1-HC-RES1": {
+     "exposureRun": 0.00063397457,
+     "frozenSingleTypology": 0.00063204919,
+     "ratio": 1.00305
+    },
+    "W1-PC-RES1": {
+     "exposureRun": 0.0016233662,
+     "frozenSingleTypology": 0.0016262684,
+     "ratio": 0.998215
+    },
+    "URML-PC-RES1": {
+     "exposureRun": 0.0028608582,
+     "frozenSingleTypology": 0.0030334881,
+     "ratio": 0.943092
+    },
+    "C1M-HC-COM4": null,
+    "S1M-HC-COM4": {
+     "exposureRun": 0.00022414045,
+     "frozenSingleTypology": 0.00019446878,
+     "ratio": 1.15258
+    }
+   },
+   "sanfrancisco": {
+    "W1-HC-RES1": {
+     "exposureRun": 0.003245348,
+     "frozenSingleTypology": 0.0032246952,
+     "ratio": 1.0064
+    },
+    "W1-PC-RES1": {
+     "exposureRun": 0.006732237,
+     "frozenSingleTypology": 0.0068331936,
+     "ratio": 0.985226
+    },
+    "URML-PC-RES1": {
+     "exposureRun": 0.010725356,
+     "frozenSingleTypology": 0.01128723,
+     "ratio": 0.95022
+    },
+    "C1M-HC-COM4": null,
+    "S1M-HC-COM4": {
+     "exposureRun": 0.0012570165,
+     "frozenSingleTypology": 0.001227424,
+     "ratio": 1.02411
+    }
+   },
+   "sandiego": {
+    "W1-HC-RES1": {
+     "exposureRun": 0.0012513256,
+     "frozenSingleTypology": 0.0012487244,
+     "ratio": 1.00208
+    },
+    "W1-PC-RES1": {
+     "exposureRun": 0.0028599949,
+     "frozenSingleTypology": 0.0028770108,
+     "ratio": 0.994086
+    },
+    "URML-PC-RES1": {
+     "exposureRun": 0.0045515718,
+     "frozenSingleTypology": 0.0049818586,
+     "ratio": 0.913629
+    },
+    "C1M-HC-COM4": null,
+    "S1M-HC-COM4": {
+     "exposureRun": 0.00053281584,
+     "frozenSingleTypology": 0.00050647481,
+     "ratio": 1.05201
+    }
+   },
+   "losangeles": {
+    "W1-HC-RES1": {
+     "exposureRun": 0.0030701183,
+     "frozenSingleTypology": 0.0030614042,
+     "ratio": 1.00285
+    },
+    "W1-PC-RES1": {
+     "exposureRun": 0.0065046542,
+     "frozenSingleTypology": 0.0065919682,
+     "ratio": 0.986754
+    },
+    "URML-PC-RES1": {
+     "exposureRun": 0.010444967,
+     "frozenSingleTypology": 0.01104817,
+     "ratio": 0.945402
+    },
+    "C1M-HC-COM4": null,
+    "S1M-HC-COM4": {
+     "exposureRun": 0.0012248874,
+     "frozenSingleTypology": 0.001100081,
+     "ratio": 1.11345
+    }
+   }
+  }
+ },
+ "verdicts": {
+  "partial": false,
+  "H9_partition": {
+   "hypothesis": "the 28 occupancy classes partition the stock of every county",
+   "evaluated": true,
+   "pass": false,
+   "rows": [
+    {
+     "site": "fresno",
+     "countExact": true,
+     "countSum": 299607,
+     "count": 299607,
+     "sqftRelDiff": 2.1173789215510043e-14,
+     "valueRelDiff": 1.3179201279597136e-14
+    },
+    {
+     "site": "sacramento",
+     "countExact": true,
+     "countSum": 480121,
+     "count": 480121,
+     "sqftRelDiff": 0.000029051442687499376,
+     "valueRelDiff": 8.875352348146255e-13
+    },
+    {
+     "site": "sanfrancisco",
+     "countExact": true,
+     "countSum": 222799,
+     "count": 222799,
+     "sqftRelDiff": 0.00003982952249931908,
+     "valueRelDiff": 1.2928315765061933e-12
+    },
+    {
+     "site": "sandiego",
+     "countExact": true,
+     "countSum": 995327,
+     "count": 995327,
+     "sqftRelDiff": 0.00002901861556771755,
+     "valueRelDiff": 2.301509756146398e-12
+    },
+    {
+     "site": "losangeles",
+     "countExact": true,
+     "countSum": 2551173,
+     "count": 2551173,
+     "sqftRelDiff": 0.00003897860140462326,
+     "valueRelDiff": 3.169179373861856e-12
+    }
+   ],
+   "maxSqftRelDiff": 0.00003982952249931908,
+   "maxValueRelDiff": 3.169179373861856e-12
+  },
+  "H10_refinement": {
+   "hypothesis": "year cells never exceed their geometry bin, bins their material, materials their class",
+   "evaluated": true,
+   "pass": true,
+   "violations": [],
+   "minGeometryCoverage": 1
+  },
+  "H11_imputed_share": {
+   "hypothesis": "at most 10 % of the floor area lies outside the year-split cells",
+   "evaluated": true,
+   "pass": false,
+   "maxUnsplitFloorShare": 0.25566724505466853,
+   "rows": [
+    {
+     "site": "fresno",
+     "unsplitFloorShare": 0.0690794,
+     "imputedValueShare": 0.0517734
+    },
+    {
+     "site": "sacramento",
+     "unsplitFloorShare": 0.076273,
+     "imputedValueShare": 0.0598068
+    },
+    {
+     "site": "sanfrancisco",
+     "unsplitFloorShare": 0.123606,
+     "imputedValueShare": 0.0975304
+    },
+    {
+     "site": "sandiego",
+     "unsplitFloorShare": 0.229662,
+     "imputedValueShare": 0.141514
+    },
+    {
+     "site": "losangeles",
+     "unsplitFloorShare": 0.255667,
+     "imputedValueShare": 0.0984262
+    }
+   ]
+  },
+  "H12_wood": {
+   "hypothesis": "wood-frame buildings carry at least 50 % of the floor area",
+   "evaluated": true,
+   "pass": false,
+   "minWoodFloorShare": 0.3985209452075274,
+   "rows": [
+    {
+     "site": "fresno",
+     "woodFloorShare": 0.41181
+    },
+    {
+     "site": "sacramento",
+     "woodFloorShare": 0.426166
+    },
+    {
+     "site": "sanfrancisco",
+     "woodFloorShare": 0.452231
+    },
+    {
+     "site": "sandiego",
+     "woodFloorShare": 0.398521
+    },
+    {
+     "site": "losangeles",
+     "woodFloorShare": 0.426744
+    }
+   ]
+  },
+  "H13_residential": {
+   "hypothesis": "residential classes hold more than 50 % of the structure value",
+   "evaluated": true,
+   "pass": true,
+   "minResidentialValueShare": 0.6169806680791536,
+   "rows": [
+    {
+     "site": "fresno",
+     "residentialValueShare": 0.616981
+    },
+    {
+     "site": "sacramento",
+     "residentialValueShare": 0.679047
+    },
+    {
+     "site": "sanfrancisco",
+     "residentialValueShare": 0.719811
+    },
+    {
+     "site": "sandiego",
+     "residentialValueShare": 0.658012
+    },
+    {
+     "site": "losangeles",
+     "residentialValueShare": 0.632121
+    }
+   ]
+  },
+  "H14_ibc_era_overlay": {
+   "hypothesis": "Tables 5-4 / 5-5 for the 2003+ stock move the county AAL ratio by at most 25 % (against High-Code)",
+   "evaluated": true,
+   "pass": true,
+   "rows": [
+    {
+     "site": "fresno",
+     "primaryOverHighCode": 1.01563,
+     "design": {
+      "sa02G": 1.0275924,
+      "sa10G": 0.38052638,
+      "sdsG": 0.68506158,
+      "sd1G": 0.25368425
+     }
+    },
+    {
+     "site": "sacramento",
+     "primaryOverHighCode": 1.02867,
+     "design": {
+      "sa02G": 0.92682713,
+      "sa10G": 0.35520654,
+      "sdsG": 0.61788475,
+      "sd1G": 0.23680436
+     }
+    },
+    {
+     "site": "sanfrancisco",
+     "primaryOverHighCode": 0.996091,
+     "design": {
+      "sa02G": 2.9081081,
+      "sa10G": 1.0814066,
+      "sdsG": 1.9387387,
+      "sd1G": 0.72093773
+     }
+    },
+    {
+     "site": "sandiego",
+     "primaryOverHighCode": 0.991346,
+     "design": {
+      "sa02G": 2.3566094,
+      "sa10G": 0.767632,
+      "sdsG": 1.5710729,
+      "sd1G": 0.51175467
+     }
+    },
+    {
+     "site": "losangeles",
+     "primaryOverHighCode": 0.994974,
+     "design": {
+      "sa02G": 2.7923016,
+      "sa10G": 1.0118597,
+      "sdsG": 1.8615344,
+      "sd1G": 0.67457312
+     }
+    }
+   ],
+   "minRatio": 0.991346,
+   "maxRatio": 1.02867
+  },
+  "H15_res1_non_wood": {
+   "hypothesis": "at most 15 % of the RES1 floor area has a non-wood or unknown wall material",
+   "evaluated": true,
+   "pass": false,
+   "maxRes1NonWoodShare": 0.5053229280281551,
+   "rows": [
+    {
+     "site": "fresno",
+     "res1NonWoodShare": 0.500575
+    },
+    {
+     "site": "sacramento",
+     "res1NonWoodShare": 0.503388
+    },
+    {
+     "site": "sanfrancisco",
+     "res1NonWoodShare": 0.505323
+    },
+    {
+     "site": "sandiego",
+     "res1NonWoodShare": 0.504378
+    },
+    {
+     "site": "losangeles",
+     "res1NonWoodShare": 0.503223
+    }
+   ]
+  },
+  "H16_plausibility": {
+   "hypothesis": "county building-repair AAL ratio in [1e-4, 1e-2] per year (expert band, not a calibration)",
+   "evaluated": true,
+   "pass": true,
+   "band": [
+    0.0001,
+    0.01
+   ],
+   "minRatio": 0.0006447003,
+   "maxRatio": 0.0040201087,
+   "rows": [
+    {
+     "site": "fresno",
+     "ealRatio": 0.00071893449,
+     "ealUsdPerYear": 82405366
+    },
+    {
+     "site": "sacramento",
+     "ealRatio": 0.0006447003,
+     "ealUsdPerYear": 122055830
+    },
+    {
+     "site": "sanfrancisco",
+     "ealRatio": 0.0040201087,
+     "ealUsdPerYear": 474999740
+    },
+    {
+     "site": "sandiego",
+     "ealRatio": 0.0010808368,
+     "ealUsdPerYear": 430638570
+    },
+    {
+     "site": "losangeles",
+     "ealRatio": 0.0027295037,
+     "ealUsdPerYear": 2896782000
+    }
+   ]
+  },
+  "H17_coverage": {
+   "hypothesis": "at least 85 % of the floor area is mapped to Hazus specific building types",
+   "evaluated": true,
+   "pass": false,
+   "minMappedSqftShare": 0.524204,
+   "rows": [
+    {
+     "site": "fresno",
+     "mappedSqftShare": 0.68818,
+     "mappedValueShare": 0.692455,
+     "unmappedValueShare": 0.255771
+    },
+    {
+     "site": "sacramento",
+     "mappedSqftShare": 0.657322,
+     "mappedValueShare": 0.66087,
+     "unmappedValueShare": 0.279323
+    },
+    {
+     "site": "sanfrancisco",
+     "mappedSqftShare": 0.688428,
+     "mappedValueShare": 0.695398,
+     "unmappedValueShare": 0.207072
+    },
+    {
+     "site": "sandiego",
+     "mappedSqftShare": 0.52464,
+     "mappedValueShare": 0.525123,
+     "unmappedValueShare": 0.333362
+    },
+    {
+     "site": "losangeles",
+     "mappedSqftShare": 0.524204,
+     "mappedValueShare": 0.522326,
+     "unmappedValueShare": 0.379247
+    }
+   ]
+  }
+ }
+}

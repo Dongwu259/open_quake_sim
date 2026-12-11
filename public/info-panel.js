@@ -439,6 +439,8 @@ var InfoPanel = (function() {
     if (typeof window.drawPshaHazard === 'function') window.drawPshaHazard();
     if (typeof window.drawPshaUhs === 'function') window.drawPshaUhs();
     if (typeof window.drawPshaDeagg === 'function') window.drawPshaDeagg();
+    // building-loss card text (v7.2.1 C3 follow-up 4; app.js, PSHA-gated)
+    if (typeof window._renderLossCard === 'function') window._renderLossCard();
   }
 
   // ================================================================
