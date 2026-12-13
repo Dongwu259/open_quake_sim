@@ -182,7 +182,7 @@ var RTDemo = (function() {
   // ================================================================
 
   // Per-subdivision peak level: GMPE at each area's centroid. Returns
-  // [{name, pref, level}] sorted by level desc. turf + Physics required.
+  // [{name, pref, level}] sorted by level desc. GeoGeom + Physics required.
   function computeAreaLevels(areasGeo, prefsGeo) {
     var out = [];
     var feats = (areasGeo && areasGeo.features) || [];
@@ -190,11 +190,11 @@ var RTDemo = (function() {
     for (var i = 0; i < feats.length; i++) {
       var f = feats[i];
       var c = null;
-      try { c = turf.centroid(f).geometry.coordinates; } catch (e) { continue; }
+      try { c = GeoGeom.centroid(f).geometry.coordinates; } catch (e) { continue; }
       var prefName = '';
       for (var j = 0; j < prefs.length; j++) {
         try {
-          if (turf.booleanPointInPolygon(turf.point(c), prefs[j])) {
+          if (GeoGeom.booleanPointInPolygon(GeoGeom.point(c), prefs[j])) {
             prefName = prefs[j].properties.nam_ja || prefs[j].properties.nam || '';
             break;
           }

@@ -179,7 +179,7 @@ function clearActiveShakingGrid(redraw) {
 var japanLandPolygons = null;
 var _landPolygon = null; // japan.json MultiPolygon for accurate isOceanPoint checks
 var _landBBox = null;    // bbox cache for _landPolygon
-var _oceanPointCache = {}; // quantized lat/lng -> boolean, avoids repeated Turf checks
+var _oceanPointCache = {}; // quantized lat/lng -> boolean, avoids repeated point-in-polygon checks
 var _bathyGrid = null;    // bathymetry grid: {origin:[lng,lat], res, nx, ny, data:[...]}
 // Regional high-resolution coastal grids (see _tsuGridForEvent). Declared
 // up here because setEpicenter may prefetch before the tsunami section runs.
@@ -311,7 +311,7 @@ var _previousMapBounds = null;     // map bounds before report, for restore
 var _previousZoom = null;          // map zoom before report, for restore
 // JQuake-style EEW forecast state
 var _prefCentroids = null;          // [{id, nam, nam_ja, lat, lng}]—precomputed once at map load
-var _prefBBoxes = null;             // [turf.bbox, ...] for all 47 prefectures — cached for fast point-in-poly
+var _prefBBoxes = null;             // [GeoGeom.bbox, ...] for all 47 prefectures — cached for fast point-in-poly
 var _predictedPrefectureShindos = {}; // {prefId: {id, nam, nam_ja, shindo}}—GMPE forecast
 var _predictedMaxShindo = 0;        // maximum predicted Shindo across all prefectures
 var _predictedMaxShindoI = -1;      // numeric JMA intensity behind _predictedMaxShindo (-1 = none)
@@ -483,6 +483,45 @@ var darkOceanBg = L.rectangle([[-90, -180], [90, 180]], {
   color: 'transparent', fillColor: '#0a1628', fillOpacity: 1, interactive: false
 });
 var offlineBasemapDark = L.layerGroup([darkOceanBg], {pane: 'tilePane'});
+// v7.2.1 B1 boot batch: the JMA subdivisions are no longer awaited at boot.
+// Their boundary lines are drawn on an offline basemap variant whenever they
+// arrive — above the land fill and under the prefecture borders — so the
+// static layers of both variants are kept by handle and restacked by code
+// instead of relying on the order they were added in.
+var _baseCoastThick = null, _baseCoastThin = null, _prefFillLayer = null, _subareaLines = null;
+var _baseCoastThickDark = null, _baseCoastThinDark = null, _prefFillLayerDark = null, _subareaLinesDark = null;
+
+/** The static layers of an offline basemap variant, bottom first (the subdivision boundaries last). */
+function _baseStack(dark) {
+  var stack = dark
+    ? [darkOceanBg, _baseCoastThickDark, _baseCoastThinDark, _prefFillLayerDark]
+    : [oceanBg, _baseCoastThick, _baseCoastThin, _prefFillLayer];
+  var lines = dark ? _subareaLinesDark : _subareaLines;
+  if (lines) stack.push(lines);
+  return stack;
+}
+/** Drawing order of those layers whatever the order they were added in: each goes to the back in turn, the bottom one last. */
+function _restackBase(dark) {
+  var stack = _baseStack(dark);
+  for (var i = stack.length - 1; i >= 0; i--) {
+    if (!stack[i]) continue;
+    if (stack[i].eachLayer) stack[i].eachLayer(function (layer) { layer.bringToBack(); });
+    else stack[i].bringToBack();
+  }
+}
+// a variant added back to the map (theme switch, return from a region) re-adds its layers in group order
+offlineBasemap.on('add', function () { _restackBase(false); });
+offlineBasemapDark.on('add', function () { _restackBase(true); });
+
+/** The JMA 地震情報細分区域 boundary lines of an offline basemap variant (thin solid, under the prefecture borders). */
+function _addSubareaBoundaries(dark, style) {
+  if (!_subareaGeoData || !_subareaGeoData.features) return null;
+  var lines = L.geoJSON(_subareaGeoData, { style: function () { return style; }, interactive: false })
+    .addTo(dark ? offlineBasemapDark : offlineBasemap);
+  if (dark) _subareaLinesDark = lines; else _subareaLines = lines;
+  _restackBase(dark);
+  return lines;
+}
 
 function clearPrefectureHover() {
   var layer = _hoveredPrefLayer, group = _hoveredPrefGroup;
@@ -513,10 +552,14 @@ map.on('dragstart zoomstart', clearPrefectureHover);
 
 function buildDarkOfflineBasemap() {
   if (_offlineDarkBuilt) return;
-  _offlineDarkBuilt = true;
+  // Nothing to draw yet: the page-load theme pass runs long before the
+  // coastline arrives. The flag stays down, so the boot builds the variant
+  // once the light one is complete (a raised flag here meant an empty dark
+  // basemap for every dark-theme visitor, 2026-11-16 .. 2026-12-13).
   if (!japanLandPolygons) return;
+  _offlineDarkBuilt = true;
   // Dark coastline: dim thick glow + thin border
-  L.geoJSON(japanLandPolygons, {
+  _baseCoastThickDark = L.geoJSON(japanLandPolygons, {
     style: function() {
       var z = map.getZoom();
       var w = z <= 5 ? 30 : z <= 6 ? 22 : z <= 7 ? 16 : z <= 8 ? 10 : 6;
@@ -524,23 +567,18 @@ function buildDarkOfflineBasemap() {
     },
     interactive: false
   }).addTo(offlineBasemapDark);
-  L.geoJSON(japanLandPolygons, {
+  _baseCoastThinDark = L.geoJSON(japanLandPolygons, {
     style: function() { return {color:'#2d4060', weight:1.2, fillOpacity:0}; },
     interactive: false
   }).addTo(offlineBasemapDark);
   // Dark prefecture fill
   if (_prefGeoData) {
-    L.geoJSON(_prefGeoData, {
+    _prefFillLayerDark = L.geoJSON(_prefGeoData, {
       style: function() { return {color:'transparent', weight:0, fillColor:'#1a1a2e', fillOpacity:1}; },
       interactive: false
     }).addTo(offlineBasemapDark);
-    // Dark subdivision boundaries (under the prefecture borders)
-    if (_subareaGeoData) {
-      L.geoJSON(_subareaGeoData, {
-        style: function() { return {color:'#4a3f68', weight:0.7, fillOpacity:0, opacity:0.45}; },
-        interactive: false
-      }).addTo(offlineBasemapDark);
-    }
+    // Dark subdivision boundaries (under the prefecture borders; in place already if the data arrived earlier)
+    _addSubareaBoundaries(true, {color:'#4a3f68', weight:0.7, fillOpacity:0, opacity:0.45});
     // Dark prefecture boundaries (with hover highlight)
     _prefLayerDark = L.geoJSON(_prefGeoData, {
       style: function() { return {color:'#5a4590', weight:1.8, fillOpacity:0, dashArray:'6,4', opacity:0.6}; },
@@ -1046,9 +1084,9 @@ function _regionLoadAreas(pack) {
       throw new Error('bad region areas package');
     }
     REGION_STATE.areas = pkg.areas;
-    _regionAreaBBoxes = pkg.areas.features.map(function (f) { return turf.bbox(f); });
+    _regionAreaBBoxes = pkg.areas.features.map(function (f) { return GeoGeom.bbox(f); });
     _regionAreaCentroids = pkg.areas.features.map(function (f) {
-      var c = turf.centroid(f);
+      var c = GeoGeom.centroid(f);
       return { id: f.properties.name, nam: f.properties.name, nam_ja: null,
                lat: c.geometry.coordinates[1], lng: c.geometry.coordinates[0] };
     });
@@ -1074,7 +1112,15 @@ var REGION_CATALOG = ['california', 'italy', 'chile', 'taiwan', 'newzealand', 'e
 function _regionActivateSelected() {
   var rid = (regionSelEl && regionSelEl.value) || 'california';
   _regionProgressShow(8, 'Loading region package · 加载区域数据包');
-  fetch('/geojson/region-' + rid + '.json').then(function (r) { return r.json(); }).then(function (pack) {
+  // v7.2.1 B3: the regional GMPE tables must be installed before the pack wires
+  // its routing — every regional computation (live layers, forecast tables, the
+  // PSHA and loss cards, the solver workers' tasks) sits behind REGION_STATE, so
+  // this async entry is the single gate. A failed lazy load fails the activation
+  // here, through the same catch, instead of inside a regional GMPE later.
+  _ensureRegionalGmpe().then(function (ok) {
+    if (!ok) throw new Error('regional GMPE tables failed to load');
+    return fetch('/geojson/region-' + rid + '.json');
+  }).then(function (r) { return r.json(); }).then(function (pack) {
     if (!pack || pack.schema !== 'quake-sim-region-pack-v1' || !pack.stations || !pack.presets) throw new Error('bad region pack');
     if (pack.id !== rid) throw new Error('region pack id mismatch');
     _regionProgressShow(30, 'Drawing world coastline · 绘制世界海岸线');
@@ -1294,7 +1340,7 @@ async function loadJapanGeoJSON() {
     japanLandPolygons = await resp.json();
     if (typeof _quake3dPushGeo === 'function') _quake3dPushGeo(); // push coastline to 3D scene
     // Land fill: zoom-adaptive thick coastline stroke + 1:50m polygon fill
-    var _coastThick = L.geoJSON(japanLandPolygons, {
+    _baseCoastThick = L.geoJSON(japanLandPolygons, {
       style: function() {
         var z = map.getZoom();
         var w = z <= 5 ? 30 : z <= 6 ? 22 : z <= 7 ? 16 : z <= 8 ? 10 : 6;
@@ -1304,14 +1350,14 @@ async function loadJapanGeoJSON() {
     }).addTo(offlineBasemap);
     // Update thick stroke on zoom
     map.on('zoomend', function() {
-      _coastThick.setStyle(function() {
+      _baseCoastThick.setStyle(function() {
         var z = map.getZoom();
         var w = z <= 5 ? 30 : z <= 6 ? 22 : z <= 7 ? 16 : z <= 8 ? 10 : 6;
         return {color:"#e8e0d5", weight:w, fillOpacity:0, lineCap:"round", lineJoin:"round"};
       });
     });
     // Coastline border: single crisp thin line
-    L.geoJSON(japanLandPolygons, {
+    _baseCoastThin = L.geoJSON(japanLandPolygons, {
       style: function() { return {color:"#7a8a99", weight:1.2, fillOpacity:0}; },
       interactive: false
     }).addTo(offlineBasemap);
@@ -1319,16 +1365,16 @@ async function loadJapanGeoJSON() {
     updateMapLoadingProgress(15, 'Coastline ready · 海岸線OK');
     // Start independent datasets together so network latency is paid once.
     var stationsPromise = loadRealStations();
+    // v7.2.1 B1 boot batch: the two JIVSM tables left this list (prefetched once the
+    // map is ready — _prefetchLateData); the rows after the tsunami one sit one lower.
     var terrainPromises = [
       fetch('/geojson/bathymetry.json').catch(function(){ return null; }),
       fetch('/geojson/vs30.json').catch(function(){ return null; }),
       fetch('/geojson/jma_tsunami_forecast_areas.json').catch(function(){ return null; }),
       fetch('/geojson/research_data_manifest.json').catch(function(){ return null; }),
       fetch('/geojson/historical_tsunami_observations.json').catch(function(){ return null; }),
-      fetch('/geojson/jivsm-bedrock.json').catch(function(){ return null; }),
       fetch('/geojson/sb-spectral-ratio.json').catch(function(){ return null; }),
-      fetch('/geojson/jayaram2011-rho.json').catch(function(){ return null; }),
-      fetch('/geojson/jivsm-columns.json').catch(function(){ return null; })
+      fetch('/geojson/jayaram2011-rho.json').catch(function(){ return null; })
     ];
     // Optional GMPE calibration table (magnitude-binned intensity bias from
     // tools/calibrate-gmpe.js over server recordings). Absent table = identity.
@@ -1344,10 +1390,11 @@ async function loadJapanGeoJSON() {
         if (Physics.setGmpeCalibration) Physics.setGmpeCalibration(t);
       })
       .catch(function(){});
+    // v7.2.1 B1 boot batch: the JMA subdivisions are no longer awaited here — the
+    // prefecture land fill does not wait for them
     var prefPromises = [
       fetch('/geojson/pref_population.json').catch(function(){ return null; }),
-      fetch('/geojson/japan_prefectures.geojson').catch(function(){ return null; }),
-      fetch('/geojson/jma_subareas.json').catch(function(){ return null; })
+      fetch('/geojson/japan_prefectures.geojson').catch(function(){ return null; })
     ];
     // Load bathymetry data (seafloor depth grid)
     try {
@@ -1370,19 +1417,11 @@ async function loadJapanGeoJSON() {
         if (vs30Check.valid) _vs30Grid = candidateVs30;
       }
     } catch(e) { _vs30Grid = null; }
-    try {
-      var jivsmResp = terrainResponses && terrainResponses[5];
-      if (jivsmResp && jivsmResp.ok) {
-        var candidateJivsm = await jivsmResp.json();
-        var jivsmCheck = Physics.validateResearchGrid(candidateJivsm, 'jivsm-bedrock');
-        if (jivsmCheck.valid) _jivsmBedrockGrid = candidateJivsm;
-      }
-    } catch(e) { _jivsmBedrockGrid = null; }
     // S/B empirical prior for the eqlin-1d synth path (f0(Vs30) fit; the
     // amplitude curves stay research-side) — absent file = null registry =
     // legacy uniform-column factors (byte-identical)
     try {
-      var sbResp = terrainResponses && terrainResponses[6];
+      var sbResp = terrainResponses && terrainResponses[5];
       if (sbResp && sbResp.ok) {
         var sbDoc = await sbResp.json();
         var sbEns = sbDoc && sbDoc.ensemble;
@@ -1396,7 +1435,7 @@ async function loadJapanGeoJSON() {
     // K-NET/KiK-net) — powers the conditional-spectrum band on the station
     // response-spectrum chart; absent file = Eq.(6) fallback in physics
     try {
-      var rhoResp = terrainResponses && terrainResponses[7];
+      var rhoResp = terrainResponses && terrainResponses[6];
       if (rhoResp && rhoResp.ok) {
         var rhoDoc = await rhoResp.json();
         if (rhoDoc && Physics.setJayaram2011Rho(rhoDoc)) {
@@ -1404,19 +1443,6 @@ async function loadJapanGeoJSON() {
         }
       }
     } catch(e) { Physics.setJayaram2011Rho(null); }
-    // JIVSM layered velocity columns (v5.7 R3) — power the station-side
-    // basin travel-time path when travelModel === 'jivsm'; absent file =
-    // null registry = legacy IASP91 stack (byte-identical)
-    try {
-      var jcolResp = terrainResponses && terrainResponses[8];
-      if (jcolResp && jcolResp.ok) {
-        var jcolDoc = await jcolResp.json();
-        if (jcolDoc && Physics.setJivsmColumns(jcolDoc)) {
-          console.log('JIVSM columns loaded:', Object.keys(jcolDoc.data).length,
-            'cells @', jcolDoc.res + '°,', jcolDoc.meta.statistics.meanDistinctLayers, 'layers mean');
-        }
-      }
-    } catch(e) { Physics.setJivsmColumns(null); }
     try {
       var tsunamiAreaResp = terrainResponses && terrainResponses[2];
       if (tsunamiAreaResp && tsunamiAreaResp.ok) _jmaTsunamiAreaData = await tsunamiAreaResp.json();
@@ -1459,17 +1485,13 @@ async function loadJapanGeoJSON() {
       var prefResp = prefResponses[1];
       if (prefResp && prefResp.ok) _prefGeoData = await prefResp.json();
     } catch(e) { /* prefecture file not available */ }
-    try {
-      var subareaResp = prefResponses[2];
-      if (subareaResp && subareaResp.ok) _subareaGeoData = await subareaResp.json();
-    } catch(e) { _subareaGeoData = null; /* subdivision map optional */ }
     updateMapLoadingProgress(50, 'Prefecture data loaded · 都道府県データOK');
     // Pre-compute prefecture centroids for fast GMPE forecast
     if (_prefGeoData && _prefGeoData.features) {
       _prefCentroids = [];
       for (var pi = 0; pi < _prefGeoData.features.length; pi++) {
         var f = _prefGeoData.features[pi];
-        var c = turf.centroid(f);
+        var c = GeoGeom.centroid(f);
         _prefCentroids.push({
           id: f.properties.id, nam: f.properties.nam,
           nam_ja: f.properties.nam_ja,
@@ -1480,27 +1502,13 @@ async function loadJapanGeoJSON() {
       // Pre-compute bboxes for fast point-in-polygon rejection (used by _computePrefectureShindos)
       _prefBBoxes = [];
       for (var pj = 0; pj < _prefGeoData.features.length; pj++) {
-        _prefBBoxes.push(turf.bbox(_prefGeoData.features[pj]));
-      }
-    }
-    // Pre-compute subdivision centroids/bboxes for the finer live coloring
-    if (_subareaGeoData && _subareaGeoData.features) {
-      _subareaCentroids = [];
-      _subareaBBoxes = [];
-      for (var sa = 0; sa < _subareaGeoData.features.length; sa++) {
-        var sf = _subareaGeoData.features[sa];
-        var sc = turf.centroid(sf).geometry.coordinates;
-        _subareaCentroids.push({
-          id: sf.properties.name, nam: sf.properties.name, nam_ja: sf.properties.name,
-          lat: sc[1], lng: sc[0]
-        });
-        _subareaBBoxes.push(turf.bbox(sf));
+        _prefBBoxes.push(GeoGeom.bbox(_prefGeoData.features[pj]));
       }
     }
     buildJmaTsunamiForecastAreas();
     // Land fill: filled prefecture polygons (no stroke) = precise land shape
     if (_prefGeoData) {
-      L.geoJSON(_prefGeoData, {
+      _prefFillLayer = L.geoJSON(_prefGeoData, {
         style: function() { return {color:'transparent', weight:0, fillColor:'#e8e0d5', fillOpacity:1}; },
         interactive: false
       }).addTo(offlineBasemap);
@@ -1509,20 +1517,12 @@ async function loadJapanGeoJSON() {
       try {
         var landResp = await fetch('/geojson/ne_50m_land.geojson');
         if (landResp.ok) {
-          L.geoJSON(await landResp.json(), {
+          _prefFillLayer = L.geoJSON(await landResp.json(), {
             style: function() { return {color:'#7a8a99', weight:1.0, fillColor:'#e8e0d5', fillOpacity:1}; },
             interactive: false
           }).addTo(offlineBasemap);
         }
       } catch(e) { console.warn('Offline basemap add failed:', e); }
-    }
-    // JMA 地震情報細分区域 boundary lines (thin solid, UNDER the prefecture
-    // borders) — Hokkaido & co. show their subdivisions on the base map
-    if (_subareaGeoData) {
-      L.geoJSON(_subareaGeoData, {
-        style: function() { return {color:'#a89a90', weight:0.8, fillOpacity:0, opacity:0.55}; },
-        interactive: false
-      }).addTo(offlineBasemap);
     }
     // Japan prefecture boundary lines (dashed, with hover + labels)
     if (_prefGeoData) {
@@ -1559,12 +1559,19 @@ async function loadJapanGeoJSON() {
       }).bindTooltip(ct.name, {permanent:true, direction:'right', className:'city-label', offset:[4,0]})
         .addTo(offlineBasemap);
     }
+    // theme-follows-basemap at first paint: a dark-theme visitor cannot have the
+    // dark variant while the page loads (it needs the coastline and the
+    // prefectures), so the light variant stands in and is swapped over here
+    if (!_offlineDarkBuilt && !document.documentElement.classList.contains('light')) {
+      buildDarkOfflineBasemap();
+      _syncOfflineBaseToTheme();
+    }
     // Load japan.json (for isOceanPoint land detection only)
     try {
       var lpResp = await fetch('/geojson/japan.json');
       if (lpResp.ok) {
         _landPolygon = (await lpResp.json()).features[0];
-        try { _landBBox = turf.bbox(_landPolygon); } catch(e) { _landBBox = null; }
+        try { _landBBox = GeoGeom.bbox(_landPolygon); } catch(e) { _landBBox = null; }
         _oceanPointCache = {};
       }
     } catch(e) { console.warn('japan.json load failed:', e); }
@@ -1607,6 +1614,9 @@ async function loadJapanGeoJSON() {
   _mapReady = true;
   if (mapEl) mapEl.setAttribute('aria-busy', 'false');
   if (btnStart) btnStart.disabled = false;
+  // v7.2.1 B1 boot batch: the map is usable — now, off the critical path, the
+  // JMA subdivisions and the JIVSM tables (a run waits for them, see startCountdown)
+  _prefetchLateData();
 }
 
 function buildGridCells() {
@@ -1663,16 +1673,16 @@ function _isLandByPolygons(lat, lng) {
     for (var i = 0; i < features.length; i++) {
       var bb = _prefBBoxes && _prefBBoxes[i];
       if (bb && !_bboxContains(bb, lat, lng)) continue;
-      if (!pt) pt = turf.point([lng, lat]);
-      try { if (turf.booleanPointInPolygon(pt, features[i])) return true; } catch(e) { /* degenerate geometry */ }
+      if (!pt) pt = GeoGeom.point([lng, lat]);
+      try { if (GeoGeom.booleanPointInPolygon(pt, features[i])) return true; } catch(e) { /* degenerate geometry */ }
     }
   }
 
   if (_landPolygon) {
-    if (!_landBBox) { try { _landBBox = turf.bbox(_landPolygon); } catch(e) { _landBBox = null; } }
+    if (!_landBBox) { try { _landBBox = GeoGeom.bbox(_landPolygon); } catch(e) { _landBBox = null; } }
     if (!_landBBox || _bboxContains(_landBBox, lat, lng)) {
-      if (!pt) pt = turf.point([lng, lat]);
-      try { if (turf.booleanPointInPolygon(pt, _landPolygon)) return true; }
+      if (!pt) pt = GeoGeom.point([lng, lat]);
+      try { if (GeoGeom.booleanPointInPolygon(pt, _landPolygon)) return true; }
       catch(e) { /* degenerate geometry */ }
     }
   }
@@ -4545,8 +4555,107 @@ function _predShindoRangeSuffix() {
   return r ? ' (' + r.lowLabel + '~' + r.highLabel + ')' : '';
 }
 
+// ------------------------------------------------------------------
+// v7.2.1 B1 boot batch: datasets the first screen does not need
+// The JMA subdivisions (866 KB on the wire, 4.5 MB decoded) and the two JIVSM
+// tables (518 KB, 2.6 MB) used to be awaited before the map was called ready
+// — 22 % of the first load's bytes. They are now fetched the moment the map
+// is ready, and a run never starts without them.
+// ------------------------------------------------------------------
+var _subareasPromise = null, _jivsmPromise = null;
+var _lateDataPromise = null, _lateDataSettled = false, _lateWaiters = null;
+
+/** The JMA 地震情報細分区域 (194 subdivisions): centroids and bboxes for the finer live colouring, boundary lines on every offline basemap variant that exists. */
+function _loadSubareas() {
+  if (_subareasPromise) return _subareasPromise;
+  _subareasPromise = fetch('/geojson/jma_subareas.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (doc) {
+      if (!doc || !doc.features) return null;
+      _subareaGeoData = doc;
+      _subareaCentroids = [];
+      _subareaBBoxes = [];
+      for (var sa = 0; sa < doc.features.length; sa++) {
+        var sf = doc.features[sa];
+        var sc = GeoGeom.centroid(sf).geometry.coordinates;
+        _subareaCentroids.push({
+          id: sf.properties.name, nam: sf.properties.name, nam_ja: sf.properties.name,
+          lat: sc[1], lng: sc[0]
+        });
+        _subareaBBoxes.push(GeoGeom.bbox(sf));
+      }
+      _addSubareaBoundaries(false, {color:'#a89a90', weight:0.8, fillOpacity:0, opacity:0.55});
+      if (_offlineDarkBuilt) _addSubareaBoundaries(true, {color:'#4a3f68', weight:0.7, fillOpacity:0, opacity:0.45});
+      // a forecast table drawn before the arrival had prefecture rows only
+      if (epicenter && typeof updatePrefForecastTable === 'function') updatePrefForecastTable();
+      return doc;
+    })
+    .catch(function () { _subareaGeoData = null; return null; });   // the subdivision map is optional
+  return _subareasPromise;
+}
+
+/** JIVSM engineering-bedrock depth grid (the eqlin-1d site term) and layered velocity columns (the station-side basin travel-time path when travelModel === 'jivsm', and the long-period basin factor). Absent file = null = the legacy IASP91 stack, byte-identical. */
+function _loadJivsm() {
+  if (_jivsmPromise) return _jivsmPromise;
+  var get = function (url) {
+    return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  };
+  _jivsmPromise = Promise.all([get('/geojson/jivsm-bedrock.json'), get('/geojson/jivsm-columns.json')])
+    .then(function (docs) {
+      try {
+        if (docs[0] && Physics.validateResearchGrid(docs[0], 'jivsm-bedrock').valid) _jivsmBedrockGrid = docs[0];
+      } catch (e) { _jivsmBedrockGrid = null; }
+      try {
+        if (docs[1] && Physics.setJivsmColumns(docs[1])) {
+          console.log('JIVSM columns loaded:', Object.keys(docs[1].data).length,
+            'cells @', docs[1].res + '°,', docs[1].meta.statistics.meanDistinctLayers, 'layers mean');
+        }
+      } catch (e) { Physics.setJivsmColumns(null); }
+      return docs;
+    });
+  return _jivsmPromise;
+}
+
+// v7.2.1 B3: the regional GMPE tables (five NGA-West2/NGA-Sub families, ~135 KB
+// raw) are no longer part of physics.js — they ride in gmpe-regional.js and are
+// lazy-loaded once, before the first regional computation. The Japan path never
+// requests the file. _ensureScript keys on the module's GMPE_REGIONAL marker.
+function _ensureRegionalGmpe() {
+  return typeof _ensureScript === 'function' ? _ensureScript('GMPE_REGIONAL', 'gmpeRegional') : Promise.resolve(false);
+}
+
+/** Fetch the late datasets (once the map is ready); resolves when every one of them is in or has given up. */
+function _prefetchLateData() {
+  if (_lateDataPromise) return _lateDataPromise;
+  _lateDataPromise = Promise.all([_loadSubareas(), _loadJivsm()]).then(function () {
+    _lateDataSettled = true;
+    var waiters = _lateWaiters || [];
+    _lateWaiters = null;
+    for (var i = 0; i < waiters.length; i++) waiters[i]();
+  }, function () {
+    // not expected (both loaders resolve); a rejection must never strand a waiting run
+    _lateDataSettled = true;
+    var waiters = _lateWaiters || [];
+    _lateWaiters = null;
+    for (var i = 0; i < waiters.length; i++) waiters[i]();
+  });
+  return _lateDataPromise;
+}
+
 function startCountdown() {
   if (isRunning || isCountingDown) return;
+  // v7.2.1 B1 boot batch: a run waits for the late datasets rather than
+  // starting without them (one boolean check once they are in)
+  if (!_lateDataSettled) {
+    // the prefetch begins when the map is ready; a request made before that waits for it too
+    if (_mapReady && !_lateDataPromise) _prefetchLateData();
+    if (!_lateWaiters) {
+      _lateWaiters = [];
+      statusText.textContent = t('status.late_data') || 'Loading region data…';
+    }
+    if (_lateWaiters.indexOf(startCountdown) < 0) _lateWaiters.push(startCountdown);
+    return;
+  }
   // A calibration table that arrived mid-run is applied now, before the new
   // run's forecasts begin (see the fetch guard in init()).
   if (_pendingGmpeCalibration) {
@@ -6225,7 +6334,7 @@ function _forecastJmaAreasForEvent(ev) {
     var meta = field && field.lookupMeta ? field.lookupMeta(point.lat,point.lng) : null;
     if (field && (!meta || !isFinite(meta.travelTime))) continue;
     // The wet-cell eikonal field already encodes land barriers.  Deriving the
-    // direct-path flag from its detour ratio avoids tens of thousands of Turf
+    // direct-path flag from its detour ratio avoids tens of thousands of
     // point-in-polygon calls when all 66 regions are forecast at once.
     var blocked = meta ? meta.detourRatio>1.08 : isPathBlockedByLand(ev.lat,ev.lng,point.lat,point.lng);
     if (!field && blocked) continue;
@@ -6996,7 +7105,7 @@ function _computeRegionAreaShindos() {
   var bboxes = _regionAreaBBoxes;
   if (!bboxes) {
     bboxes = [];
-    for (var j = 0; j < features.length; j++) bboxes.push(turf.bbox(features[j]));
+    for (var j = 0; j < features.length; j++) bboxes.push(GeoGeom.bbox(features[j]));
   }
   for (var si = 0; si < visibleCircles.length; si++) {
     var c = visibleCircles[si];
@@ -7005,7 +7114,7 @@ function _computeRegionAreaShindos() {
       var bb = bboxes[pi];
       if (c.lng < bb[0] || c.lng > bb[2] || c.lat < bb[1] || c.lat > bb[3]) continue;
       try {
-        if (turf.booleanPointInPolygon(turf.point([c.lng, c.lat]), features[pi])) {
+        if (GeoGeom.booleanPointInPolygon(GeoGeom.point([c.lng, c.lat]), features[pi])) {
           var nm = features[pi].properties.name;
           if (Physics.shindoNum(c.shindo) > Physics.shindoNum(out[nm] || 0)) out[nm] = c.shindo;
           break;
@@ -7043,7 +7152,7 @@ function _computePrefectureShindos() {
   if (!featureBBoxes) {
     featureBBoxes = [];
     for (var i = 0; i < features.length; i++) {
-      featureBBoxes.push(turf.bbox(features[i]));
+      featureBBoxes.push(GeoGeom.bbox(features[i]));
     }
   }
   for (var si = 0; si < visibleCircles.length; si++) {
@@ -7054,7 +7163,7 @@ function _computePrefectureShindos() {
       var bb = featureBBoxes[pi];
       if (c.lng < bb[0] || c.lng > bb[2] || c.lat < bb[1] || c.lat > bb[3]) continue;
       try {
-        if (turf.booleanPointInPolygon(turf.point([c.lng, c.lat]), features[pi])) {
+        if (GeoGeom.booleanPointInPolygon(GeoGeom.point([c.lng, c.lat]), features[pi])) {
           var pid = features[pi].properties.id;
           if (Physics.shindoNum(c.shindo) > Physics.shindoNum(prefShindos[pid] || 0)) {
             prefShindos[pid] = c.shindo;
@@ -7077,7 +7186,7 @@ function _computeSubareaShindos() {
   var bboxes = _subareaBBoxes;
   if (!bboxes) {
     bboxes = [];
-    for (var j = 0; j < features.length; j++) bboxes.push(turf.bbox(features[j]));
+    for (var j = 0; j < features.length; j++) bboxes.push(GeoGeom.bbox(features[j]));
   }
   for (var si = 0; si < visibleCircles.length; si++) {
     var c = visibleCircles[si];
@@ -7086,7 +7195,7 @@ function _computeSubareaShindos() {
       var bb = bboxes[pi];
       if (c.lng < bb[0] || c.lng > bb[2] || c.lat < bb[1] || c.lat > bb[3]) continue;
       try {
-        if (turf.booleanPointInPolygon(turf.point([c.lng, c.lat]), features[pi])) {
+        if (GeoGeom.booleanPointInPolygon(GeoGeom.point([c.lng, c.lat]), features[pi])) {
           var nm = features[pi].properties.name;
           if (Physics.shindoNum(c.shindo) > Physics.shindoNum(out[nm] || 0)) out[nm] = c.shindo;
           break;
@@ -7116,7 +7225,7 @@ function _zoomToAffectedPrefectures() {
   for (var i = 0; i < features.length; i++) {
     var sh = shindos[features[i].properties.id] || 0;
     if (sh === 0 || sh === '0') continue;
-    var bb = turf.bbox(features[i]);
+    var bb = GeoGeom.bbox(features[i]);
     if (bb[0] < minLng) minLng = bb[0];
     if (bb[1] < minLat) minLat = bb[1];
     if (bb[2] > maxLng) maxLng = bb[2];
@@ -7199,7 +7308,7 @@ function _renderReportPrefectures() {
     var sh = shindos[features[i].properties.id] || 0;
     if (sh === 0 || sh === '0') continue;
     try {
-      var centroid = turf.centroid(features[i]);
+      var centroid = GeoGeom.centroid(features[i]);
       var coords = centroid.geometry.coordinates;
       var fill = SHINDO_FILL[sh];
       var textColor = (sh === 4 || sh === '4') ? '#333' : '#fff';
@@ -10928,7 +11037,7 @@ async function init() {
   initMobileToggle();
   // Register service worker for offline PWA support (non-critical)
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js?v=588722').catch(function(e) {
+    navigator.serviceWorker.register('sw.js?v=745629').catch(function(e) {
       console.warn('SW registration failed (non-critical):', e);
     });
     // v7.2 one-tap update: the SW self-skipWaiting on install, so when a NEW
@@ -11761,7 +11870,8 @@ function _syncOfflineBaseToTheme() {
   if (light && darkActive && !liteActive) { map.removeLayer(dark); map.addLayer(lite); }
   else if (!light && liteActive && !darkActive) {
     if (!_offlineDarkBuilt) buildDarkOfflineBasemap();
-    map.removeLayer(lite); map.addLayer(dark);
+    // not built yet (the boot is still loading): the boot swaps over once it is
+    if (_offlineDarkBuilt) { map.removeLayer(lite); map.addLayer(dark); }
   }
 }
 (function(){
@@ -13646,7 +13756,7 @@ function calcAffectedPopulation() {
         var bbox = _prefBBoxes && _prefBBoxes[fi];
         if (bbox && (station.lng < bbox[0] || station.lng > bbox[2] || station.lat < bbox[1] || station.lat > bbox[3])) continue;
         try {
-          if (!turf.booleanPointInPolygon(turf.point([station.lng, station.lat]), features[fi])) continue;
+          if (!GeoGeom.booleanPointInPolygon(GeoGeom.point([station.lng, station.lat]), features[fi])) continue;
           var stationPid = features[fi].properties.id;
           stationTotals[stationPid] = (stationTotals[stationPid] || 0) + 1;
           if (Physics.shindoNum(station.shindo) >= 1) {

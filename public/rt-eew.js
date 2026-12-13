@@ -1302,12 +1302,12 @@ var RTEew = (function() {
     eewArea.layer.addTo(map);
   }
 
-  // Area centroid for the GMPE forecast: turf.centroid when available, else
+  // Area centroid for the GMPE forecast: GeoGeom.centroid when available, else
   // the polygon bbox center (accurate enough at sub-prefecture scale).
   function featureCentroidLatLng(f) {
     try {
-      if (typeof turf !== 'undefined' && turf && typeof turf.centroid === 'function') {
-        var c = turf.centroid(f);
+      if (typeof GeoGeom !== 'undefined' && GeoGeom && typeof GeoGeom.centroid === 'function') {
+        var c = GeoGeom.centroid(f);
         var co = c && c.geometry && c.geometry.coordinates;
         if (co && isFinite(co[0]) && isFinite(co[1])) return { lat: co[1], lng: co[0] };
       }

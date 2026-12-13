@@ -17,6 +17,16 @@
 // up to two million structures, so the count is the quotient and the floor
 // area the remainder (whole square feet per structure).
 //
+// CORRECTION (2026-12-13): the layer does NOT ignore group-by statistics —
+// the probes behind that sentence were at fault. With the county envelope one
+// grouped query returns a whole cross-tabulation; the v2 builder
+// (tools/build-exposure-california-v2.js) uses it. This file is kept as the
+// provenance of the frozen v1 exposure (and its "ignored" verdict as a
+// recorded dead end); its own output also misses the year cells of 32 San
+// Diego and 33 Los Angeles combinations ABOVE the split threshold (pass 2 of
+// those two counties was planned from an incomplete pass 1), see the
+// post-run correction in the v1 scorecard header.
+//
 //   node tools/build-exposure-california.js --fetch [--county 06037]
 //       two passes; every raw response is journaled under
 //       .cache/nsi-fetch/<county>/<request>.json and reused on restart.
@@ -463,5 +473,5 @@ function main() {
   console.log('usage: --fetch [--county <fips>] | --scheme <dir> | --write');
 }
 
-module.exports = { countyShards, PACK, unpack, K, journalFile, COUNTIES, MATERIALS, GEOMETRY, GEOMETRY_OF, YEAR_BINS, MAX_STATISTICS, YEAR_SPLIT_MIN_SHARE, occupancyClasses, countyGeometry, passOne, passTwo, statisticsFor, assemble };
+module.exports = { countyShards, PACK, unpack, K, journalFile, COUNTIES, MATERIALS, GEOMETRY, GEOMETRY_OF, YEAR_BINS, MAX_STATISTICS, YEAR_SPLIT_MIN_SHARE, occupancyClasses, countyGeometry, passOne, passTwo, statisticsFor, assemble, LAYER_URL, ITEM_URL };
 if (require.main === module) main();

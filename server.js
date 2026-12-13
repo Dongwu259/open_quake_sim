@@ -679,15 +679,24 @@ function cacheHeader(ext) {
 // CSP notes: 'unsafe-inline' in script-src stays because index.html carries
 // two inline scripts, one of which embeds bump-versions-managed ?v= URLs —
 // a sha256-hash policy would silently break on every version bump.
-// 'unsafe-eval' is ALSO required: the bundled turf.min.js builds expression
-// evaluators with new Function() (verified live — removing it broke turf and
-// killed init). object-src/base-uri still lock down plugin injection.
+// 'unsafe-eval' was dropped in the v7.2.1 B1 boot batch: its only user was
+// the bundled turf.min.js (expression evaluators built with new Function()),
+// replaced by the plain public/geo-geom.js. No page script builds code at
+// run time any more (checked live under the strict policy over a full boot,
+// a run, the lazy scripts and the 3D view — tests/geo-geom.test.js keeps the
+// page free of dynamic code evaluation).
+// img-src (fixed 2026-12-13): it admitted the GSI alone, so the online basemaps added
+// since — OSM / Carto / Esri in global mode, OpenTopoMap — and the direct NIED
+// strong-motion images (rt-kmoni failover) were blocked and failed silently. It
+// now admits exactly those hosts; tests/csp-sources.test.js reads the tile and
+// image URLs from the page sources and fails when the policy lags behind.
+// object-src/base-uri still lock down plugin injection.
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'X-XSS-Protection': '1; mode=block',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cyberjapandata.gsi.go.jp; connect-src 'self' https://earthquake.usgs.gov wss://api.p2pquake.net https://weather-kyoshin.east.edge.storage-yahoo.jp; font-src 'self'; object-src 'none'; base-uri 'self'",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cyberjapandata.gsi.go.jp https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://server.arcgisonline.com https://*.tile.opentopomap.org https://www.kmoni.bosai.go.jp; connect-src 'self' https://earthquake.usgs.gov wss://api.p2pquake.net https://weather-kyoshin.east.edge.storage-yahoo.jp; font-src 'self'; object-src 'none'; base-uri 'self'",
 };
 // HSTS: only on HTTPS (RFC 6797 §7.2 — HTTP must be ignored by UAs)
 var _hstsHeader = 'max-age=31536000; includeSubDomains';

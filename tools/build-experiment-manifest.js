@@ -47,6 +47,8 @@ const ROLES = {
   'erc-scenario-rate-review.json': { kind: 'review', track: 'R8 rectification (ERC primary-source scenario-rate review)', gate: 'tests/jshis-decompose.test.js' },
   'jshis-capital-faults.json': { kind: 'fixture', track: 'R-A capital multigeo (J-SHIS fltinfo geometry freeze)', gate: 'tests/psha-capital-multigeo.test.js' },
   'psha-capital-multigeo-report.json': { kind: 'experiment', track: 'R-A capital multigeo (measured-not-adopted)', gate: 'tests/psha-capital-multigeo.test.js' },
+  'exposure-california-nsi-v2.json': { kind: 'fixture', track: 'v7.2.1 C3 follow-up (5): complete NSI exposure of 58 counties', gate: 'tests/loss-exposure-v2.test.js' },
+  'loss-california-exposure-v2-report.json': { kind: 'scorecard', track: 'v7.2.1 C3 follow-up (5): county portfolio loss under the wood rule', gate: 'tests/loss-exposure-v2.test.js' },
   'version-report.json': { kind: 'envelope', track: 'R7-5', gate: 'tuning-read audit' },
   'experiment-manifest.json': { kind: 'manifest', track: 'v6.0', gate: 'self' }
 };

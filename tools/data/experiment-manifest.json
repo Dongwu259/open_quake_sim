@@ -1,6 +1,6 @@
 {
  "schema": "quake-sim-experiment-manifest-v1",
- "generated": "2026-12-11T13:15:53.888Z",
+ "generated": "2026-12-13T12:23:45.432Z",
  "identityRule": "qsx1-<sha256[:16] of file bytes>; manifest excluded from its own listing",
  "entries": [
   {
@@ -19,7 +19,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-11T13:15:41.732Z"
+   "mtime": "2026-12-13T12:23:25.852Z"
   },
   {
    "id": "qsx1-c2f5892ba9d0c58f",
@@ -37,7 +37,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-11T13:15:41.735Z"
+   "mtime": "2026-12-13T12:23:25.852Z"
   },
   {
    "id": "qsx1-47654bd24604b25a",
@@ -487,7 +487,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-11T13:15:41.760Z"
+   "mtime": "2026-12-13T12:23:25.874Z"
   },
   {
    "id": "qsx1-228c17a0c7536365",
@@ -571,6 +571,15 @@
    "mtime": "2026-08-25T05:05:11.189Z"
   },
   {
+   "id": "qsx1-97a2175aa58b7b9c",
+   "name": "exposure-california-nsi-v2.json",
+   "bytes": 6742353,
+   "kind": "fixture",
+   "track": "v7.2.1 C3 follow-up (5): complete NSI exposure of 58 counties",
+   "gate": "tests/loss-exposure-v2.test.js",
+   "mtime": "2026-12-13T12:23:03.749Z"
+  },
+  {
    "id": "qsx1-266b262a803c3b3b",
    "name": "f0-jivsm-reeval.json",
    "bytes": 537,
@@ -595,7 +604,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-11T13:15:41.773Z"
+   "mtime": "2026-12-13T12:23:25.898Z"
   },
   {
    "id": "qsx1-997155606d66c6d7",
@@ -613,7 +622,7 @@
    "kind": "fixture",
    "track": "v6.7 NGA-West2",
    "gate": "tests/gmpe-bssa14.test.js",
-   "mtime": "2026-12-11T13:15:41.807Z"
+   "mtime": "2026-12-13T12:23:25.931Z"
   },
   {
    "id": "qsx1-8a2ff4c46477f049",
@@ -649,7 +658,7 @@
    "kind": "fixture",
    "track": "R0-3",
    "gate": "tests/gmpe-benchmarks.test.js",
-   "mtime": "2026-12-11T13:15:41.832Z"
+   "mtime": "2026-12-13T12:23:25.952Z"
   },
   {
    "id": "qsx1-bf7231c8999bc8e5",
@@ -658,7 +667,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-11T13:15:41.836Z"
+   "mtime": "2026-12-13T12:23:25.956Z"
   },
   {
    "id": "qsx1-2b7cc0c30bd9088c",
@@ -731,6 +740,15 @@
    "track": null,
    "gate": null,
    "mtime": "2026-12-11T13:02:06.279Z"
+  },
+  {
+   "id": "qsx1-7e3bd90f2764db24",
+   "name": "loss-california-exposure-v2-report.json",
+   "bytes": 1008331,
+   "kind": "scorecard",
+   "track": "v7.2.1 C3 follow-up (5): county portfolio loss under the wood rule",
+   "gate": "tests/loss-exposure-v2.test.js",
+   "mtime": "2026-12-13T12:23:03.822Z"
   },
   {
    "id": "qsx1-5021b9aaf59ec55e",
@@ -955,7 +973,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-11T13:15:41.856Z"
+   "mtime": "2026-12-13T12:23:25.973Z"
   },
   {
    "id": "qsx1-366276b0b3c534f7",
@@ -1000,7 +1018,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-11T13:15:41.861Z"
+   "mtime": "2026-12-13T12:23:25.977Z"
   },
   {
    "id": "qsx1-7bc3f861bd4a0a1e",
@@ -1036,7 +1054,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-11T13:15:41.867Z"
+   "mtime": "2026-12-13T12:23:25.982Z"
   },
   {
    "id": "qsx1-bbaac4f5cba7266d",
@@ -1063,7 +1081,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-11T13:15:41.871Z"
+   "mtime": "2026-12-13T12:23:25.986Z"
   },
   {
    "id": "qsx1-53e62f0b81c94ef0",

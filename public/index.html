@@ -27,10 +27,10 @@
 <link rel="stylesheet" href="leaflet/leaflet.css?v=f885c4">
 <link rel="stylesheet" href="style.css?v=40d887">
 <link rel="preload" href="leaflet/leaflet.js?v=5a640f" as="script">
-<link rel="preload" href="app.js?v=2830f8" as="script">
+<link rel="preload" href="app.js?v=622b14" as="script">
 <link rel="preload" href="style.css?v=40d887" as="style">
 <link rel="preload" href="config.js?v=8a5a5e" as="script">
-<link rel="preload" href="physics.js?v=71eb52" as="script">
+<link rel="preload" href="physics.js?v=264c8c" as="script">
 </head>
 <body>
 <a href="#map" class="skip-link" data-i18n="aria.skip">跳转到内容</a>
@@ -38,7 +38,7 @@
   <div id="sidebar" role="complementary" aria-label="控制面板">
     <div id="sidebar-header">
       <h1 data-i18n="app.title">日本地震模拟器 v7.2.0</h1>
-      <div id="build-ver" style="font-size:.65em;color:var(--text-secondary);opacity:.5;margin-top:-2px" data-sw="sw.js=v588722">(······)</div>
+      <div id="build-ver" style="font-size:.65em;color:var(--text-secondary);opacity:.5;margin-top:-2px" data-sw="sw.js=v745629">(······)</div>
       <button id="btn-report-page" class="report-entry-btn" type="button" data-i18n="report.entry_btn">📋 体验报告</button>
       <button id="btn-help" class="help-link" type="button" data-i18n="help.title">使用帮助</button>
       <button id="btn-formulas" class="help-link" type="button" data-i18n="formulas.title">公式原理</button>
@@ -769,19 +769,19 @@
 </div>
 
 <script src="leaflet/leaflet.js?v=5a640f"></script>
-<script src="turf/turf.min.js?v=07f3b6"></script>
+<script src="geo-geom.js?v=2cba41"></script>
 <script src="config.js?v=8a5a5e"></script>
 <script src="sim-utils.js?v=b2aa4c"></script>
 <script src="research.js?v=3ee192"></script>
 <script src="data-catalog.js?v=bee20f"></script>
 <script src="grid-package.js?v=865d26"></script>
-<script src="i18n.js?v=6fcef0"></script>
+<script src="i18n.js?v=e60837"></script>
 <script src="dc3d.js?v=2865dd"></script>
-<script src="physics.js?v=71eb52"></script>
+<script src="physics.js?v=264c8c"></script>
 <script src="loss-estimation.js?v=697ef1"></script>
 <script src="tsunami-solver-host.js?v=b9ec39"></script>
-<script src="ensemble-solver-host.js?v=153d61"></script>
-<script src="psha-solver-host.js?v=2dca30"></script>
+<script src="ensemble-solver-host.js?v=8f9a25"></script>
+<script src="psha-solver-host.js?v=160715"></script>
 <script src="tsunami-validation.js?v=45a850"></script>
 <script src="audio.js?v=228004"></script>
 <script src="tts-text-builder.js?v=06c065"></script>
@@ -845,7 +845,8 @@ window.LAZY_SCRIPTS = {
   'waveform-data': 'waveform-data.js?v=27c01f',
   'strong-motion-data': 'strong-motion-data.js?v=f345d3',
   'strong-motion-waveforms': 'strong-motion-waveforms.js?v=4ab568',
-  'doctor': 'doctor.js?v=5b0019'
+  'doctor': 'doctor.js?v=5b0019',
+  'gmpeRegional': 'gmpe-regional.js?v=03a437'
 };
 // Resolve a lazy module by its browser global; resolves false when the
 // manifest lacks the key or the load fails (callers keep honest degrades).
@@ -1019,12 +1020,12 @@ window._ensureScript = function(globalName, key) {
 <script src="settings.js?v=f85b22"></script>
 <script src="presets-catalog.js?v=428b4d"></script>
   <script src="tsunami-evac.js?v=dfa9be"></script>
-  <script src="app.js?v=2830f8"></script>
+  <script src="app.js?v=622b14"></script>
 <script src="aftershock.js?v=e29837"></script>
 <script src="rt-data.js?v=6780e5"></script>
 <script src="rt-kmoni.js?v=b581c5"></script>
-<script src="rt-eew.js?v=222d18"></script>
-<script src="rt-demo.js?v=c99e56"></script>
+<script src="rt-eew.js?v=956da5"></script>
+<script src="rt-demo.js?v=c0dbb8"></script>
 <script src="rt-quakeinfo.js?v=b6b2bc"></script>
 <script src="rt-tsunami.js?v=d59204"></script>
 <script src="rt-waveform.js?v=61c0cb"></script>

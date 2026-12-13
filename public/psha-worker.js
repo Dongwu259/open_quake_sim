@@ -82,6 +82,9 @@ if (typeof importScripts === 'function' && typeof window === 'undefined' && type
   var qs = (self.location && self.location.search) || '';
   var m = qs.match(/[?&]physics=([^&]+)/);
   importScripts(m ? decodeURIComponent(m[1]) : 'physics.js');
+  // v7.2.1 B3: the regional GMPE tables, when the page manifest has them
+  var g = qs.match(/[?&]gmpe=([^&]+)/);
+  if (g && decodeURIComponent(g[1])) importScripts(decodeURIComponent(g[1]));
   self.onmessage = function(ev) { Core.handle(ev.data, self.postMessage.bind(self)); };
 }
 

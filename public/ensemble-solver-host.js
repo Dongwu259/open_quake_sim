@@ -24,7 +24,7 @@
 }(typeof self !== 'undefined' ? self : this, function(getPhysics) {
 'use strict';
 
-var ENSEMBLE_WORKER_V = '5b066a'; // content hash of ensemble-worker.js — set before release
+var ENSEMBLE_WORKER_V = '69ccc1'; // content hash of ensemble-worker.js — set before release
 var WORKER_MIN_MEMBERS = 100;
 var _worker = null;        // shared Worker instance
 var _workerDead = false;   // permanent fallback after a failure
@@ -48,7 +48,9 @@ function _ensureWorker() {
   if (_worker) return _worker;
   try {
     var url = 'ensemble-worker.js?v=' + ENSEMBLE_WORKER_V +
-      '&physics=' + encodeURIComponent(_physicsUrl());
+      '&physics=' + encodeURIComponent(_physicsUrl()) +
+      // v7.2.1 B3: the regional GMPE tables ride along from the page manifest
+      '&gmpe=' + encodeURIComponent((typeof window !== 'undefined' && window.LAZY_SCRIPTS && window.LAZY_SCRIPTS.gmpeRegional) || '');
     _worker = new Worker(url);
     _worker.onmessage = function(ev) {
       var msg = ev.data || {};

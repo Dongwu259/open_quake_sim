@@ -27,7 +27,7 @@
 }(typeof self !== 'undefined' ? self : this, function(getPhysics, getWorkerCore) {
 'use strict';
 
-var PSHA_WORKER_V = 'b16976'; // sha1[:6] of psha-worker.js — locked by tests/worker-versions.test.js
+var PSHA_WORKER_V = '026eb8'; // sha1[:6] of psha-worker.js — locked by tests/worker-versions.test.js
 var _worker = null;        // shared Worker instance
 var _workerDead = false;   // permanent fallback after a failure
 var _pending = {};         // id -> {resolve, reject}
@@ -77,7 +77,9 @@ function _ensureWorker() {
   if (_worker) return _worker;
   try {
     var url = 'psha-worker.js?v=' + PSHA_WORKER_V +
-      '&physics=' + encodeURIComponent(_physicsUrl());
+      '&physics=' + encodeURIComponent(_physicsUrl()) +
+      // v7.2.1 B3: the regional GMPE tables ride along from the page manifest
+      '&gmpe=' + encodeURIComponent((typeof window !== 'undefined' && window.LAZY_SCRIPTS && window.LAZY_SCRIPTS.gmpeRegional) || '');
     _worker = new Worker(url);
     _worker.onmessage = function(ev) {
       var msg = ev.data || {};

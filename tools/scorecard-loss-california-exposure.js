@@ -111,6 +111,25 @@
 //       split. Until then the county AAL ratios are computed on the mapped
 //       and imputed stock only and carry the coverage number with them.
 //
+// Post-run correction of a DIAGNOSIS (2026-12-13, disclosed; no verdict,
+// band or measured value of the frozen report changed): while planning the
+// registered follow-up, the v1 exposure file was found to carry 32 (San
+// Diego) and 33 (Los Angeles) material x geometry combinations ABOVE the
+// 0.2 % threshold with no year cells at all — 13.1 % and 16.9 % of the two
+// counties' floor area. Pass 2 of those two counties had been planned while
+// the parallel pass-1 processes were still writing, i.e. from an incomplete
+// pass 1. The H11 record above ("the 0.2 % year-split threshold skips too
+// much in the diverse large counties") is therefore wrong for them: their
+// genuine threshold tail is 9.8 % and 8.7 %; the rest is a completeness
+// defect of the v1 file. H11 stays FAIL as measured (12.4 / 23.0 / 25.6 %);
+// the imputed share of the two counties' loss is larger than the threshold
+// alone would cause. Fresno, Sacramento and San Francisco have no such
+// combination. The H9 diagnosis (packed class totals against an unpacked
+// county total) stands.
+//
+// The follow-up is measured by tools/scorecard-loss-california-exposure-v2.js
+// on the complete cross-tabulation of tools/build-exposure-california-v2.js.
+//
 // Usage: node tools/scorecard-loss-california-exposure.js [--write] [--only <siteKey>]
 const fs = require('node:fs');
 const path = require('node:path');

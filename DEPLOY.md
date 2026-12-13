@@ -40,7 +40,7 @@ quake_sim/
 │   ├── i18n.js
 │   ├── style.css
 │   ├── leaflet/
-│   ├── turf/
+│   ├── geo-geom.js + gmpe-regional.js
 │   └── geojson/
 │       ├── stations.json      # 1,289 NIED 测站
 │       ├── coastline_50m.json # 海岸线
@@ -517,7 +517,7 @@ pm2 start server.js --name quake-sim --max-memory-restart 300M
 ```
 
 ### Q: 如何配置 CDN？
-将 `public/` 目录中的静态资源（leaflet/, turf/, geojson/）上传到 CDN，修改 `index.html` 中的引用路径即可。
+将 `public/` 目录中的静态资源（leaflet/, geojson/）上传到 CDN，修改 `index.html` 中的引用路径即可。
 
 ---
 
