@@ -296,9 +296,9 @@ function checkDocumentation() {
     const notice = context.I18N[language]['formulas.notice_text'] || '';
     check(notice.length > 20, `${language} scientific disclaimer is missing`);
   }
-  check(/v7\.2/.test(json('public/manifest.json').description || ''), 'manifest version is not v7.2');
-  check(json('package.json').version === '7.2.0', 'package version is not the 7.2.0 release');
-  check(json('public/openapi.json').info.version === '7.2.0', 'openapi version is not the 7.2.0 release');
+  check(/v7\.2\.1/.test(json('public/manifest.json').description || ''), 'manifest version is not v7.2.1');
+  check(json('package.json').version === '7.2.1', 'package version is not the 7.2.1 release');
+  check(json('public/openapi.json').info.version === '7.2.1', 'openapi version is not the 7.2.1 release');
   // v7.2.1 C2: the report page byline/footer must track app.js — a stale
   // literal (v7.0) survived four releases unnoticed
   const reportHtml = read('public/report.html');

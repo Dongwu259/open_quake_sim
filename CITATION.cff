@@ -30,12 +30,12 @@ keywords:
   - simulation
 license: MIT
 doi: 10.5281/zenodo.24646745
-version: 7.2.0
-date-released: '2026-11-29'
-commit: v7.2.0
+version: 7.2.1
+date-released: '2026-12-15'
+commit: v7.2.1
 identifiers:
   - description: Concept DOI (cites all versions)
     identifier: '10.5281/zenodo.22828696'
-  - description: Version DOI (this release, v7.2.0)
+  - description: Version DOI (this release, v7.2.1)
     identifier: '10.5281/zenodo.24646745'
     type: doi

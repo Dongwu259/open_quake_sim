@@ -11,7 +11,7 @@ var _mapReady = false;
 
 // Build identity (v7.2): single source for the scenario snapshot appVersion,
 // the About dialog and the /api/version update check. Bumped at releases.
-var APP_VERSION = 'v7.2.0';
+var APP_VERSION = 'v7.2.1';
 
 // Debug flags (set to true for verbose console output)
 var _debugEEW = false;    // EEW detection bulletin logs
