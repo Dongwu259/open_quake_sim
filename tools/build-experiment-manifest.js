@@ -17,6 +17,7 @@ const DATA = path.join(ROOT, 'tools/data');
 // Human-facing classification of each frozen artifact (role in the
 // verification architecture; the manifest itself stays mechanical).
 const ROLES = {
+  'a-ring-report.json': { kind: 'experiment', track: 'research P3 A-ring (imaging baselines)', gate: 'tests/a-ring-report.test.js' },
   'dynamic-rupture-report.json': { kind: 'experiment', track: 'R6', gate: 'tests/dynamic-rupture-report.test.js A10' },
   'strong-motion-report.json': { kind: 'scorecard', track: 'GMPE', gate: 'tests/scientific-tripwires.test.js' },
   'gmpe-fixtures-zhao2006.json': { kind: 'fixture', track: 'R0-3', gate: 'tests/gmpe-benchmarks.test.js' },

@@ -1,8 +1,17 @@
 {
  "schema": "quake-sim-experiment-manifest-v1",
- "generated": "2026-12-15T10:19:35.621Z",
+ "generated": "2026-12-15T12:43:15.911Z",
  "identityRule": "qsx1-<sha256[:16] of file bytes>; manifest excluded from its own listing",
  "entries": [
+  {
+   "id": "qsx1-7efc3d1842a07b8f",
+   "name": "a-ring-report.json",
+   "bytes": 20741,
+   "kind": "experiment",
+   "track": "research P3 A-ring (imaging baselines)",
+   "gate": "tests/a-ring-report.test.js",
+   "mtime": "2026-12-15T12:43:05.160Z"
+  },
   {
    "id": "qsx1-3b5294b6dec04848",
    "name": "autosim-scorecard-report.json",
@@ -19,7 +28,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-15T10:18:46.535Z"
+   "mtime": "2026-12-15T12:43:05.163Z"
   },
   {
    "id": "qsx1-c2f5892ba9d0c58f",
@@ -37,7 +46,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-15T10:18:46.544Z"
+   "mtime": "2026-12-15T12:43:05.168Z"
   },
   {
    "id": "qsx1-47654bd24604b25a",
@@ -487,7 +496,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-15T10:18:46.576Z"
+   "mtime": "2026-12-15T12:43:05.199Z"
   },
   {
    "id": "qsx1-228c17a0c7536365",
@@ -604,7 +613,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-15T10:18:46.607Z"
+   "mtime": "2026-12-15T12:43:05.227Z"
   },
   {
    "id": "qsx1-997155606d66c6d7",
@@ -622,7 +631,7 @@
    "kind": "fixture",
    "track": "v6.7 NGA-West2",
    "gate": "tests/gmpe-bssa14.test.js",
-   "mtime": "2026-12-15T10:18:46.649Z"
+   "mtime": "2026-12-15T12:43:05.266Z"
   },
   {
    "id": "qsx1-8a2ff4c46477f049",
@@ -658,7 +667,7 @@
    "kind": "fixture",
    "track": "R0-3",
    "gate": "tests/gmpe-benchmarks.test.js",
-   "mtime": "2026-12-15T10:18:46.679Z"
+   "mtime": "2026-12-15T12:43:05.288Z"
   },
   {
    "id": "qsx1-bf7231c8999bc8e5",
@@ -667,7 +676,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-15T10:18:46.681Z"
+   "mtime": "2026-12-15T12:43:05.292Z"
   },
   {
    "id": "qsx1-2b7cc0c30bd9088c",
@@ -973,7 +982,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-15T10:18:46.701Z"
+   "mtime": "2026-12-15T12:43:05.309Z"
   },
   {
    "id": "qsx1-366276b0b3c534f7",
@@ -1018,7 +1027,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-15T10:18:46.701Z"
+   "mtime": "2026-12-15T12:43:05.322Z"
   },
   {
    "id": "qsx1-7bc3f861bd4a0a1e",
@@ -1054,7 +1063,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-15T10:18:46.716Z"
+   "mtime": "2026-12-15T12:43:05.327Z"
   },
   {
    "id": "qsx1-bbaac4f5cba7266d",
@@ -1081,7 +1090,7 @@
    "kind": "report",
    "track": null,
    "gate": null,
-   "mtime": "2026-12-15T10:18:46.717Z"
+   "mtime": "2026-12-15T12:43:05.334Z"
   },
   {
    "id": "qsx1-53e62f0b81c94ef0",
